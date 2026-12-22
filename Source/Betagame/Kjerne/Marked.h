@@ -79,7 +79,7 @@ struct Hendelse               // noe som skjer senere
 	Nyhet N;
 };
 
-enum class EOppgradering { Modem, Minne, Varsler, Antall };
+enum class EOppgradering { Fiber, Minne, Varsler, Antall };
 struct Oppgradering { const char* Navn; const char* Kort; const char* Tekst; double Pris; };
 const Oppgradering& OppgraderingInfo(EOppgradering O);
 
@@ -92,7 +92,7 @@ public:
 	void Minutt();                               // flytter klokken ett minutt
 
 	// Klokke
-	int64_t Naa = 0;                             // minutter siden epoke (mandag 10. juni 1996 kl. 00.00)
+	int64_t Naa = 0;                             // minutter siden epoke (mandag 10. juni 2024 kl. 00.00)
 	bool Aapent() const;
 	bool Handelsdag() const;
 	static std::string Klokkeslett(int64_t T);

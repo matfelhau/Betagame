@@ -56,11 +56,11 @@ void ASpiller::OppdaterKamera(float Dt)
 	{
 		Hode = FMath::Vector2DInterpTo(Hode, FVector2D(Mx / B - 0.5, My / H - 0.5), Dt, 3.0f);
 	}
-	const FVector Naer(0, 70, 1.2), Fjern(-10 + Hode.X * 8, 112, 22 - Hode.Y * 6);
+	const FVector Naer(0, 96, 1.5), Fjern(-14 + Hode.X * 10, 134, 24 - Hode.Y * 7);
 	const FVector Pos = FMath::Lerp(Naer, Fjern, static_cast<double>(A));
-	const FVector Mot = FMath::Lerp(FVector(0, 0, -0.6), FVector(-2, 0, 3.5), static_cast<double>(A));
+	const FVector Mot = FMath::Lerp(FVector(0, 0, -0.6), FVector(0, 0, 3), static_cast<double>(A));
 	Kamera->SetActorLocationAndRotation(Pos, (Mot - Pos).Rotation());
-	Kamera->GetCameraComponent()->SetFieldOfView(FMath::Lerp(44.0f, 58.0f, A));
+	Kamera->GetCameraComponent()->SetFieldOfView(FMath::Lerp(44.0f, 62.0f, A));
 }
 
 void ASpiller::PlayerTick(float DeltaTime)

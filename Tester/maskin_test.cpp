@@ -19,40 +19,40 @@ int main(int, char** A)
 	auto Dra = [&](int X, int Y, int X1, int Y1) { S.MusFlytt(X, Y); S.MusVenstre(true); Gaa(0.1); for (int I = 1; I <= 8; ++I) { S.MusFlytt(X + (X1 - X) * I / 8, Y + (Y1 - Y) * I / 8); S.Oppdater(1 / 30.0); } S.MusVenstre(false); Gaa(0.1); };
 
 	S.Start(7);
-	Gaa(1.8); SkrivPpm(S.L, Ut + "/0-bios.ppm");
-	Gaa(2.4); SkrivPpm(S.L, Ut + "/1-oppstart.ppm");
-	Gaa(1.5);
+	Gaa(0.9); SkrivPpm(S.L, Ut + "/0-oppstart.ppm");
+	Gaa(1.0); SkrivPpm(S.L, Ut + "/1-oppstart2.ppm");
+	Gaa(2.0);
 	SJEKK(S.ErAapen(EProgram::Megler));
 	SkrivPpm(S.L, Ut + "/2-megler.ppm");
-	Klikk(900, 690);                                   // boblen åpner e-posten
+	Klikk(1400, 800);                                   // boblen åpner e-posten
 	SJEKK(S.ErAapen(EProgram::Epost) && S.M.Post[0].Lest == false);
 	SkrivPpm(S.L, Ut + "/3-epost.ppm");
-	Klikk(52, 150);                                    // tredje program: ikke nok minne
+	Klikk(64, 170);                                    // tredje program: ikke nok minne
 	SJEKK(!S.ErAapen(EProgram::Nyheter));
 	SkrivPpm(S.L, Ut + "/4-minne.ppm");
 	S.Tast(ETast::Enter); Gaa(0.1);
-	Klikk(886, 106);                                   // lukk e-posten
+	Klikk(1273, 111);                                  // lukk e-posten
 	SJEKK(!S.ErAapen(EProgram::Epost));
 	Gaa(6);
 	SJEKK(S.M.Aapent());
 	S.Tast(ETast::Mellomrom); Gaa(0.1);
 	const int64_t Naa = S.M.Naa; Gaa(2); SJEKK(S.M.Naa == Naa); // pause
 	S.Siffer(5); S.Siffer(0); Gaa(0.1);
-	Klikk(440, 664);                                   // Kjøp
+	Klikk(1330, 397);                                   // Kjøp
 	SJEKK(S.M.Pos[0].Antall == 50);
-	S.MusFlytt(700, 400); S.MusHjul(3); Gaa(0.5);
-	Dra(600, 300, 800, 300);                           // bakover i tid
+	S.MusFlytt(850, 450); S.MusHjul(3); Gaa(0.5);
+	Dra(700, 400, 950, 400);                           // bakover i tid
 	SkrivPpm(S.L, Ut + "/5-dratt.ppm");
-	Klikk(600, 480); SkrivPpm(S.L, Ut + "/6-meny.ppm");
+	Klikk(700, 560); SkrivPpm(S.L, Ut + "/6-meny.ppm");
 	S.Tast(ETast::Escape); Gaa(0.1);
-	Klikk(812, 105);                                   // Uke
+	Klikk(1061, 154);                                   // Uke
 	S.M.Pos[0].Stopp = S.M.Instr[0].Kurs * 0.98; S.M.Pos[0].Maal = S.M.Instr[0].Kurs * 1.02;
-	S.MusFlytt(650, 330); Gaa(0.5);
+	S.MusFlytt(800, 480); Gaa(0.5);
 	SkrivPpm(S.L, Ut + "/7-uke.ppm");
 	S.Tast(ETast::Mellomrom);
 	S.M.Kontanter += 60000;
 	for (int I = 0; I < 3; ++I) SJEKK(S.M.KjopOppgradering(static_cast<EOppgradering>(I)));
-	SJEKK(!S.M.KjopOppgradering(EOppgradering::Modem));
+	SJEKK(!S.M.KjopOppgradering(EOppgradering::Fiber));
 	for (int I = 0; I < 4000; ++I) S.M.Minutt();
 	S.M.Beskjeder.clear();
 	S.Aapne(EProgram::Nyheter); Gaa(0.2); SkrivPpm(S.L, Ut + "/8-nyheter.ppm");
@@ -65,7 +65,7 @@ int main(int, char** A)
 	Tilfeldig R; R.S = 3;
 	for (int I = 0; I < 6000; ++I)
 	{
-		S.MusFlytt(R.Heltall(1024), R.Heltall(768));
+		S.MusFlytt(R.Heltall(1600), R.Heltall(900));
 		if (R.Sjanse(0.3)) S.MusVenstre(R.Sjanse(0.5));
 		if (R.Sjanse(0.05)) S.MusHoyre(false);
 		if (R.Sjanse(0.1)) S.MusHjul(R.Heltall(7) - 3);

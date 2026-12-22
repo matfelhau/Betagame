@@ -10,12 +10,10 @@ namespace kjerne
 // Alle fargene på skrivebordet. Bytt disse for å gi maskinen et annet utseende.
 struct Tema
 {
-	uint32_t Flate = Farge(0xCFC8B6), Lys = Farge(0xF6F2E6), Skygge = Farge(0x918A77), Mork = Farge(0x2B2822);
-	uint32_t Tittel1 = Farge(0x0D3B47), Tittel2 = Farge(0x3A9A96), TittelAv1 = Farge(0x77715F), TittelAv2 = Farge(0xA8A18E);
-	uint32_t Papir = Farge(0xFCF8EE), Blekk = Farge(0x1D1B17), Svak = Farge(0x4A4538), Valg = Farge(0x14545F);
-	uint32_t Pluss = Farge(0x14783E), Minus = Farge(0xB8321F), Knapp1 = Farge(0x2E9E5B), Knapp2 = Farge(0xCB4A35);
-	uint32_t Graf = Farge(0x08141A), Rute = Farge(0x173039), GrafTekst = Farge(0xA9CBD0);
-	uint32_t GrafPluss = Farge(0x52D68F), GrafMinus = Farge(0xFF6F5B), Gul = Farge(0xF5BC4B), Blaa = Farge(0x6FC3E8);
+	uint32_t Flate = Farge(0x161922), Panel = Farge(0x1D212C), Felt = Farge(0x282D3B), Strek = Farge(0x2D3342), Lys = Farge(0xFFFFFF);
+	uint32_t Blekk = Farge(0xE8EBF3), Svak = Farge(0x98A1B5), Avslaatt = Farge(0x5B6377), Valg = Farge(0x8EA2FF), ValgFlate = Farge(0x2A3150);
+	uint32_t Pluss = Farge(0x3FD68F), Minus = Farge(0xFF7272), Knapp1 = Farge(0x178A54), Knapp2 = Farge(0xC93E45), Mork = Farge(0x0B0D13);
+	uint32_t Graf = Farge(0x11141C), Rute = Farge(0x1E2330), Gul = Farge(0xF5BE52), Blaa = Farge(0x7FB4FF);
 };
 
 enum class EProgram { Megler, Nyheter, Epost, Butikk, Antall };
@@ -65,8 +63,8 @@ private:
 	int LagUnder(int X, int Y) const;
 
 	// Byggeklosser
-	void Hevet(const Rekt& R, uint32_t F, bool Inn = false);
-	void Senket(const Rekt& R, uint32_t F);
+	void Kort(const Rekt& R, uint32_t F);                    // avrundet flate
+	void Flytende(const Rekt& R);                            // meny, boble eller dialog med skygge
 	bool Knapp(const Rekt& R, const std::string& Tk, bool Valgt = false, bool Paa = true, uint32_t F = 0, uint32_t Tf = 0, ESkrift S = ESkrift::Normal);
 	void Rullefelt(const Rekt& R, int& Rull, int Totalt);
 
@@ -100,7 +98,7 @@ private:
 	bool StartAapen = false;
 	Sprett Ballong;
 
-	int Mx = 512, My = 384, Tx = -1, Ty = -1;
+	int Mx = 800, My = 450, Tx = -1, Ty = -1;
 	bool Ned = false, NyNed = false, NyOpp = false, HNyOpp = false, Dobbel = false;
 	int Hjul = 0, Lag = 0, VarmtLag = 0, TrykkLag = -1;
 	double Klokke = 0, SisteKlikk = -1;

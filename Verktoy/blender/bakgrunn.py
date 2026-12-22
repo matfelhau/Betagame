@@ -1,4 +1,4 @@
-# Lager skrivebordsbakgrunnen (fjord i skumring).  blender -b -P bakgrunn.py -- ut.png
+# Lager skrivebordsbakgrunnen (fjord under nordlys).  blender -b -P bakgrunn.py -- ut.png
 import bpy, sys, math
 from mathutils import noise, Vector
 ut = sys.argv[sys.argv.index("--") + 1]
@@ -76,19 +76,43 @@ def hytte(x, y, s, rz):
     kloss(x, y, .0, 1.3 * s, 1.1 * s, .08, tak, rz)
 for a in ((2.6, 11.5, .95, -.25), (3.9, 13.2, .9, -.35), (4.6, 15.6, .95, -.3), (-3.3, 24, 1.0, .4)): hytte(*a)
 
-# Himmel: skumring med varmt lys bak fjellet
+# Himmel: natt med nordlys og stjerner
 W = bpy.data.worlds.new("w"); S.world = W; W.use_nodes = True; wt = W.node_tree; bg = wt.nodes["Background"]
-tc = wt.nodes.new("ShaderNodeTexCoord"); sx = wt.nodes.new("ShaderNodeSeparateXYZ"); wt.links.new(tc.outputs["Generated"], sx.inputs[0])
-rr = wt.nodes.new("ShaderNodeValToRGB"); wt.links.new(sx.outputs[2], rr.inputs[0]); wt.links.new(rr.outputs[0], bg.inputs[0])
-e = rr.color_ramp.elements; e[0].position = 0; e[0].color = (1.0, .42, .16, 1); e[1].position = .62; e[1].color = (.012, .03, .10, 1)
-for p, c in ((.08, (.95, .34, .22, 1)), (.17, (.50, .20, .34, 1)), (.30, (.12, .11, .32, 1))): e.new(p).color = c
-bg.inputs[1].default_value = .9
-bpy.ops.object.light_add(type="SUN", rotation=(math.radians(68), 0, math.radians(215))); bpy.context.object.data.energy = 2.4; bpy.context.object.data.color = (1, .55, .32); bpy.context.object.data.angle = .02
-bpy.ops.object.light_add(type="SUN", rotation=(math.radians(50), 0, math.radians(-30))); bpy.context.object.data.energy = .55; bpy.context.object.data.color = (.45, .6, 1)
+def wn(t, **k):
+    n = wt.nodes.new(t)
+    for a, b in k.items(): n.inputs[a].default_value = b
+    return n
+def wm(op, a, b=0.0, c=0.0):
+    n = wt.nodes.new("ShaderNodeMath"); n.operation = op
+    for k, x in enumerate((a, b, c)):
+        if isinstance(x, (int, float)): n.inputs[k].default_value = x
+        else: wt.links.new(x, n.inputs[k])
+    return n.outputs[0]
+tc = wn("ShaderNodeTexCoord"); sx = wn("ShaderNodeSeparateXYZ"); wt.links.new(tc.outputs["Generated"], sx.inputs[0]); X, Y, Z = sx.outputs
+rr = wn("ShaderNodeValToRGB"); wt.links.new(Z, rr.inputs[0]); e = rr.color_ramp.elements
+e[0].position = 0; e[0].color = (.10, .20, .26, 1); e[1].position = .7; e[1].color = (.004, .008, .022, 1); e.new(.12).color = (.035, .085, .14, 1); e.new(.3).color = (.010, .022, .055, 1)
+# To gardiner av nordlys: en bølget linje over himmelen med stråler oppover
+def gardin(fase, hoyde, bredde):
+    k = wn("ShaderNodeCombineXYZ"); wt.links.new(wm("MULTIPLY", X, 2.2), k.inputs[0]); k.inputs[1].default_value = fase
+    n1 = wn("ShaderNodeTexNoise", Scale=1.6, Detail=2.0); wt.links.new(k.outputs[0], n1.inputs["Vector"])
+    linje = wm("ADD", wm("MULTIPLY", n1.outputs["Fac"], .42), hoyde)
+    d = wm("SUBTRACT", Z, linje)
+    k2 = wn("ShaderNodeCombineXYZ"); wt.links.new(wm("MULTIPLY", X, 26), k2.inputs[0]); wt.links.new(wm("MULTIPLY", Z, 1.2), k2.inputs[1]); k2.inputs[2].default_value = fase
+    n2 = wn("ShaderNodeTexNoise", Scale=1.0, Detail=3.0); wt.links.new(k2.outputs[0], n2.inputs["Vector"])
+    opp = wm("EXPONENT", wm("MULTIPLY", wm("MAXIMUM", d, 0), -1 / bredde)); ned = wm("EXPONENT", wm("MULTIPLY", wm("MAXIMUM", wm("MULTIPLY", d, -1), 0), -60))
+    return wm("MULTIPLY", wm("MULTIPLY", opp, ned), wm("POWER", n2.outputs["Fac"], 2.0)), d
+farge = rr.outputs[0]
+for a, st in (((3.1, .02, .16), 3.2), ((8.7, .20, .10), 1.3)):
+    g, d = gardin(*a); cr = wn("ShaderNodeValToRGB"); wt.links.new(wm("MULTIPLY", d, 2.6), cr.inputs[0]); q = cr.color_ramp.elements; q[0].color = (.10, 1, .55, 1); q[1].color = (.42, .10, .75, 1); q.new(.35).color = (.06, .60, .62, 1)
+    mx = wt.nodes.new("ShaderNodeVectorMath"); mx.operation = "SCALE"; wt.links.new(cr.outputs[0], mx.inputs[0]); wt.links.new(wm("MULTIPLY", g, st), mx.inputs["Scale"])
+    ad = wt.nodes.new("ShaderNodeVectorMath"); ad.operation = "ADD"; wt.links.new(farge, ad.inputs[0]); wt.links.new(mx.outputs[0], ad.inputs[1]); farge = ad.outputs[0]
+wt.links.new(farge, bg.inputs[0]); bg.inputs[1].default_value = 1.0
+bpy.ops.object.light_add(type="SUN", rotation=(math.radians(52), 0, math.radians(-38))); bpy.context.object.data.energy = .85; bpy.context.object.data.color = (.55, .72, 1); bpy.context.object.data.angle = .01
+bpy.ops.object.light_add(type="SUN", rotation=(math.radians(30), 0, math.radians(120))); bpy.context.object.data.energy = .22; bpy.context.object.data.color = (.3, 1, .7)
 
 cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); S.collection.objects.link(cam); S.camera = cam
-cam.location = (-.6, .5, 2.3); cam.rotation_euler = (math.radians(92.5), 0, math.radians(-3)); cam.data.lens = 27
-S.render.engine = "CYCLES"; S.cycles.device = "CPU"; S.cycles.samples = 48; S.cycles.use_denoising = False
-S.render.resolution_x, S.render.resolution_y = 1024, 768
+cam.location = (-.6, .5, 2.3); cam.rotation_euler = (math.radians(95), 0, math.radians(-3)); cam.data.lens = 25
+S.render.engine = "CYCLES"; S.cycles.device = "CPU"; S.cycles.samples = 44; S.cycles.sample_clamp_indirect = 1.0; S.cycles.use_denoising = False
+S.render.resolution_x, S.render.resolution_y = 1600, 900
 S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"
 S.render.filepath = ut; bpy.ops.render.render(write_still=True)

@@ -1,6 +1,6 @@
 # Betagame
 
-Et åpent spill om aksjer og fond, laget i Unreal Engine 5.9. Alt skjer på en datamaskin fra 90-tallet. All tekst i spillet er på engelsk.
+Et åpent spill om aksjer og fond, laget i Unreal Engine 5.9. Alt skjer på en datamaskin, sent på kvelden med regn og neon utenfor vinduet. All tekst i spillet er på engelsk.
 
 ## Kom i gang
 
@@ -29,7 +29,9 @@ Mappen `Kjerne` er ren C++ uten Unreal, så den kan testes for seg selv. Kommand
 ## Bygge grafikken på nytt
 
 - `python Verktoy/pakk.py` pakker skrifter og bilder til `Content/Maskin/maskin.dat`.
-- `blender -b -P Verktoy/blender/rom.py -- teksturmappe Verktoy/rom/rom.glb` lager rommet. Teksturene kommer fra `Verktoy/rom_teksturer.py`.
+- `blender -b -P Verktoy/blender/rom.py -- teksturmappe Verktoy/rom/rom.glb` lager rommet. Teksturene kommer fra `Verktoy/rom_teksturer.py`. Kopier `by.png` til `Verktoy/rom/By.png`; det er bildet bak regnet i vinduet.
 - `Verktoy/bygg_rom.py` kjøres i Unreal og lager materialet, lyset og kartet.
 
-Skriftene er Adobes punktskrifter fra X11. Lisensen ligger i `Verktoy/fonter/LISENS.txt`.
+Skriftene er Inter og Newsreader, begge under SIL Open Font License. Lisensene ligger i `Verktoy/fonter`.
+
+Utgaven med 90-tallsmaskin er bevart i commit `40b8696`.

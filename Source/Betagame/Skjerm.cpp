@@ -19,17 +19,8 @@
 namespace
 {
 // Målene på glasset i centimeter. De samme tallene står i Verktoy/blender/rom.py.
-constexpr double GlassB = 33.6;
-constexpr double GlassH = 25.2;
-constexpr double Bule = 1.2;
-
-/** Hvor langt glasset buler ut mot spilleren. X går mot høyre og Z oppover, sett fra stolen. */
-double Bulning(double X, double Z)
-{
-	const double U = 2.0 * X / GlassB;
-	const double V = 2.0 * Z / GlassH;
-	return Bule * (1.0 - 0.5 * U * U - 0.5 * V * V);
-}
+constexpr double GlassB = 59.8;
+constexpr double GlassH = 33.6;
 }
 
 FString ASkjerm::Lagringsfil()
@@ -50,8 +41,7 @@ ASkjerm::ASkjerm()
 
 	Skjermlys = CreateDefaultSubobject<URectLightComponent>(TEXT("Skjermlys"));
 	Skjermlys->SetupAttachment(Glass);
-	// Foran rammen, som stikker 3,8 cm ut. Lenger inne treffer lyset glasset og brenner ut kanten.
-	Skjermlys->SetRelativeLocationAndRotation(FVector(0, 4.5, 0), FRotator(0, 90, 0));
+	Skjermlys->SetRelativeLocationAndRotation(FVector(0, 1.5, 0), FRotator(0, 90, 0));
 	Skjermlys->SetSourceWidth(static_cast<float>(GlassB));
 	Skjermlys->SetSourceHeight(static_cast<float>(GlassH));
 	Skjermlys->SetAttenuationRadius(250);
@@ -63,7 +53,7 @@ ASkjerm::~ASkjerm() = default;
 
 void ASkjerm::ByggGlass()
 {
-	constexpr int32 N = 40;
+	constexpr int32 N = 1; // skjermen er flat
 	TArray<FVector> Punkter;
 	TArray<int32> Trekanter;
 	TArray<FVector> Normaler;
@@ -75,8 +65,8 @@ void ASkjerm::ByggGlass()
 		{
 			const double X = (static_cast<double>(I) / N - 0.5) * GlassB;
 			const double Z = (0.5 - static_cast<double>(J) / N) * GlassH;
-			Punkter.Add(FVector(X, Bulning(X, Z), Z));
-			Normaler.Add(FVector(4.0 * Bule * X / (GlassB * GlassB), 1.0, 4.0 * Bule * Z / (GlassH * GlassH)).GetSafeNormal());
+			Punkter.Add(FVector(X, 0, Z));
+			Normaler.Add(FVector(0, 1, 0));
 			Uv.Add(FVector2D(static_cast<double>(I) / N, static_cast<double>(J) / N));
 			Tangenter.Add(FProcMeshTangent(1, 0, 0));
 		}
@@ -194,7 +184,7 @@ FVector ASkjerm::PunktIRommet(const FIntPoint& Punkt) const
 {
 	const double X = ((Punkt.X + 0.5) / kjerne::SkjermB - 0.5) * GlassB;
 	const double Z = (0.5 - (Punkt.Y + 0.5) / kjerne::SkjermH) * GlassH;
-	return GetActorTransform().TransformPosition(FVector(X, Bulning(X, Z), Z));
+	return GetActorTransform().TransformPosition(FVector(X, 0, Z));
 }
 
 bool ASkjerm::FinnPunkt(const FVector& Start, const FVector& Retning, FIntPoint& Ut) const
@@ -203,9 +193,7 @@ bool ASkjerm::FinnPunkt(const FVector& Start, const FVector& Retning, FIntPoint&
 	const FVector D = GetActorTransform().InverseTransformVector(Retning);
 	if (FMath::Abs(D.Y) < 1e-6) return false;
 
-	// Start på flaten midt i glasset og følg bulen inn til strålen treffer.
-	double T = (Bule * 0.5 - S.Y) / D.Y;
-	for (int32 I = 0; I < 8; ++I) T = (Bulning(S.X + D.X * T, S.Z + D.Z * T) - S.Y) / D.Y;
+	const double T = -S.Y / D.Y;
 	if (T <= 0) return false;
 	const double U = (S.X + D.X * T) / GlassB + 0.5;
 	const double V = 0.5 - (S.Z + D.Z * T) / GlassH;

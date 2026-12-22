@@ -35,7 +35,6 @@ uint8_t Neste(const std::string& T, size_t& I)
 	while (I < T.size() && (static_cast<uint8_t>(T[I]) & 0xC0) == 0x80) ++I;
 	return '?';
 }
-const int Bayer[4][4] = {{0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5}};
 }
 
 bool Lerret::LastData(const std::vector<uint8_t>& D)
@@ -58,11 +57,15 @@ bool Lerret::LastData(const std::vector<uint8_t>& D)
 		S.Opp = H[0]; S.Ned = H[1];
 		for (Tegn& T : S.T)
 		{
-			int16_t V[5];
-			if (!Les(V, 10) || V[1] < 0 || V[2] < 0) return false;
-			T.Frem = V[0]; T.B = V[1]; T.H = V[2]; T.Venstre = V[3]; T.Opp = V[4];
-			T.Bit.resize(static_cast<size_t>(T.B) * T.H);
-			if (!T.Bit.empty() && !Les(T.Bit.data(), T.Bit.size())) return false;
+			if (!Les(&T.Frem, 2)) return false;
+			for (Glyf& G : T.G)
+			{
+				int16_t V[4];
+				if (!Les(V, 8) || V[0] < 0 || V[1] < 0) return false;
+				G.B = V[0]; G.H = V[1]; G.Venstre = V[2]; G.Opp = V[3];
+				G.A.resize(static_cast<size_t>(G.B) * G.H);
+				if (!G.A.empty() && !Les(G.A.data(), G.A.size())) return false;
+			}
 		}
 	}
 	if (!Les(&N, 4) || N != static_cast<uint32_t>(EBilde::Antall)) return false;
@@ -98,17 +101,93 @@ void Lerret::FyllAlfa(const Rekt& R, uint32_t F, double A)
 	for (int Y = S.Y; Y < S.Y + S.H; ++Y)
 		for (int X = S.X; X < S.X + S.B; ++X) { uint32_t& D = P[static_cast<size_t>(Y) * SkjermB + X]; D = Bland(D, F, A); }
 }
-void Lerret::Overgang(const Rekt& R, uint32_t Fra, uint32_t Til, bool Lodd)
+double Lerret::Dekning(const Rekt& R, int Rad, int X, int Y)
 {
+	const double Dx = std::max({R.X + Rad - (X + 0.5), X + 0.5 - (R.X + R.B - Rad), 0.0});
+	const double Dy = std::max({R.Y + Rad - (Y + 0.5), Y + 0.5 - (R.Y + R.H - Rad), 0.0});
+	if (Dx <= 0 || Dy <= 0) return 1;
+	return std::clamp(Rad + 0.5 - std::sqrt(Dx * Dx + Dy * Dy), 0.0, 1.0);
+}
+void Lerret::Rund(const Rekt& R, int Rad, uint32_t F, double A)
+{
+	Rad = std::min({Rad, R.B / 2, R.H / 2});
+	auto Midt = [&](const Rekt& M) { if (A >= 1) Fyll(M, F); else FyllAlfa(M, F, A); };
+	Midt({R.X, R.Y + Rad, R.B, R.H - 2 * Rad});
+	Midt({R.X + Rad, R.Y, R.B - 2 * Rad, Rad});
+	Midt({R.X + Rad, R.Y + R.H - Rad, R.B - 2 * Rad, Rad});
+	for (int Y = 0; Y < Rad; ++Y)
+		for (int X = 0; X < Rad; ++X)
+		{
+			const double D = Dekning(R, Rad, R.X + X, R.Y + Y) * A;
+			if (D <= 0) continue;
+			const int X1 = R.X + R.B - 1 - X, Y1 = R.Y + R.H - 1 - Y;
+			Punkt(R.X + X, R.Y + Y, F, D); Punkt(X1, R.Y + Y, F, D); Punkt(R.X + X, Y1, F, D); Punkt(X1, Y1, F, D);
+		}
+}
+void Lerret::RundKant(const Rekt& R, int Rad, uint32_t F, double A)
+{
+	Rad = std::min({Rad, R.B / 2, R.H / 2});
+	FyllAlfa({R.X + Rad, R.Y, R.B - 2 * Rad, 1}, F, A); FyllAlfa({R.X + Rad, R.Y + R.H - 1, R.B - 2 * Rad, 1}, F, A);
+	FyllAlfa({R.X, R.Y + Rad, 1, R.H - 2 * Rad}, F, A); FyllAlfa({R.X + R.B - 1, R.Y + Rad, 1, R.H - 2 * Rad}, F, A);
+	for (int Y = 0; Y < Rad; ++Y)
+		for (int X = 0; X < Rad; ++X)
+		{
+			const double D = (Dekning(R, Rad, R.X + X, R.Y + Y) - Dekning(R.Krymp(1), Rad - 1, R.X + X, R.Y + Y) * (X && Y ? 1 : 0)) * A;
+			if (D <= 0) continue;
+			const int X1 = R.X + R.B - 1 - X, Y1 = R.Y + R.H - 1 - Y;
+			Punkt(R.X + X, R.Y + Y, F, D); Punkt(X1, R.Y + Y, F, D); Punkt(R.X + X, Y1, F, D); Punkt(X1, Y1, F, D);
+		}
+}
+void Lerret::RundOvergang(const Rekt& R, int Rad, uint32_t Topp, uint32_t Bunn)
+{
+	Rad = std::min({Rad, R.B / 2, R.H / 2});
 	const Rekt S = R.Snitt(K);
-	const int Trinn = 24, Lengde = std::max(1, Lodd ? R.H : R.B);
-	uint32_t Tab[Trinn + 1];
-	for (int I = 0; I <= Trinn; ++I) Tab[I] = Bland(Fra, Til, static_cast<double>(I) / Trinn);
 	for (int Y = S.Y; Y < S.Y + S.H; ++Y)
+	{
+		const uint32_t F = Bland(Topp, Bunn, static_cast<double>(Y - R.Y) / std::max(1, R.H - 1));
+		const bool Hj = Y < R.Y + Rad || Y >= R.Y + R.H - Rad;
 		for (int X = S.X; X < S.X + S.B; ++X)
 		{
-			const int V = ((Lodd ? Y - R.Y : X - R.X) * Trinn * 16) / Lengde;
-			P[static_cast<size_t>(Y) * SkjermB + X] = Tab[std::min(Trinn, V / 16 + (V % 16 > Bayer[Y & 3][X & 3] ? 1 : 0))];
+			const double D = Hj ? Dekning(R, Rad, X, Y) : 1;
+			if (D > 0) Punkt(X, Y, F, D);
+		}
+	}
+}
+void Lerret::RundBilde(const Rekt& R, int Rad, EBilde N, uint32_t Tone, double A)
+{
+	if (static_cast<size_t>(N) >= Bilder.size()) return;
+	const Bildedata& B = Bilder[static_cast<size_t>(N)];
+	const Rekt S = R.Snitt(K).Snitt({0, 0, B.B, B.H});
+	for (int Y = S.Y; Y < S.Y + S.H; ++Y)
+	{
+		const bool Hj = Y < R.Y + Rad || Y >= R.Y + R.H - Rad;
+		for (int X = S.X; X < S.X + S.B; ++X)
+		{
+			const double D = Hj ? Dekning(R, Rad, X, Y) : 1;
+			if (D > 0) Punkt(X, Y, Bland(B.P[static_cast<size_t>(Y) * B.B + X], Tone, A), D);
+		}
+	}
+}
+void Lerret::Skygge(const Rekt& R, int Rad, int Myk, double A)
+{
+	const Rekt Y0 = Rekt{R.X - Myk, R.Y - Myk, R.B + 2 * Myk, R.H + 2 * Myk}.Snitt(K);
+	const Rekt In = R.Krymp(Rad);
+	for (int Y = Y0.Y; Y < Y0.Y + Y0.H; ++Y)
+		for (int X = Y0.X; X < Y0.X + Y0.B; ++X)
+		{
+			if (X >= In.X && X < In.X + In.B && Y >= R.Y && Y < R.Y + R.H - Rad) { X = In.X + In.B - 1; continue; }
+			const double Dx = std::max({In.X - X, X - (In.X + In.B - 1), 0}), Dy = std::max({In.Y - Y, Y - (In.Y + In.H - 1), 0});
+			const double D = std::max(0.0, std::sqrt(Dx * Dx + Dy * Dy) - Rad) / Myk;
+			if (D < 1) Punkt(X, Y, 0xFF000000u, A * (1 - D) * (1 - D));
+		}
+}
+void Lerret::Prikk(double Cx, double Cy, double Rad, uint32_t F, double A)
+{
+	for (int Y = static_cast<int>(Cy - Rad - 1); Y <= Cy + Rad + 1; ++Y)
+		for (int X = static_cast<int>(Cx - Rad - 1); X <= Cx + Rad + 1; ++X)
+		{
+			const double D = std::clamp(Rad + 0.5 - std::hypot(X + 0.5 - Cx, Y + 0.5 - Cy), 0.0, 1.0);
+			if (D > 0) Punkt(X, Y, F, D * A);
 		}
 }
 void Lerret::Ramme(const Rekt& R, uint32_t F)
@@ -153,7 +232,7 @@ void Lerret::BildeStr(EBilde B, int& Br, int& H) const
 	Br = H = 0;
 	if (static_cast<size_t>(B) < Bilder.size()) { Br = Bilder[static_cast<size_t>(B)].B; H = Bilder[static_cast<size_t>(B)].H; }
 }
-void Lerret::Bilde(EBilde N, int X0, int Y0, bool Skygge)
+void Lerret::Bilde(EBilde N, int X0, int Y0, double A)
 {
 	if (static_cast<size_t>(N) >= Bilder.size()) return;
 	const Bildedata& B = Bilder[static_cast<size_t>(N)];
@@ -164,15 +243,11 @@ void Lerret::Bilde(EBilde N, int X0, int Y0, bool Skygge)
 			std::copy_n(&B.P[static_cast<size_t>(Y - Y0) * B.B + (S.X - X0)], S.B, &P[static_cast<size_t>(Y) * SkjermB + S.X]);
 		return;
 	}
-	if (Skygge)
-		for (int Y = 0; Y < B.H; ++Y)
-			for (int X = 0; X < B.B; ++X)
-				if (B.P[static_cast<size_t>(Y) * B.B + X] >> 25) Punkt(X0 + X + 2, Y0 + Y + 2, 0xFF000000u, 0.4);
 	for (int Y = S.Y; Y < S.Y + S.H; ++Y)
 		for (int X = S.X; X < S.X + S.B; ++X)
 		{
 			const uint32_t C = B.P[static_cast<size_t>(Y - Y0) * B.B + (X - X0)];
-			if (C >> 24) Punkt(X, Y, C | 0xFF000000u, (C >> 24) / 255.0);
+			if (C >> 24) Punkt(X, Y, C | 0xFF000000u, (C >> 24) / 255.0 * A);
 		}
 }
 
@@ -182,19 +257,23 @@ int Lerret::Bredde(ESkrift S, const std::string& T) const
 	if (Skrifter.empty()) return 0;
 	int B = 0;
 	for (size_t I = 0; I < T.size();) B += Skrifter[static_cast<size_t>(S)].T[Neste(T, I)].Frem;
-	return B;
+	return (B + 63) / 64;
 }
 void Lerret::Tekst(ESkrift S, int X, int Y, const std::string& T, uint32_t F)
 {
 	if (Skrifter.empty()) return;
 	const Skrift& Sk = Skrifter[static_cast<size_t>(S)];
+	int X64 = X * 64;
 	for (size_t I = 0; I < T.size();)
 	{
-		const Tegn& G = Sk.T[Neste(T, I)];
+		const Tegn& Te = Sk.T[Neste(T, I)];
+		const Glyf& G = Te.G[(X64 & 63) / 16];
+		const int Gx0 = (X64 >> 6) + G.Venstre, Gy0 = Y + Sk.Opp - G.Opp;
+		if (Gx0 >= K.X + K.B) break;
 		for (int Gy = 0; Gy < G.H; ++Gy)
 			for (int Gx = 0; Gx < G.B; ++Gx)
-				if (G.Bit[static_cast<size_t>(Gy) * G.B + Gx]) Punkt(X + G.Venstre + Gx, Y + Sk.Opp - G.Opp + Gy, F, 1);
-		X += G.Frem;
+				if (const uint8_t A = G.A[static_cast<size_t>(Gy) * G.B + Gx]) Punkt(Gx0 + Gx, Gy0 + Gy, F, A / 255.0);
+		X64 += Te.Frem;
 	}
 }
 void Lerret::TekstH(ESkrift S, int Xh, int Y, const std::string& T, uint32_t F) { Tekst(S, Xh - Bredde(S, T), Y, T, F); }

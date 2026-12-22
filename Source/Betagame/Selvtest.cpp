@@ -99,55 +99,55 @@ void ASpiller::LagTest()
 
 		// Megleren
 		Trykk(EKeys::Five); Trykk(EKeys::Zero);
-		Klikk(440, 664);
+		Klikk(1344, 384);
 		Gjor([this, Mk] { Sjekk(TEXT("Buy kjoper 50"), Mk().M.Pos[0].Antall == 50 && Mk().M.Kontanter < StartKontanter); Testtall = Mk().M.Kontanter; });
 		Trykk(EKeys::Three); Trykk(EKeys::Zero);
-		Klikk(596, 664);
+		Klikk(1477, 384);
 		Gjor([this, Mk] { Sjekk(TEXT("Sell selger 30 og gir penger"), Mk().M.Pos[0].Antall == 20 && Mk().M.Kontanter > Testtall); Testtall = Mk().M.Instr[0].Kurs; });
 		// Bildet tas rett etter en kursendring, siden det er da tall kan bli smurt ut.
 		VentPaa([this, Mk] { return FMath::Abs(Mk().M.Instr[0].Kurs - Testtall) > 0.006; });
 		Foto(TEXT("kursendring"));
 
 		// Mail, og feilen når et tredje program ikke får plass
-		Klikk(52, 262);
+		Klikk(64, 275);
 		Gjor([this, Mk] { Sjekk(TEXT("Mail aapnes og nyeste e-post blir lest"), Mk().ErAapen(EProgram::Epost) && !Mk().M.Post.empty() && Mk().M.Post.back().Lest); });
 		Foto(TEXT("mail"));
-		Klikk(52, 162);
+		Klikk(64, 171);
 		Gjor([this, Mk] { Sjekk(TEXT("tredje program stoppes av minnet"), !Mk().ErAapen(EProgram::Nyheter)); });
 		Trykk(EKeys::Enter);
-		Klikk(886, 104);
+		Klikk(1273, 111);
 		Gjor([this, Mk] { Sjekk(TEXT("Mail lukkes"), !Mk().ErAapen(EProgram::Epost)); });
 
 		// Avisen
-		Klikk(52, 162);
+		Klikk(64, 171);
 		Gjor([this, Mk] { Sjekk(TEXT("The Market Post aapnes og nyeste sak blir lest"), Mk().ErAapen(EProgram::Nyheter) && !Mk().M.Nyheter.empty() && Mk().M.Nyheter.back().Lest); });
 		Gjor([this, Mk] { std::vector<Nyhet>& N = Mk().M.Nyheter; if (N.size() > 1) N[N.size() - 2].Lest = false; });
-		Klikk(270, 172);
+		Klikk(390, 206);
 		Gjor([this, Mk] { const std::vector<Nyhet>& N = Mk().M.Nyheter; Sjekk(TEXT("klikk i listen aapner nest nyeste sak"), N.size() > 1 && N[N.size() - 2].Lest); });
 		Foto(TEXT("avisen"));
-		Klikk(896, 74);
+		Klikk(1263, 81);
 
 		// Butikken, først uten nok penger
-		Klikk(52, 362);
+		Klikk(64, 379);
 		Gjor([this, Mk] { Sjekk(TEXT("Store aapnes"), Mk().ErAapen(EProgram::Butikk)); Testtall = Mk().M.Kontanter; Mk().M.Kontanter = 1000; });
-		Klikk(302, 542);
-		Gjor([this, Mk] { Sjekk(TEXT("Store selger ikke uten nok penger"), !Mk().M.Har(EOppgradering::Modem) && Mk().M.Kontanter == 1000); Mk().M.Kontanter = Testtall; });
+		Klikk(420, 685);
+		Gjor([this, Mk] { Sjekk(TEXT("Store selger ikke uten nok penger"), !Mk().M.Har(EOppgradering::Fiber) && Mk().M.Kontanter == 1000); Mk().M.Kontanter = Testtall; });
 		Foto(TEXT("store"));
-		Klikk(302, 542);
-		Gjor([this, Mk] { Sjekk(TEXT("Store selger modem for 4500"), Mk().M.Har(EOppgradering::Modem) && FMath::IsNearlyEqual(Mk().M.Kontanter, Testtall - 4500, 0.01)); });
+		Klikk(420, 685);
+		Gjor([this, Mk] { Sjekk(TEXT("Store selger fiber for 4500"), Mk().M.Har(EOppgradering::Fiber) && FMath::IsNearlyEqual(Mk().M.Kontanter, Testtall - 4500, 0.01)); });
 		Trykk(EKeys::Enter);
-		Klikk(896, 84);
+		Klikk(1273, 96);
 
 		// Lagring. Klokken stoppes, slik at filen kan sammenlignes med spillet.
 		Gjor([] { IFileManager::Get().Delete(*ASkjerm::Lagringsfil()); });
 		Trykk(EKeys::SpaceBar);
 		Trykk(EKeys::Escape);
 		Foto(TEXT("startmeny"));
-		Klikk(110, 600);
+		Klikk(110, 719);
 		Gjor([this] { Sjekk(TEXT("Save game skriver hele spillet til fil"), LagretErLik()); IFileManager::Get().Delete(*ASkjerm::Lagringsfil()); });
 		Slutt();
 		Trykk(EKeys::Escape);
-		Klikk(110, 668); // Save and shut down avslutter spillet
+		Klikk(110, 805); // Save and shut down avslutter spillet
 		Teststeg.Add([] { return false; });
 	}
 	else if (bLast || bOppstart)
@@ -156,14 +156,14 @@ void ASpiller::LagTest()
 		{
 			Gjor([this, Mk] {
 				Sjekk(TEXT("lagringen lastes uendret etter omstart"), LagretErLik());
-				Sjekk(TEXT("aksjer og modem er med"), Mk().M.Pos[0].Antall == 20 && Mk().M.Har(EOppgradering::Modem) && !Mk().M.Har(EOppgradering::Minne));
+				Sjekk(TEXT("aksjer og fiber er med"), Mk().M.Pos[0].Antall == 20 && Mk().M.Har(EOppgradering::Fiber) && !Mk().M.Har(EOppgradering::Minne));
 				Testtall = static_cast<double>(Mk().M.Naa);
 			}, 0);
 		}
 		Gjor([this, Mk] { Sjekk(TEXT("oppstartsskjermen vises"), Mk().StarterOpp()); }, 0);
-		VentPaa([this] { return Alder > 2.4f; });
-		Foto(bLast ? TEXT("oppstart-bios-lagret") : TEXT("oppstart-bios"));
-		VentPaa([this] { return Alder > 4.0f; });
+		VentPaa([this] { return Alder > 1.6f; });
+		Foto(bLast ? TEXT("oppstart-tidlig-lagret") : TEXT("oppstart-tidlig"));
+		VentPaa([this] { return Alder > 3.0f; });
 		Foto(bLast ? TEXT("oppstart-logo-lagret") : TEXT("oppstart-logo"));
 		VentPaa([Mk] { return !Mk().StarterOpp(); });
 		Gjor([this, Mk] { Sjekk(TEXT("skrivebordet kommer med Broker aapen"), Mk().ErAapen(EProgram::Megler)); }, 2.5f);

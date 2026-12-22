@@ -46,14 +46,14 @@ const FSelskapsmal Maler[] = {
 	  {"Trollheim delays new model", "The software isn't ready, and customers must wait until next year."},
 	  {"Founder sells shares in Trollheim", "He calls it a private matter."},
 	  {"Trollheim loses patent case", "The company must pay damages to a competitor."}}},
-	{"UMBR", "Umbra Online", "Technology", "Internet for ordinary people. Growing fast, earning little.", 74, 0.030, 0.0012, 0.14,
-	 {{"Umbra Online passes 100,000 customers", "Growth is twice as fast as last year."},
-	  {"Phone giant considers bid for Umbra Online", "Both sides confirm that they are talking."},
-	  {"Umbra Online to connect every school in the county", "The deal brings steady income for five years."},
+	{"UMBR", "Umbra Online", "Technology", "Cloud storage for everyone. Growing fast, earning little.", 74, 0.030, 0.0012, 0.14,
+	 {{"Umbra Online passes 10 million users", "Growth is twice as fast as last year."},
+	  {"Tech giant considers bid for Umbra Online", "Both sides confirm that they are talking."},
+	  {"Umbra Online signs every school in the country", "The deal brings steady income for five years."},
 	  {"Umbra Online posts first ever profit", "It is a small one, but nobody saw it coming."}},
-	 {{"Umbra Online down all night", "Customers had no e-mail and no web pages."},
+	 {{"Umbra Online down all night", "Millions could not open their own files."},
 	  {"Hackers steal Umbra Online customer list", "Police are investigating, and customers are leaving."},
-	  {"Price war on the internet", "Umbra Online has to halve its prices to keep customers."},
+	  {"Price war in the cloud", "Umbra Online has to halve its prices to keep customers."},
 	  {"Umbra Online needs more cash", "New shares are being sold at a steep discount."}}},
 	{"WNTR", "Winterhaven Shipping", "Shipping", "Fourteen ships between Europe and Asia. Follows world trade.", 96, 0.017, 0.0002, 0.16,
 	 {{"Freight rates up for fifth week in a row", "Winterhaven has more free ships than its competitors."},
@@ -65,12 +65,12 @@ const FSelskapsmal Maler[] = {
 	  {"Freight rates fall sharply", "Too many new ships mean lower prices for everyone."},
 	  {"Winterhaven must replace engines", "New environmental rules arrive two years early."}}},
 	{"HILL", "Hollow Hill Games", "Entertainment", "Makes computer games. One game a year decides everything.", 31, 0.038, 0.0006, 0.10,
-	 {{"New Hollow Hill game gets top marks", "Three magazines call it the best of the year."},
-	  {"Hollow Hill sells out in one weekend", "Shops were asking for more boxes by Monday."},
+	 {{"New Hollow Hill game gets top marks", "Critics call it the best of the year."},
+	  {"Hollow Hill breaks sales record in one weekend", "Two million copies were downloaded by Monday."},
 	  {"Hollywood to film Hollow Hill game", "The company confirms that the contract is signed."},
-	  {"Hollow Hill game bundled with new console", "Every buyer will find a copy in the box."}},
+	  {"Hollow Hill game bundled with new console", "Every buyer gets a copy."}},
 	 {{"Hollow Hill delays its Christmas game", "It will arrive in February at the earliest, missing the holiday sales."},
-	  {"Bug wipes saved games", "Hollow Hill has to send new disks to everyone."},
+	  {"Bug wipes saved games", "Hollow Hill is rushing out a patch, but players are furious."},
 	  {"Lead developer quits Hollow Hill", "He is taking four colleagues with him."},
 	  {"Critics savage new Hollow Hill game", "Reviewers call it unfinished."}}},
 };
@@ -99,11 +99,11 @@ const FAvsender Avsendere[] = {
 	{"Fast Fortune Ltd", 0.12, true, "Yours sincerely,\nFast Fortune Ltd"}};
 
 const Oppgradering Oppgraderinger[] = {
-	{"Modem 33.6", "Get the news earlier",
-	 "Your old modem fetches the news 12 minutes after everyone else. This one takes 2 minutes, so you can act before the price has moved.", 4500},
-	{"16 MB memory", "Keep every program open",
+	{"Fiber 1000", "Get the news earlier",
+	 "Your old connection gets the news 12 minutes after everyone else. Fiber takes 2 minutes, so you can act before the price has moved.", 4500},
+	{"32 GB memory", "Keep every program open",
 	 "Your computer can only run two programs at a time. With more memory you can have the chart, the news and your mail open together.", 3000},
-	{"PriceWatch 2.0", "Alerts in the chart",
+	{"PriceWatch Pro", "Alerts in the chart",
 	 "Click in the chart to set an alert. PriceWatch stops the clock and tells you when the price gets there.", 2500}};
 
 double Klem(double V, double A, double B) { return V < A ? A : V > B ? B : V; }
@@ -194,8 +194,8 @@ std::string Marked::Dato(int64_t T, bool MedUkedag)
 	static const char* Uke[] = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 	static const char* Mnd[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
 	const int64_t D = T / DagMin;
-	// Dager siden 1970 til sivil dato (Howard Hinnants metode). 10. juni 1996 er dag 9657.
-	const int64_t Z = D + 9657 + 719468;
+	// Dager siden 1970 til sivil dato (Howard Hinnants metode). 10. juni 2024 er dag 19884.
+	const int64_t Z = D + 19884 + 719468;
 	const int64_t Era = Z / 146097;
 	const int64_t Doe = Z - Era * 146097;
 	const int64_t Yoe = (Doe - Doe / 1460 + Doe / 36524 - Doe / 146096) / 365;
@@ -412,7 +412,7 @@ void Marked::LagSelskapsnyhet(int I, double Effekt, bool)
 		H.N.Tittel = T[0];
 		H.N.Tekst = T[1];
 	}
-	H.Tid = Naa + (Forhistorie ? 0 : Har(EOppgradering::Modem) ? 2 : 12);
+	H.Tid = Naa + (Forhistorie ? 0 : Har(EOppgradering::Fiber) ? 2 : 12);
 	Ko.push_back(H);
 }
 
@@ -426,7 +426,7 @@ void Marked::LagMarkedsnyhet(double Effekt, bool)
 	H.N.Kilde = "The Market Post";
 	H.N.Retning = Effekt > 0 ? 1 : -1;
 	H.N.Handelsminutt = std::max(0, SisteHandelsminutt());
-	H.Tid = Naa + (Forhistorie ? 0 : Har(EOppgradering::Modem) ? 2 : 12);
+	H.Tid = Naa + (Forhistorie ? 0 : Har(EOppgradering::Fiber) ? 2 : 12);
 	Ko.push_back(H);
 }
 
