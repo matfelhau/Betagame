@@ -84,7 +84,6 @@ private:
 	FWidget Funnene();
 	FWidget Begrunnelsen();
 	FWidget Hintboks(float Bredde);
-	std::string Hintet() const;
 	FWidget Punktliste(const std::vector<kjerne::Punkt>& Punkter, const FLinearColor& Farge, float Bredde);
 	FWidget Overlegget();
 	FWidget Journalen();
@@ -105,4 +104,8 @@ private:
 	TMap<FString, float> Rulling;
 	TMap<FString, TSharedPtr<FFagstil>> Fagstiler;
 	float Tekstskala = 1.0f;
+
+	/** 0 er skjult, 1 viser hintet og 2 viser hva man kan gjøre. */
+	int32 Hinttrinn = 0;
+	std::string VistHint;
 };

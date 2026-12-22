@@ -137,7 +137,7 @@ bool Okt::SettPoeng(const std::string& Id, int Valgt)
 	if (Naa != EFase::Hos || Fasit == Ingen || Valgt < 0 || Valgt > 3) return false;
 	Egne[Id] = Valgt;
 	if (Valgt == Fasit) Poengfeil.erase(Id);
-	else Poengfeil[Id] = {Maalingsnavn(Id) + " " + A->V.Visning, "Du ga " + std::to_string(Valgt) + " poeng. Riktig er " + std::to_string(Fasit) + ".", ""};
+	else Poengfeil[Id] = {Maalingsnavn(Id) + " " + A->V.Visning, "Du ga " + std::to_string(Valgt) + " poeng. Riktig er " + std::to_string(Fasit) + "."};
 	return Valgt == Fasit;
 }
 
@@ -212,6 +212,26 @@ std::string Okt::FinnHint(const std::string& Hintfase) const
 	return Generelt;
 }
 
+std::string Okt::FinnMerHjelp(const std::string& Hintfase) const
+{
+	const auto Gir = [](const Tekster& Funn, const std::string& Id) { return Har(Funn, Id); };
+	for (const Hint& H : P.AlleHint)
+	{
+		if (H.Fase != Hintfase) continue;
+		for (const std::string& Id : H.Mangler)
+		{
+			if (HarFunn(Id)) continue;
+			for (const Syn& S : P.Ser) if (Gir(S.Funn, Id)) return U8(u8"Se nærmere på dette: ") + S.Sted + ".";
+			for (size_t I = 0; I < P.Sporsmaal.size(); ++I)
+			{
+				if (Gir(P.Sporsmaal[I].Funn, Id) && KanSporres(static_cast<int>(I))) return U8(u8"Prøv å spørre: «") + P.Sporsmaal[I].Tekst + U8(u8"»");
+			}
+			for (const Maaling& M : P.Maalinger) if (Gir(M.Funn, Id)) return U8(u8"Mål dette: ") + Maalingsnavn(M.Id) + ".";
+		}
+	}
+	return {};
+}
+
 Tilbakemelding Okt::Oppsummer() const
 {
 	Tilbakemelding T;
@@ -221,11 +241,11 @@ Tilbakemelding Okt::Oppsummer() const
 	for (const std::string& Id : Gjort)
 	{
 		const Tiltak* G = FinnId(P.AlleTiltak, Id);
-		if (G->Type == ETiltak::Skadelig) T.Alvorlig.push_back({G->Tekst, G->Hvorfor, G->Kilde});
+		if (G->Type == ETiltak::Skadelig) T.Alvorlig.push_back({G->Tekst, G->Hvorfor});
 	}
 	for (const Tiltak& M : P.AlleTiltak)
 	{
-		if (M.Forst && !Har(Gjort, M.Id)) T.Alvorlig.push_back({U8(u8"Du gjorde ikke dette: ") + M.Tekst, M.Hvorfor, M.Kilde});
+		if (M.Forst && !Har(Gjort, M.Id)) T.Alvorlig.push_back({U8(u8"Du gjorde ikke dette: ") + M.Tekst, M.Hvorfor});
 	}
 	const Valg* RiktigHast = DetRiktige(P.Hast);
 	const Valg* MinHast = Gyldig(Hast, P.Hast) ? &P.Hast[static_cast<size_t>(Hast)] : nullptr;
@@ -233,7 +253,7 @@ Tilbakemelding Okt::Oppsummer() const
 	if (!HastOk && RiktigHast)
 	{
 		Punkt Pkt{MinHast ? U8(u8"Du valgte: ") + MinHast->Tekst : U8(u8"Du vurderte ikke hvor raskt det hastet"),
-			(MinHast ? MinHast->Hvorfor + " " : "") + "Bedre: " + RiktigHast->Tekst + ". " + RiktigHast->Hvorfor, ""};
+			(MinHast ? MinHast->Hvorfor + " " : "") + "Bedre: " + RiktigHast->Tekst + ". " + RiktigHast->Hvorfor};
 		const bool ForSent = !MinHast || Hastegrad(MinHast->Id) < Hastegrad(RiktigHast->Id);
 		(ForSent ? T.Alvorlig : T.Feil).push_back(std::move(Pkt));
 	}
@@ -246,18 +266,18 @@ Tilbakemelding Okt::Oppsummer() const
 		if (!M.Forst || Sted == Gjort.end()) continue;
 		if (std::any_of(Gjort.begin(), Sted, [this](const std::string& Id) { return !FinnId(P.AlleTiltak, Id)->Forst; }))
 		{
-			T.Feil.push_back({U8(u8"Dette burde kommet først: ") + M.Tekst, M.Hvorfor, M.Kilde});
+			T.Feil.push_back({U8(u8"Dette burde kommet først: ") + M.Tekst, M.Hvorfor});
 		}
 	}
 
 	const Valg* RiktigMistanke = DetRiktige(P.Mistanke);
 	const Valg* MinMistanke = Gyldig(Mistanke, P.Mistanke) ? &P.Mistanke[static_cast<size_t>(Mistanke)] : nullptr;
 	const bool MistankeOk = MinMistanke && MinMistanke->Riktig;
-	if (MistankeOk) T.Fanget.push_back({"Du mistenkte: " + MinMistanke->Tekst, MinMistanke->Hvorfor, ""});
+	if (MistankeOk) T.Fanget.push_back({"Du mistenkte: " + MinMistanke->Tekst, MinMistanke->Hvorfor});
 	else if (RiktigMistanke)
 	{
 		T.Feil.push_back({MinMistanke ? "Du mistenkte: " + MinMistanke->Tekst : "Du valgte ingen mistanke",
-			(MinMistanke ? MinMistanke->Hvorfor + " " : "") + "Mer sannsynlig: " + RiktigMistanke->Tekst + ". " + RiktigMistanke->Hvorfor, ""});
+			(MinMistanke ? MinMistanke->Hvorfor + " " : "") + "Mer sannsynlig: " + RiktigMistanke->Tekst + ". " + RiktigMistanke->Hvorfor});
 	}
 	R.Post(MistankeOk, 2);
 
@@ -265,16 +285,16 @@ Tilbakemelding Okt::Oppsummer() const
 	{
 		const bool Funnet = HarFunn(F.Id);
 		if (F.Viktig) R.Post(Funnet, 1);
-		if (Funnet) T.Fanget.push_back({F.Tekst, F.Hvorfor, F.Kilde});
-		else if (F.Viktig) T.Glipp.push_back({F.Tekst, F.Hvorfor, F.Kilde});
+		if (Funnet) T.Fanget.push_back({F.Tekst, F.Hvorfor});
+		else if (F.Viktig) T.Glipp.push_back({F.Tekst, F.Hvorfor});
 	}
 	for (const Tiltak& M : P.AlleTiltak)
 	{
 		const bool Gjorde = Har(Gjort, M.Id);
 		if (M.Type == ETiltak::Viktig) R.Post(Gjorde, 2);
-		const Punkt Pkt{M.Tekst, M.Hvorfor, M.Kilde};
+		const Punkt Pkt{M.Tekst, M.Hvorfor};
 		if (Gjorde && (M.Type == ETiltak::Viktig || M.Type == ETiltak::Nyttig)) T.Fanget.push_back(Pkt);
-		else if (Gjorde && M.Type == ETiltak::Unodig) T.Feil.push_back({U8(u8"Unødvendig: ") + M.Tekst, M.Hvorfor, M.Kilde});
+		else if (Gjorde && M.Type == ETiltak::Unodig) T.Feil.push_back({U8(u8"Unødvendig: ") + M.Tekst, M.Hvorfor});
 		else if (!Gjorde && M.Type == ETiltak::Viktig && !M.Forst) T.Glipp.push_back(Pkt);
 	}
 
@@ -286,7 +306,7 @@ Tilbakemelding Okt::Oppsummer() const
 		const Valg* Riktig = DetRiktige(Alle);
 		if (Mitt && !Mitt->Riktig && Riktig)
 		{
-			T.Feil.push_back({std::string("ISBAR, ") + IsbarBokstaver[I], Mitt->Hvorfor + " Bedre: " + Riktig->Tekst, ""});
+			T.Feil.push_back({std::string("ISBAR, ") + IsbarBokstaver[I], Mitt->Hvorfor + " Bedre: " + Riktig->Tekst});
 		}
 	}
 
@@ -307,22 +327,18 @@ Tilbakemelding Okt::Oppsummer() const
 	}
 	T.Newsraad = NewsRaad(T.Newssum, Treer);
 	for (const auto& Feilen : Poengfeil) T.Feil.push_back(Feilen.second);
-	if (!Manglet.empty()) T.Glipp.push_back({"NEWS2 ble ikke fullstendig", U8(u8"Du manglet poeng for: ") + Manglet + ".", ""});
+	if (!Manglet.empty()) T.Glipp.push_back({"NEWS2 ble ikke fullstendig", U8(u8"Du manglet poeng for: ") + Manglet + "."});
 
 	for (const int I : Spurt)
 	{
 		const Sporsmal& S = P.Sporsmaal[static_cast<size_t>(I)];
-		if (!S.God) T.Feil.push_back({U8(u8"Du spurte: ") + S.Tekst, S.Hvorfor, ""});
+		if (!S.God) T.Feil.push_back({U8(u8"Du spurte: ") + S.Tekst, S.Hvorfor});
 	}
 
 	T.Prosent = R.Prosent();
 	if (T.Alvorlig.empty() && T.Prosent >= 80) T.Nivaa = ENivaa::Godt;
 	else if (T.Alvorlig.size() <= 1 && T.Prosent >= 50) T.Nivaa = ENivaa::Ok;
 	T.Tittel = T.Nivaa == ENivaa::Godt ? P.TittelGodt : T.Nivaa == ENivaa::Ok ? P.TittelOk : P.TittelSvakt;
-
-	const auto LeggTil = [&T](const std::string& Id) { if (!Id.empty() && !Har(T.Kilder, Id)) T.Kilder.push_back(Id); };
-	for (const std::string& K : P.Kilder) LeggTil(K);
-	for (const auto* L : {&T.Alvorlig, &T.Fanget, &T.Glipp, &T.Feil}) for (const Punkt& Pkt : *L) LeggTil(Pkt.Kilde);
 	return T;
 }
 

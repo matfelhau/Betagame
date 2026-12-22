@@ -6,7 +6,9 @@ Et øvingsspill i Unreal Engine 5.9 for en **førsteårs sykepleierstudent**. Sp
 - **Faglig riktighet går foran alt.** Hver faglig påstand har en kilde (helst norsk: Helsedirektoratet, FHI, Norsk legemiddelhåndbok, NEL, VAR, Sykepleien, NKT/kommunale USHT). Er noe usikkert, utelat det.
 - Sykepleier **observerer, vurderer og varsler. Legen stiller diagnosen** og forordner. Alternativene heter «Hva mistenker du?», aldri «diagnose». Legemidler gis bare etter forordning eller lokal prosedyre.
 - Forklar fagord, forkortelser og normalverdier første gang de møtes (ordlisten).
-- Øving med hint er standard, uten klokke som stresser. Ingen straff for å spørre mye. Alvorlige feil forklares, ikke hånes.
+- Øving er standard, uten klokke som stresser. Hint er skjult bak en liten knapp og kommer i to trinn. Ikke marker riktige valg på forhånd (Mathias, 2026-12-22).
+- Kilder vises ikke i spillet (Mathias, 2026-12-22). `kilde`-feltene brukes bare til å kontrollere innholdet.
+- Ingen straff for å spørre mye. Alvorlige feil forklares, ikke hånes.
 - Pasienten er et menneske: respektfull, troverdig muntlig tale, aldri en vits om demens.
 - Oppdiktede personer. Ingen ekte navn på institusjoner i pasientene.
 - Skriv korte, vanlige setninger. Ingen tankestrek, ingen piler.

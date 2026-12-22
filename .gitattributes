@@ -6,3 +6,6 @@
 *.pcf binary
 *.png binary
 *.wav binary
+*.fbx binary
+*.jpg binary
+*.ttf binary
