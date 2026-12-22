@@ -1,0 +1,8 @@
+* text=auto
+*.uasset binary
+*.umap binary
+*.dat binary
+*.glb binary
+*.pcf binary
+*.png binary
+*.wav binary
