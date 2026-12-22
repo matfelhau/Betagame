@@ -23,7 +23,7 @@ struct Replikk
 
 struct Avlesning { Verdi V; int Minutt = 0; };
 
-struct Punkt { std::string Tittel, Tekst, Kilde; };
+struct Punkt { std::string Tittel, Tekst; };
 
 enum class ENivaa { Svakt = 1, Ok, Godt };
 
@@ -39,7 +39,6 @@ struct Tilbakemelding
 	std::vector<NewsLinje> News; // slik pasienten var da spilleren kom
 	int Newssum = 0;
 	std::string Newsraad;
-	Tekster Kilder;              // id-er, uten gjentakelser
 };
 
 class Okt
@@ -109,6 +108,8 @@ public:
 
 	/** Hintet som passer best nå, eller tom tekst. Fase er en av hintfasene i pasientfilen. */
 	std::string FinnHint(const std::string& Hintfase) const;
+	/** Neste trinn: hva spilleren kan gjøre for å finne det første som mangler. Tom hvis ingenting mangler. */
+	std::string FinnMerHjelp(const std::string& Hintfase) const;
 
 	Tilbakemelding Oppsummer() const;
 

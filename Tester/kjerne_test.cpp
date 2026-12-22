@@ -105,6 +105,7 @@ static void TestSpill(const Pasient& P)
 		O.GaaInn();
 		SJEKK(O.SisteReplikk().Tekst == "Hvor er jeg?" && O.SisteReplikk().Uttrykk == "forvirret");
 		SJEKK(!O.KanSporres(1) && O.FinnHint("snakk") == "Hvem kjenner ham?" && O.FinnHint("mal").empty());
+		SJEKK(O.FinnMerHjelp("mal").empty() && O.FinnMerHjelp("snakk").find(P.Sporsmaal[1].Tekst) == std::string::npos); // røper ikke et spørsmål som er låst
 		O.Spor(1);
 		SJEKK(!O.HarFunn("nytt"));
 		O.Spor(0); O.Spor(0);                                  // samme spørsmål koster bare tid én gang
@@ -131,7 +132,6 @@ static void TestSpill(const Pasient& P)
 		const Tilbakemelding T = O.Oppsummer();
 		SJEKK(O.Fase() == EFase::Ferdig && T.Nivaa == ENivaa::Godt && T.Prosent == 100 && T.Tittel == "Godt");
 		SJEKK(T.Alvorlig.empty() && T.Glipp.empty() && T.Feil.empty() && T.Newssum == 5 && T.News.size() == 7);
-		SJEKK((T.Kilder == Tekster{"k1", "k2"}));
 	}
 	{
 		// Summen vises først når alle sju poengene er riktige

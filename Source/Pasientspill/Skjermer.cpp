@@ -39,12 +39,6 @@ FString Stedsnavn(const std::string& Sted)
 	return S.Left(1).ToUpper() + S.Mid(1);
 }
 
-FString Kildenavn(const std::vector<kjerne::Kilde>& Alle, const std::string& Id)
-{
-	const kjerne::Kilde* K = kjerne::FinnId(Alle, Id);
-	return K ? Str(K->Tittel) + TEXT(", ") + Str(K->Utgiver) : FString();
-}
-
 const kjerne::NewsRad* NewsRaden(const std::string& Id)
 {
 	for (const kjerne::NewsRad& R : kjerne::NewsRader()) if (Id == R.Id) return &R;
@@ -337,27 +331,32 @@ SGrensesnitt::FWidget SGrensesnitt::Observasjoner()
 			Spill->ValgtMaaling = I;
 		}, EKeys::Invalid, FMargin(4, 7)));
 	}
-	Legg(Del, Rull(TEXT("observasjoner"), Rader, Hintet().empty() ? 920.0f : 780.0f), 10);
+	Legg(Del, Rull(TEXT("observasjoner"), Rader, Hinttrinn == 0 ? 900.0f : 720.0f), 10);
 	Legg(Del, Hintboks(Sidetekst));
 	return Del;
-}
-
-std::string SGrensesnitt::Hintet() const
-{
-	if (!Spill->Fremgang.Hint) return {};
-	const ESkjerm V = Spill->Skjerm;
-	return Spill->Okt->FinnHint(V == ESkjerm::Se ? "se" : V == ESkjerm::Maal ? "mal" : V == ESkjerm::Vurder ? "vurder" : V == ESkjerm::Tiltak ? "tiltak" : V == ESkjerm::Isbar ? "isbar" : "snakk");
 }
 
 SGrensesnitt::FWidget SGrensesnitt::Hintboks(float Bredde)
 {
 	const FStil& S = FStil::Hent();
-	const std::string Hint = Hintet();
+	const ESkjerm V = Spill->Skjerm;
+	const char* Fase = V == ESkjerm::Se ? "se" : V == ESkjerm::Maal ? "mal" : V == ESkjerm::Vurder ? "vurder" : V == ESkjerm::Tiltak ? "tiltak" : V == ESkjerm::Isbar ? "isbar" : "snakk";
+	const std::string Hint = Spill->Fremgang.Hint ? Spill->Okt->FinnHint(Fase) : std::string();
+	if (Hint != VistHint) { VistHint = Hint; Hinttrinn = 0; } // et nytt hint starter alltid skjult
 	if (Hint.empty()) return SNew(SBox);
+
+	const auto Neste = [this, &S](const TCHAR* Navn, const TCHAR* Ord)
+	{
+		return Knapp(Navn, Tekst(Ord, 17, S.Dempet, 200), EKnapp::Rad, [this] { ++Hinttrinn; Spill->Endret(); }, EKeys::H, FMargin(8, 5));
+	};
+	if (Hinttrinn == 0) return SNew(SBox).HAlign(HAlign_Right).Padding(FMargin(0, 8, 8, 0))[Neste(TEXT("hint"), TEXT("Trenger du hjelp?"))];
+
+	const std::string Mer = Spill->Okt->FinnMerHjelp(Fase);
 	const TSharedRef<SVerticalBox> Linjer = SNew(SVerticalBox);
-	Legg(Linjer, Tekst(TEXT("Hint"), 19, S.Blekk, Bredde - 36, ESkrift::Halvfet));
-	Legg(Linjer, Fagtekst(Hint, 19, Bredde - 36), 2);
-	return SNew(SBox).Padding(FMargin(0, 14, 8, 0))[Boks(Linjer, S.Lysflate, FMargin(18, 13))];
+	Legg(Linjer, Fagtekst(Hint, 18, Bredde - 8));
+	if (Hinttrinn > 1 && !Mer.empty()) Legg(Linjer, Fagtekst(Mer, 18, Bredde - 8), 6);
+	else if (!Mer.empty()) Legg(Linjer, SNew(SBox).HAlign(HAlign_Right)[Neste(TEXT("mer_hjelp"), TEXT("Mer hjelp"))], 2);
+	return SNew(SBox).Padding(FMargin(0, 12, 8, 0))[Linjer];
 }
 
 SGrensesnitt::FWidget SGrensesnitt::Maalingen()
@@ -638,21 +637,8 @@ SGrensesnitt::FWidget SGrensesnitt::Tilbakemeldingen()
 			+ SHorizontalBox::Slot()[Tekst(Str(kjerne::Maalingsnavn(N.Id)) + TEXT(", ") + Str(N.Visning), 19, S.PaaMork, Morktekst - 40)]
 			+ SHorizontalBox::Slot().AutoWidth()[Tekst(Tall(N.Poeng), 19, S.PaaMork, 40, ESkrift::Halvfet)], 7);
 	}
-	const TSharedRef<SVerticalBox> Kilder = SNew(SVerticalBox);
-	Legg(Kilder, Overskrift(TEXT("Kilder"), Mork, 21));
-	for (const std::string& Id : T.Kilder)
-	{
-		const kjerne::Kilde* K = kjerne::FinnId(Spill->Kilder, Id);
-		if (!K) continue;
-		const FString Adresse = Str(K->Url);
-		Legg(Kilder, Knapp(TEXT("kilde:") + Str(Id), Tekst(Kildenavn(Spill->Kilder, Id), 17, S.Gronn, Mork - 24), EKnapp::Rad, [Adresse]
-		{
-			if (Adresse.StartsWith(TEXT("https://"))) FPlatformProcess::LaunchURL(*Adresse, nullptr, nullptr);
-		}, EKeys::Invalid, FMargin(8, 5)), 2);
-	}
 	const TSharedRef<SVerticalBox> Hoyre = SNew(SVerticalBox);
 	Legg(Hoyre, Boks(News, S.Morkflate, FMargin(28, 22)));
-	Legg(Hoyre, Kilder, 20);
 
 	const TSharedRef<SVerticalBox> Alt = SNew(SVerticalBox);
 	if (!T.Alvorlig.empty())
@@ -762,7 +748,6 @@ SGrensesnitt::FWidget SGrensesnitt::Ordlisten()
 			Legg(Normalt, Tekst(Str(O.Normalt), 21, S.Blekk, Hoyre - 40), 2);
 			Legg(Del, Boks(Normalt, S.Lysflate, FMargin(20, 14)), 18);
 		}
-		Legg(Del, Tekst(TEXT("Kilde: ") + Kildenavn(Spill->Kilder, O.Kilde), 17, S.Dempet, Hoyre), 18);
 	}
 	const TSharedRef<SVerticalBox> Vindu = SNew(SVerticalBox);
 	Legg(Vindu, Overskrift(TEXT("Ordliste"), 400, 28));
