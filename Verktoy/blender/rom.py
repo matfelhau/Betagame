@@ -251,7 +251,7 @@ def lys(type_, pos, mot, w, farge, str_=.1, **k):
     if type_ == "AREA": d.size = str_
     if type_ == "SPOT": d.spot_size = R(130); d.spot_blend = .6; d.shadow_soft_size = .03
 lys("SPOT", (LX, LY - .07, BORD + .262), (LX, LY - .07, BORD), 5.5, (1, .66, .34))
-lys("SPOT", (LX, LY - .07, BORD + .345), (LX, LY + .3, BORD + 1), 1.6, (1, .66, .34))
+lys("SPOT", (LX, LY - .07, BORD + .42), (LX, LY + .3, BORD + 1), 1.6, (1, .66, .34))
 lys("AREA", (VX, VY + .3, VZ + .3), (-.1, -.3, BORD), 9, (.42, .50, 1), .7)
 lys("AREA", (-.6, -1.4, 1.3), (0, 0, 0), 5, (1, .72, .50), 1.0)
 W = bpy.data.worlds.new("w"); S.world = W; W.use_nodes = True; W.node_tree.nodes["Background"].inputs[0].default_value = (.10, .12, .22, 1); W.node_tree.nodes["Background"].inputs[1].default_value = .12
