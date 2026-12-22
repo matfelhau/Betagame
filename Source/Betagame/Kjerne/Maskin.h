@@ -127,6 +127,7 @@ private:
 	size_t SettNyheter = 0, SettPost = 0;
 };
 
-std::string Tall(double V, int Desimaler = 0);      // 1 234,50
-std::string Prosent(double Andel);                  // +1,2 %
+std::string Tall(double V, int Desimaler = 0);      // 1,234.50
+std::string Dollar(double V);                       // $1,234
+std::string Prosent(double Andel);                  // +1.2%
 }

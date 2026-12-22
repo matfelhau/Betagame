@@ -19,92 +19,92 @@ struct FSelskapsmal
 };
 
 const FSelskapsmal Maler[] = {
-	{"NATT", "Nattlys Kraft", "Energi", "Vannkraft og vindmøller. Tjener mest når strømmen er dyr.", 142, 0.012, 0.0004, 0.24,
-	 {{"Nattlys Kraft vinner storkontrakt i Danmark", "Avtalen varer i åtte år og er den største i selskapets historie."},
-	  {"Tørr sommer sender strømprisen til værs", "Nattlys Kraft sitter med fulle magasiner og kan selge dyrt."},
-	  {"Nattlys Kraft får bygge ny vindpark", "Departementet sa ja etter tre års behandling."},
-	  {"Kutter kostnader raskere enn ventet", "Nattlys Kraft sier at sparingen gir full virkning allerede i år."}},
-	 {{"Turbinhavari stanser Nattlys Kraft", "Reparasjonen kan ta flere uker, opplyser driftssjefen."},
-	  {"Regnet høljer ned og strømprisen faller", "Magasinene renner over, og Nattlys Kraft må selge billig."},
-	  {"Nei til ny vindpark", "Nattlys Kraft må skrive av planleggingen som tap."},
-	  {"Kommunene vil ha mer i skatt", "Forslaget rammer Nattlys Kraft hardere enn konkurrentene."}}},
-	{"FJEL", "Fjellfisk", "Oppdrett", "Røye og laks fra lukkede anlegg i fjellet. Svinger med fiskeprisen.", 58, 0.019, 0.0005, 0.18,
-	 {{"Japan vil ha mer fisk fra Fjellfisk", "Kjøperen dobler bestillingen fra nyttår."},
-	  {"Fiskeprisen på høyeste nivå på to år", "Fjellfisk har usolgt fisk og tjener godt på oppgangen."},
-	  {"Nytt anlegg åpner før tiden", "Fjellfisk kan slakte de første fiskene allerede i høst."},
-	  {"Fjellfisk får prisen for beste kvalitet", "Hotellkjeder i tre land har alt tatt kontakt."}},
-	 {{"Sykdom i to av anleggene til Fjellfisk", "Mattilsynet krever at all fisken i anleggene slaktes."},
-	  {"Fiskeprisen stuper", "For mye fisk i markedet presser Fjellfisk."},
-	  {"Rømming fra Fjellfisk", "Flere tusen fisk er på frifot, og bot er varslet."},
-	  {"Storkunde bytter ut Fjellfisk", "Kjeden mener prisen er blitt for høy."}}},
-	{"TROL", "Trollheim Robotikk", "Teknologi", "Bygger industriroboter. Små kvartaler, store kontrakter.", 215, 0.022, 0.0009, 0.18,
-	 {{"Bilfabrikk bestiller 400 roboter fra Trollheim", "Leveringen starter til våren og fyller fabrikken i halvannet år."},
-	  {"Trollheim viser robot som kan sy", "Klesprodusenter sto i kø på messen i Hannover."},
-	  {"Trollheim henter toppsjef fra konkurrenten", "Hun skal lede satsingen i USA."},
-	  {"Patentseier til Trollheim", "Retten ga selskapet medhold på alle punkter."}},
-	 {{"Robot fra Trollheim løp løpsk", "Ingen ble skadet, men kunden stanser hele linjen."},
-	  {"Trollheim utsetter ny modell", "Programvaren er ikke klar, og kundene må vente til neste år."},
-	  {"Grunnleggeren selger seg ned i Trollheim", "Han kaller det en privat sak."},
-	  {"Trollheim taper patentsak", "Selskapet må betale erstatning til en konkurrent."}}},
-	{"SKYG", "Skygge Data", "Teknologi", "Internett for folk flest. Vokser fort, tjener lite.", 74, 0.030, 0.0012, 0.14,
-	 {{"Skygge Data passerer 100 000 kunder", "Veksten er dobbelt så høy som i fjor."},
-	  {"Telegigant vurderer bud på Skygge Data", "Partene bekrefter at det er samtaler."},
-	  {"Skygge Data kobler på alle skolene i fylket", "Avtalen gir faste inntekter i fem år."},
-	  {"Skygge Data tjener penger for første gang", "Overskuddet er lite, men ingen hadde ventet det."}},
-	 {{"Skygge Data var nede hele natten", "Kundene fikk verken e-post eller nettsider."},
-	  {"Hackere tok kundelisten til Skygge Data", "Politiet etterforsker, og kundene sier opp."},
-	  {"Priskrig på internett", "Skygge Data må halvere prisen for å holde på kundene."},
-	  {"Skygge Data må hente mer penger", "Nye aksjer selges med stor rabatt."}}},
-	{"VINT", "Vinterhavn Rederi", "Shipping", "Fjorten skip mellom Europa og Asia. Følger verdenshandelen.", 96, 0.017, 0.0002, 0.16,
-	 {{"Fraktratene opp for femte uke på rad", "Vinterhavn har flere ledige skip enn konkurrentene."},
-	  {"Vinterhavn selger gammelt skip med gevinst", "Kjøperen betalte langt over det meglerne ventet."},
-	  {"Lang kontrakt til Vinterhavn", "Seks skip er leid ut i fire år."},
-	  {"Billigere drivstoff løfter Vinterhavn", "Selskapet sparer millioner hver måned."}},
-	 {{"Skip fra Vinterhavn på grunn", "Mannskapet er trygt, men lasten kan være tapt."},
-	  {"Havnestreik lammer Vinterhavn", "Fem skip ligger fast, og hver dag koster penger."},
-	  {"Fraktratene faller kraftig", "For mange nye skip gir lavere pris for alle."},
-	  {"Vinterhavn må bytte motorer", "Nye miljøkrav kommer to år før planen."}}},
-	{"BERG", "Bergtatt Spill", "Underholdning", "Lager dataspill. Ett spill i året avgjør alt.", 31, 0.038, 0.0006, 0.10,
-	 {{"Nytt spill fra Bergtatt får toppkarakter", "Tre blader kaller det årets beste."},
-	  {"Bergtatt selger ut på én helg", "Butikkene ber om nye esker allerede mandag."},
-	  {"Hollywood vil filme spillet til Bergtatt", "Selskapet bekrefter at kontrakten er signert."},
-	  {"Bergtatt med på ny spillkonsoll", "Spillet følger med i esken til alle kjøpere."}},
-	 {{"Bergtatt utsetter julespillet", "Det kommer tidligst i februar, og julesalget ryker."},
-	  {"Feil sletter lagrede spill", "Bergtatt må sende ut nye disketter til alle."},
-	  {"Sjefsutvikleren forlater Bergtatt", "Han tar med seg fire kolleger."},
-	  {"Slakt av nytt spill fra Bergtatt", "Anmelderne kaller det uferdig."}}},
+	{"FALL", "Fallwater Power", "Energy", "Hydro plants and wind farms. Earns most when electricity is expensive.", 142, 0.012, 0.0004, 0.24,
+	 {{"Fallwater Power wins major Danish contract", "The deal runs for eight years and is the largest in the company's history."},
+	  {"Dry summer sends power prices soaring", "Fallwater Power has full reservoirs and can sell at a premium."},
+	  {"Fallwater Power cleared to build new wind farm", "The ministry said yes after a three-year review."},
+	  {"Costs falling faster than expected", "Fallwater Power says the savings will take full effect this year."}},
+	 {{"Turbine failure halts Fallwater Power", "Repairs could take several weeks, says the head of operations."},
+	  {"Heavy rain drags down power prices", "The reservoirs are overflowing, and Fallwater Power has to sell cheap."},
+	  {"New wind farm rejected", "Fallwater Power must write off the planning costs."},
+	  {"Local councils want higher taxes", "The proposal would hit Fallwater Power harder than its rivals."}}},
+	{"COLD", "Coldwater Fisheries", "Fish farming", "Char and salmon from enclosed mountain farms. Moves with the price of fish.", 58, 0.019, 0.0005, 0.18,
+	 {{"Japan wants more fish from Coldwater", "The buyer is doubling its order from New Year."},
+	  {"Fish prices at a two-year high", "Coldwater has unsold stock and gains from the rise."},
+	  {"New farm opens ahead of schedule", "Coldwater can bring its first fish to market this autumn."},
+	  {"Coldwater wins top quality award", "Hotel chains in three countries have already been in touch."}},
+	 {{"Disease found at two Coldwater farms", "Inspectors have ordered all fish at the sites destroyed."},
+	  {"Fish prices plunge", "Too much fish on the market is squeezing Coldwater."},
+	  {"Mass escape at Coldwater", "Thousands of fish are on the loose, and a fine is on its way."},
+	  {"Major customer drops Coldwater", "The chain says the price has become too high."}}},
+	{"TROL", "Trollheim Robotics", "Technology", "Builds industrial robots. Small quarters, big contracts.", 215, 0.022, 0.0009, 0.18,
+	 {{"Car maker orders 400 Trollheim robots", "Deliveries start in spring and will fill the factory for 18 months."},
+	  {"Trollheim unveils a robot that can sew", "Clothing makers lined up at the trade fair in Hanover."},
+	  {"Trollheim hires top executive from rival", "She will lead the push into the United States."},
+	  {"Patent victory for Trollheim", "The court sided with the company on every point."}},
+	 {{"Trollheim robot runs wild", "No one was hurt, but the customer has shut down the whole line."},
+	  {"Trollheim delays new model", "The software isn't ready, and customers must wait until next year."},
+	  {"Founder sells shares in Trollheim", "He calls it a private matter."},
+	  {"Trollheim loses patent case", "The company must pay damages to a competitor."}}},
+	{"UMBR", "Umbra Online", "Technology", "Internet for ordinary people. Growing fast, earning little.", 74, 0.030, 0.0012, 0.14,
+	 {{"Umbra Online passes 100,000 customers", "Growth is twice as fast as last year."},
+	  {"Phone giant considers bid for Umbra Online", "Both sides confirm that they are talking."},
+	  {"Umbra Online to connect every school in the county", "The deal brings steady income for five years."},
+	  {"Umbra Online posts first ever profit", "It is a small one, but nobody saw it coming."}},
+	 {{"Umbra Online down all night", "Customers had no e-mail and no web pages."},
+	  {"Hackers steal Umbra Online customer list", "Police are investigating, and customers are leaving."},
+	  {"Price war on the internet", "Umbra Online has to halve its prices to keep customers."},
+	  {"Umbra Online needs more cash", "New shares are being sold at a steep discount."}}},
+	{"WNTR", "Winterhaven Shipping", "Shipping", "Fourteen ships between Europe and Asia. Follows world trade.", 96, 0.017, 0.0002, 0.16,
+	 {{"Freight rates up for fifth week in a row", "Winterhaven has more free ships than its competitors."},
+	  {"Winterhaven sells old ship at a profit", "The buyer paid far more than brokers expected."},
+	  {"Long contract for Winterhaven", "Six ships have been chartered for four years."},
+	  {"Cheaper fuel lifts Winterhaven", "The company is saving millions every month."}},
+	 {{"Winterhaven ship runs aground", "The crew is safe, but the cargo may be lost."},
+	  {"Port strike paralyses Winterhaven", "Five ships are stuck, and every day costs money."},
+	  {"Freight rates fall sharply", "Too many new ships mean lower prices for everyone."},
+	  {"Winterhaven must replace engines", "New environmental rules arrive two years early."}}},
+	{"HILL", "Hollow Hill Games", "Entertainment", "Makes computer games. One game a year decides everything.", 31, 0.038, 0.0006, 0.10,
+	 {{"New Hollow Hill game gets top marks", "Three magazines call it the best of the year."},
+	  {"Hollow Hill sells out in one weekend", "Shops were asking for more boxes by Monday."},
+	  {"Hollywood to film Hollow Hill game", "The company confirms that the contract is signed."},
+	  {"Hollow Hill game bundled with new console", "Every buyer will find a copy in the box."}},
+	 {{"Hollow Hill delays its Christmas game", "It will arrive in February at the earliest, missing the holiday sales."},
+	  {"Bug wipes saved games", "Hollow Hill has to send new disks to everyone."},
+	  {"Lead developer quits Hollow Hill", "He is taking four colleagues with him."},
+	  {"Critics savage new Hollow Hill game", "Reviewers call it unfinished."}}},
 };
 constexpr int AntallSelskaper = 6;
 
 const char* MarkedPluss[][2] = {
-	{"Sentralbanken setter ned renten", "Billigere lån gir håp om bedre tider for bedriftene."},
-	{"Færre ledige enn på ti år", "Folk bruker mer penger, viser ferske tall."},
-	{"Rekord på børsen i New York", "Oppgangen smitter over på resten av verden."}};
+	{"Central bank cuts interest rates", "Cheaper loans raise hopes of better times for business."},
+	{"Unemployment at a ten-year low", "People are spending more, new figures show."},
+	{"Record high on Wall Street", "The rally is spreading to the rest of the world."}};
 const char* MarkedMinus[][2] = {
-	{"Sentralbanken setter opp renten", "Lån blir dyrere, og bedriftene må spare."},
-	{"Kraftig fall på børsene i Asia", "Investorer selger først og spør etterpå."},
-	{"Prisene stiger raskere enn ventet", "Økonomer frykter flere rentehopp."}};
+	{"Central bank raises interest rates", "Loans get more expensive, and companies must cut back."},
+	{"Asian markets tumble", "Investors are selling first and asking questions later."},
+	{"Prices rising faster than expected", "Economists fear more rate hikes."}};
 const char* Smaanytt[][2] = {
-	{"%s bytter logo", "Den nye er nesten lik den gamle, sier de ansatte."},
-	{"%s inviterer til åpen dag", "Det blir vafler og omvisning på lørdag."},
-	{"%s flytter inn i nytt hovedkontor", "Flyttingen skal ikke påvirke driften."},
-	{"%s sponser byens håndballag", "Avtalen gjelder ut sesongen."}};
+	{"%s changes its logo", "Staff say the new one looks almost like the old one."},
+	{"%s to hold open day", "There will be waffles and guided tours on Saturday."},
+	{"%s moves into new headquarters", "The move will not affect operations."},
+	{"%s sponsors local football team", "The deal lasts until the end of the season."}};
 
 struct FAvsender { const char* Navn; double Treff; bool Svindler; const char* Hilsen; };
 // Treffsikkerheten vises aldri. Spilleren må lære hvem som er til å stole på.
 const FAvsender Avsendere[] = {
-	{"Rolf Enger", 0.82, false, "Hilsen Rolf\nRegnskap, 3. etasje"},
-	{"Klara Moe", 0.64, false, "Klem fra Klara"},
-	{"Børsuglen", 0.45, false, "- Børsuglen\nUgler ser i mørket"},
-	{"Hurtig Rikdom AS", 0.12, true, "Med vennlig hilsen\nHurtig Rikdom AS"}};
+	{"Ralph Emerson", 0.82, false, "Regards, Ralph\nAccounting, 3rd floor"},
+	{"Clara Moss", 0.64, false, "Love, Clara"},
+	{"Night Owl", 0.45, false, "- Night Owl\nOwls see in the dark"},
+	{"Fast Fortune Ltd", 0.12, true, "Yours sincerely,\nFast Fortune Ltd"}};
 
 const Oppgradering Oppgraderinger[] = {
-	{"Modem 33.6", "Nyhetene kommer tidligere",
-	 "Det gamle modemet henter nyhetene 12 minutter etter alle andre. Med dette får du dem etter 2 minutter, før kursen har rukket å flytte seg.", 4500},
-	{"16 MB minne", "Ha alle programmer åpne",
-	 "Maskinen klarer bare to programmer om gangen. Med mer minne kan du ha grafen, nyhetene og e-posten åpne samtidig.", 3000},
-	{"Kursvakt 2.0", "Varsler rett i grafen",
-	 "Høyreklikk i grafen og sett et varsel. Kursvakt stopper klokken og sier fra når kursen treffer.", 2500}};
+	{"Modem 33.6", "Get the news earlier",
+	 "Your old modem fetches the news 12 minutes after everyone else. This one takes 2 minutes, so you can act before the price has moved.", 4500},
+	{"16 MB memory", "Keep every program open",
+	 "Your computer can only run two programs at a time. With more memory you can have the chart, the news and your mail open together.", 3000},
+	{"PriceWatch 2.0", "Alerts in the chart",
+	 "Click in the chart to set an alert. PriceWatch stops the clock and tells you when the price gets there.", 2500}};
 
 double Klem(double V, double A, double B) { return V < A ? A : V > B ? B : V; }
 
@@ -186,13 +186,13 @@ bool Marked::Aapent() const
 std::string Marked::Klokkeslett(int64_t T)
 {
 	char B[16];
-	std::snprintf(B, sizeof B, "%02d.%02d", static_cast<int>(T % DagMin / 60), static_cast<int>(T % 60));
+	std::snprintf(B, sizeof B, "%02d:%02d", static_cast<int>(T % DagMin / 60), static_cast<int>(T % 60));
 	return B;
 }
 std::string Marked::Dato(int64_t T, bool MedUkedag)
 {
-	static const char* Uke[] = {"man", "tir", "ons", "tor", "fre", "lør", "søn"};
-	static const char* Mnd[] = {"jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des"};
+	static const char* Uke[] = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
+	static const char* Mnd[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
 	const int64_t D = T / DagMin;
 	// Dager siden 1970 til sivil dato (Howard Hinnants metode). 10. juni 1996 er dag 9657.
 	const int64_t Z = D + 9657 + 719468;
@@ -204,8 +204,8 @@ std::string Marked::Dato(int64_t T, bool MedUkedag)
 	const int Dag = static_cast<int>(Doy - (153 * Mp + 2) / 5 + 1);
 	const int M = static_cast<int>(Mp < 10 ? Mp + 3 : Mp - 9);
 	char B[40];
-	if (MedUkedag) std::snprintf(B, sizeof B, "%s %d. %s", Uke[D % 7], Dag, Mnd[M - 1]);
-	else std::snprintf(B, sizeof B, "%d. %s", Dag, Mnd[M - 1]);
+	if (MedUkedag) std::snprintf(B, sizeof B, "%s %d %s", Uke[D % 7], Dag, Mnd[M - 1]);
+	else std::snprintf(B, sizeof B, "%d %s", Dag, Mnd[M - 1]);
 	return B;
 }
 int64_t Marked::KalenderFraHandel(int H)
@@ -230,8 +230,8 @@ void Marked::NyttSpill(uint64_t Fro)
 		Instr.push_back(I);
 	}
 	Instrument F;
-	F.Ticker = "BRED"; F.Navn = "Breddefondet"; F.Bransje = "Fond"; F.Fond = true;
-	F.Om = "Eier litt av alle seks selskapene. Kjøp og salg skjer til kursen ved stengetid.";
+	F.Ticker = "BROD"; F.Navn = "Broadview Fund"; F.Bransje = "Fund"; F.Fond = true;
+	F.Om = "Owns a little of all six companies. Orders are filled at the closing price.";
 	Instr.push_back(F);
 	Pos.assign(Instr.size(), Posisjon());
 
@@ -246,10 +246,10 @@ void Marked::NyttSpill(uint64_t Fro)
 	for (Nyhet& N : Nyheter) N.Lest = true;
 
 	LagTips();
-	SendEpost("Marte Lien", "Velkommen til maskinen",
-		"Hei!\n\nMaskinen til onkel er din nå. Han lot 20 000 kroner stå på kontoen og en lapp der det sto: «Ikke stol på alle.»\n\n"
-		"Åpne Megleren for å handle. Dra i grafen for å gå bakover i tid, bruk hjulet for å zoome, og høyreklikk for å handle rett i grafen.\n\n"
-		"Husleien på 800 kroner trekkes hver fredag.\n\nHilsen Marte");
+	SendEpost("Martha Lane", "Welcome to the computer",
+		"Hi!\n\nUncle's computer is yours now. He left $20,000 in the account and a note that said: \"Trust no one.\"\n\n"
+		"Open Broker to trade. Drag the chart to go back in time, use the wheel to zoom, and click in the chart to trade right there.\n\n"
+		"The rent of $800 is taken every Friday.\n\nMartha");
 }
 
 // ---------------------------------------------------------------- tiden går
@@ -332,7 +332,7 @@ void Marked::Stenging()
 			Handler.push_back({SisteHandelsminutt(), O.Instr, -O.Antall, K});
 		}
 	}
-	if (!Fondsordrer.empty()) Beskjeder.push_back({"Breddefondet", "Fondsordren er gjennomført til dagens sluttkurs."});
+	if (!Fondsordrer.empty()) Beskjeder.push_back({"Broadview Fund", "Your fund order was filled at today's closing price."});
 	Fondsordrer.clear();
 
 	for (Instrument& I : Instr)
@@ -342,7 +342,7 @@ void Marked::Stenging()
 	{
 		Kontanter -= 800;
 		if (Kontanter < 0)
-			SendEpost("Husverten", "Du mangler penger", "Husleien er trukket, og kontoen er i minus. Selg noe før neste fredag.\n\nHusverten");
+			SendEpost("Your landlord", "You are short of money", "The rent has been taken and your account is overdrawn. Sell something before next Friday.\n\nYour landlord");
 	}
 }
 
@@ -397,7 +397,7 @@ void Marked::LagSelskapsnyhet(int I, double Effekt, bool)
 	H.N.Selskap = I;
 	H.N.Handelsminutt = std::max(0, SisteHandelsminutt());
 	H.N.Retning = Effekt > 0 ? 1 : Effekt < 0 ? -1 : 0;
-	H.N.Kilde = "Børsavisen";
+	H.N.Kilde = "The Market Post";
 	if (Effekt == 0)
 	{
 		const auto& T = Smaanytt[Rng.Heltall(4)];
@@ -423,7 +423,7 @@ void Marked::LagMarkedsnyhet(double Effekt, bool)
 	const auto& T = Effekt > 0 ? MarkedPluss[Rng.Heltall(3)] : MarkedMinus[Rng.Heltall(3)];
 	H.N.Tittel = T[0];
 	H.N.Tekst = T[1];
-	H.N.Kilde = "Børsavisen";
+	H.N.Kilde = "The Market Post";
 	H.N.Retning = Effekt > 0 ? 1 : -1;
 	H.N.Handelsminutt = std::max(0, SisteHandelsminutt());
 	H.Tid = Naa + (Forhistorie ? 0 : Har(EOppgradering::Modem) ? 2 : 12);
@@ -454,18 +454,18 @@ void Marked::LagTips()
 	std::string Emne, T;
 	if (A.Svindler)
 	{
-		Emne = "KJØP " + Instr[I].Ticker + " NÅ!!!";
-		T = "Kjære investor,\n\n" + Navn + " skal til himmels! Våre eksperter ser en dobling denne uken. Kjøp før alle andre gjør det.\n\n";
+		Emne = "BUY " + Instr[I].Ticker + " NOW!!!";
+		T = "Dear investor,\n\n" + Navn + " is going to the moon! Our experts expect it to double this week. Buy before everyone else does.\n\n";
 	}
 	else if (Opp)
 	{
-		Emne = "Noe på gang i " + Navn;
-		T = "Hei,\n\nJeg hører at " + Navn + " har gode nyheter på vei. Det kommer nok ut i løpet av et par dager. Du har det ikke fra meg.\n\n";
+		Emne = "News coming at " + Navn;
+		T = "Hi,\n\nI hear that " + Navn + " has good news on the way. It should be out within a couple of days. You didn't hear it from me.\n\n";
 	}
 	else
 	{
-		Emne = "Pass deg for " + Navn;
-		T = "Hei,\n\nHar du aksjer i " + Navn + "? Da ville jeg solgt. Folk der inne er bekymret, og det blir nok kjent snart.\n\n";
+		Emne = "Careful with " + Navn;
+		T = "Hi,\n\nDo you own shares in " + Navn + "? I would sell. People on the inside are worried, and it will probably come out soon.\n\n";
 	}
 	SendEpost(A.Navn, Emne, T + A.Hilsen, I);
 }
@@ -493,16 +493,16 @@ int64_t Marked::MaksKjop(int I) const
 
 std::string Marked::Kjop(int I, int64_t Antall)
 {
-	if (Antall <= 0) return "Velg hvor mange du vil kjøpe.";
+	if (Antall <= 0) return "Choose how many to buy.";
 	const double K = Instr[I].Kurs;
-	if (Antall > MaksKjop(I)) return "Du har ikke nok penger på kontoen.";
+	if (Antall > MaksKjop(I)) return "You don't have enough cash.";
 	if (Instr[I].Fond)
 	{
 		Kontanter -= Antall * K;
 		Fondsordrer.push_back({I, Antall * K, 0, true});
 		return "";
 	}
-	if (!Aapent()) return "Børsen er stengt. Den åpner kl. 09.00 på hverdager.";
+	if (!Aapent()) return "The market is closed. It opens at 09:00 on weekdays.";
 	Posisjon& P = Pos[I];
 	Kontanter -= Antall * K + Kurtasje(Antall * K);
 	P.Snitt = (P.Snitt * P.Antall + Antall * K) / (P.Antall + Antall);
@@ -516,14 +516,14 @@ std::string Marked::Selg(int I, int64_t Antall)
 	Posisjon& P = Pos[I];
 	int64_t Ledig = P.Antall;
 	for (const Fondsordre& O : Fondsordrer) if (O.Instr == I && !O.Kjop) Ledig -= O.Antall;
-	if (Antall <= 0) return "Velg hvor mange du vil selge.";
-	if (Antall > Ledig) return "Du eier ikke så mange.";
+	if (Antall <= 0) return "Choose how many to sell.";
+	if (Antall > Ledig) return "You don't own that many.";
 	if (Instr[I].Fond)
 	{
 		Fondsordrer.push_back({I, 0, Antall, false});
 		return "";
 	}
-	if (!Aapent()) return "Børsen er stengt. Den åpner kl. 09.00 på hverdager.";
+	if (!Aapent()) return "The market is closed. It opens at 09:00 on weekdays.";
 	const double K = Instr[I].Kurs;
 	Kontanter += Antall * K - Kurtasje(Antall * K);
 	P.Antall -= Antall;
@@ -542,13 +542,13 @@ void Marked::SjekkGrenser()
 		if (P.Varsel > 0 && (P.VarselOver ? Kurs >= P.Varsel : Kurs <= P.Varsel))
 		{
 			P.Varsel = 0;
-			Beskjeder.push_back({"Kursvakt", Instr[K].Navn + " har nådd kursen du ville vite om.", I});
+			Beskjeder.push_back({"PriceWatch", Instr[K].Navn + " has reached the price you asked about.", I});
 		}
 		if (Instr[K].Fond || P.Antall <= 0) continue;
 		const bool Stopp = P.Stopp > 0 && Kurs <= P.Stopp;
 		const bool Maal = P.Maal > 0 && Kurs >= P.Maal;
 		if ((Stopp || Maal) && Selg(I, P.Antall).empty())
-			Beskjeder.push_back({Stopp ? "Stopplinjen ble truffet" : "Målet er nådd", "Alle aksjene i " + Instr[K].Navn + " er solgt.", I});
+			Beskjeder.push_back({Stopp ? "Stop line hit" : "Target reached", "All your shares in " + Instr[K].Navn + " have been sold.", I});
 	}
 }
 

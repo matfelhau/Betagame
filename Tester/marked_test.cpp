@@ -35,7 +35,7 @@ static double Spill(int Type, int Fro, int Dager)
 			for (; SettPost < M.Post.size(); ++SettPost)
 			{
 				const Epost& E = M.Post[SettPost];
-				if ((E.Fra == "Rolf Enger" || E.Fra == "Klara Moe") && E.Emne[0] == 'N' && M.Kjop(E.Selskap, M.MaksKjop(E.Selskap)).empty()) Ut[E.Selskap] = M.Naa + 2 * 1440 + 400;
+				if ((E.Fra == "Ralph Emerson" || E.Fra == "Clara Moss") && E.Emne[0] == 'N' && M.Kjop(E.Selskap, M.MaksKjop(E.Selskap)).empty()) Ut[E.Selskap] = M.Naa + 2 * 1440 + 400;
 			}
 		for (int I = 0; I < 6; ++I)
 			if (M.Pos[I].Antall && M.Naa >= Ut[I] && M.Aapent()) M.Selg(I, M.Pos[I].Antall);
@@ -46,8 +46,8 @@ static double Spill(int Type, int Fro, int Dager)
 int main()
 {
 	Marked M; M.NyttSpill(1);
-	SJEKK(Marked::Dato(M.Naa) == "man 2. sep");
-	SJEKK(Marked::Klokkeslett(M.Naa) == "08.55");
+	SJEKK(Marked::Dato(M.Naa) == "Mon 2 Sep");
+	SJEKK(Marked::Klokkeslett(M.Naa) == "08:55");
 	SJEKK(M.SisteHandelsminutt() == ForhistorieDager * MinPerDag - 1);
 	SJEKK(!M.Kjop(0, 1).empty());                       // stengt
 	for (int K = 0; K < 6; ++K) M.Minutt();

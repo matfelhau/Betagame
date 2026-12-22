@@ -1,6 +1,6 @@
 # Betagame
 
-Et åpent spill om aksjer og fond, laget i Unreal Engine 5.9. Alt skjer på en datamaskin fra 90-tallet.
+Et åpent spill om aksjer og fond, laget i Unreal Engine 5.9. Alt skjer på en datamaskin fra 90-tallet. All tekst i spillet er på engelsk.
 
 ## Kom i gang
 

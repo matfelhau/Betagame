@@ -78,15 +78,15 @@ def lapp(navn, tekst, farge, blekk=(24, 32, 70), str_=70):
     d.multiline_text((256, 262), tekst, font=f, fill=blekk, anchor="mm", align="center", spacing=6); im.save(ut / f"{navn}.png")
 
 
-lapp("lapp1", "Ikke stol\npå alle!", (250, 222, 92), str_=112)
-lapp("lapp2", "Husleie\nfredag\n800,-", (246, 150, 160), str_=104)
+lapp("lapp1", "Trust\nno one!", (250, 222, 92), str_=112)
+lapp("lapp2", "Rent due\nFriday\n$800", (246, 150, 160), str_=104)
 
 # Avisside
 im = Image.new("RGB", (768, 1024), (222, 214, 194)); d = ImageDraw.Draw(im)
 try: f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", 100)
 except OSError: f = ImageFont.load_default(100)
-d.text((384, 80), "Børsavisen", font=f, fill=(26, 25, 24), anchor="mm"); d.rectangle((40, 146, 728, 152), fill=(26, 25, 24))
-f2 = f.font_variant(size=58); d.text((40, 180), "Kraftig fall\npå børsen", font=f2, fill=(26, 25, 24), spacing=4)
+d.text((384, 80), "The Market Post", font=f.font_variant(size=74), fill=(26, 25, 24), anchor="mm"); d.rectangle((40, 146, 728, 152), fill=(26, 25, 24))
+f2 = f.font_variant(size=58); d.text((40, 180), "Stocks take\na dive", font=f2, fill=(26, 25, 24), spacing=4)
 d.rectangle((40, 350, 470, 640), fill=(120, 116, 106)); d.line([(60, 400), (150, 380), (230, 470), (300, 440), (450, 610)], fill=(30, 28, 26), width=10)
 for k, (x0, y0) in enumerate(((500, 350), (40, 670), (272, 670), (500, 670))):
     for y in range(y0, 990 if y0 > 600 else 640, 15): d.rectangle((x0, y, x0 + 220 - int(rng.integers(0, 50)), y + 5), fill=(120, 114, 104))

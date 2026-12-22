@@ -2,7 +2,7 @@
 	"FileVersion": 3,
 	"EngineAssociation": "5.9",
 	"Category": "Games",
-	"Description": "Aksjespill på en datamaskin fra 90-tallet.",
+	"Description": "A stock trading game played on a 1990s computer.",
 	"Modules": [
 		{ "Name": "Betagame", "Type": "Runtime", "LoadingPhase": "Default" }
 	],
