@@ -27,6 +27,9 @@ public:
 	/** Finner punktet på skjermen en stråle treffer. Gir false hvis den bommer på glasset. */
 	bool FinnPunkt(const FVector& Start, const FVector& Retning, FIntPoint& Ut) const;
 
+	/** Det motsatte: hvor i rommet et punkt på skjermen ligger. */
+	FVector PunktIRommet(const FIntPoint& Punkt) const;
+
 	kjerne::Maskin* HentMaskin() const { return Maskin.Get(); }
 	void Lagre() const;
 

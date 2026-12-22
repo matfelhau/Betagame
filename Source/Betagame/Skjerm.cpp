@@ -46,8 +46,8 @@ ASkjerm::ASkjerm()
 	Skjermlys = CreateDefaultSubobject<URectLightComponent>(TEXT("Skjermlys"));
 	Skjermlys->SetupAttachment(Glass);
 	Skjermlys->SetRelativeLocationAndRotation(FVector(0, 3.0, 0), FRotator(0, 90, 0));
-	Skjermlys->SetSourceWidth(GlassB);
-	Skjermlys->SetSourceHeight(GlassH);
+	Skjermlys->SetSourceWidth(static_cast<float>(GlassB));
+	Skjermlys->SetSourceHeight(static_cast<float>(GlassH));
 	Skjermlys->SetAttenuationRadius(250);
 	Skjermlys->SetIntensityUnits(ELightUnits::Lumens);
 	Skjermlys->SetIntensity(18);
@@ -180,6 +180,13 @@ void ASkjerm::SpillLyd(int32 Lyd)
 	static const TCHAR* Navn[] = {TEXT("Klikk"), TEXT("Kjop"), TEXT("Salg"), TEXT("Beskjed"), TEXT("Feil"), TEXT("Epost"), TEXT("Oppstart")};
 	const FString Sti = FString::Printf(TEXT("/Game/Lyder/S_%s.S_%s"), Navn[Lyd], Navn[Lyd]);
 	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *Sti)) UGameplayStatics::PlaySoundAtLocation(this, S, GetActorLocation());
+}
+
+FVector ASkjerm::PunktIRommet(const FIntPoint& Punkt) const
+{
+	const double X = ((Punkt.X + 0.5) / kjerne::SkjermB - 0.5) * GlassB;
+	const double Z = (0.5 - (Punkt.Y + 0.5) / kjerne::SkjermH) * GlassH;
+	return GetActorTransform().TransformPosition(FVector(X, Bulning(X, Z), Z));
 }
 
 bool ASkjerm::FinnPunkt(const FVector& Start, const FVector& Retning, FIntPoint& Ut) const

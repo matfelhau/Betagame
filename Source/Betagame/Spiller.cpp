@@ -36,6 +36,9 @@ void ASpiller::BeginPlay()
 
 	bLent = FParse::Param(FCommandLine::Get(), TEXT("Lent"));
 	OppdaterKamera(0);
+	bSelvtest = FParse::Param(FCommandLine::Get(), TEXT("Selvtest"));
+	FParse::Value(FCommandLine::Get(), TEXT("Bilde="), Bildefil);
+	FParse::Value(FCommandLine::Get(), TEXT("Etter="), Bildetid);
 }
 
 void ASpiller::OppdaterKamera(float Dt)
@@ -66,11 +69,13 @@ void ASpiller::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
 	OppdaterKamera(DeltaTime);
+	if (bSelvtest || !Bildefil.IsEmpty()) KjorTest(DeltaTime);
 
 	FVector Start, Retning;
 	FIntPoint P;
 	bool bPaaSkjerm = false;
-	if (Skjerm && Skjerm->HentMaskin() && DeprojectMousePositionToWorld(Start, Retning))
+	if (Skjerm && Skjerm->HentMaskin()
+		&& (bTestmus ? DeprojectScreenPositionToWorld(Testmus.X, Testmus.Y, Start, Retning) : DeprojectMousePositionToWorld(Start, Retning)))
 	{
 		bPaaSkjerm = Skjerm->FinnPunkt(Start, Retning, P);
 		Skjerm->HentMaskin()->MusFlytt(P.X, P.Y);

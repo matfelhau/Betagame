@@ -23,6 +23,18 @@ public:
 private:
 	void OppdaterKamera(float DeltaTime);
 
+	// Automatisk prøve, se Selvtest.cpp
+	void KjorTest(float DeltaTime);
+	void TestTast(const FKey& Tast, bool bNed);
+	bool bSelvtest = false;
+	bool bTestmus = false;
+	FVector2D Testmus = FVector2D::ZeroVector;
+	FString Bildefil;
+	float Bildetid = 8.0f;
+	float Testtid = 0.0f;
+	int32 Teststeg = 0;
+	int64 AntallFoer = 0;
+
 	UPROPERTY(Transient)
 	TObjectPtr<ASkjerm> Skjerm;
 

@@ -1,7 +1,8 @@
 """Bygger rommet, skjermmaterialet og kartet i Unreal. Trygt å kjøre flere ganger: alt lages på nytt.
 
-UnrealEditor-Cmd.exe Betagame.uproject -run=pythonscript -script="Verktoy/bygg_rom.py"
+UnrealEditor-Cmd.exe Betagame.uproject -run=pythonscript -script="<full sti>/Verktoy/bygg_rom.py" -AllowCommandletRendering
 eller inne i editoren: Tools > Execute Python Script
+Legg til -BareKart for å bygge bare kartet og lyset på nytt, uten å hente modeller, lyder og materiale.
 """
 from pathlib import Path
 import unreal
@@ -11,6 +12,7 @@ KART = "/Game/Kart/Rommet"
 eal = unreal.EditorAssetLibrary
 verktoy = unreal.AssetToolsHelpers.get_asset_tools()
 mel = unreal.MaterialEditingLibrary
+BARE_KART = "-barekart" in unreal.SystemLibrary.get_command_line().lower()
 
 
 def importer(fil, mappe):
@@ -21,9 +23,10 @@ def importer(fil, mappe):
 
 
 # ---------------------------------------------------------------- modeller og lyder
-importer(ROT / "Verktoy/rom/rom.glb", "/Game/Rom")
-for w in sorted((ROT / "Verktoy/rom/lyder").glob("*.wav")):
-    importer(w, "/Game/Lyder")
+if not BARE_KART:
+    importer(ROT / "Verktoy/rom/rom.glb", "/Game/Rom")
+    for w in sorted((ROT / "Verktoy/rom/lyder").glob("*.wav")):
+        importer(w, "/Game/Lyder")
 
 # ---------------------------------------------------------------- skjermmaterialet
 CRT = """
@@ -57,47 +60,54 @@ C *= saturate((26 - length(Q)) / 2 + 0.5);
 return C * Lysstyrke;
 """
 STI = "/Game/Materialer/M_Skjerm"
-if eal.does_asset_exist(STI):
-    eal.delete_asset(STI)
-m = verktoy.create_asset("M_Skjerm", "/Game/Materialer", unreal.Material, unreal.MaterialFactoryNew())
-m.set_editor_property("two_sided", True)
 
 
-def node(klasse, x, y, **k):
-    n = mel.create_material_expression(m, klasse, x, y)
-    for a, b in k.items():
-        n.set_editor_property(a, b)
-    return n
+def lag_skjermmateriale():
+    if eal.does_asset_exist(STI):
+        eal.delete_asset(STI)
+    m = verktoy.create_asset("M_Skjerm", "/Game/Materialer", unreal.Material, unreal.MaterialFactoryNew())
+    m.set_editor_property("two_sided", True)
+
+    def node(klasse, x, y, **k):
+        n = mel.create_material_expression(m, klasse, x, y)
+        for a, b in k.items():
+            n.set_editor_property(a, b)
+        return n
+
+    def inngang(navn):
+        i = unreal.CustomInput()
+        i.set_editor_property("input_name", navn)
+        return i
+
+    kode = node(unreal.MaterialExpressionCustom, -400, 0, code=CRT, description="CRT",
+                output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                inputs=[inngang(n) for n in ("Bilde", "UV", "Tid", "Lysstyrke")])
+    tex = node(unreal.MaterialExpressionTextureObjectParameter, -800, 0, parameter_name="Bilde",
+               texture=unreal.load_asset("/Engine/EngineResources/DefaultTexture"))
+    mel.connect_material_expressions(tex, "", kode, "Bilde")
+    mel.connect_material_expressions(node(unreal.MaterialExpressionTextureCoordinate, -800, 200), "", kode, "UV")
+    mel.connect_material_expressions(node(unreal.MaterialExpressionTime, -800, 300), "", kode, "Tid")
+    mel.connect_material_expressions(node(unreal.MaterialExpressionScalarParameter, -800, 400, parameter_name="Lysstyrke", default_value=1.0), "", kode, "Lysstyrke")
+    mel.connect_material_property(kode, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    svart = node(unreal.MaterialExpressionConstant3Vector, -400, 300, constant=unreal.LinearColor(0.004, 0.005, 0.005, 1))
+    mel.connect_material_property(svart, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(node(unreal.MaterialExpressionConstant, -400, 450, r=0.13), "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.recompile_material(m)
+    eal.save_asset(STI)
 
 
-def inngang(navn):
-    i = unreal.CustomInput()
-    i.set_editor_property("input_name", navn)
-    return i
-
-
-kode = node(unreal.MaterialExpressionCustom, -400, 0, code=CRT, description="CRT",
-            output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT3,
-            inputs=[inngang(n) for n in ("Bilde", "UV", "Tid", "Lysstyrke")])
-tex = node(unreal.MaterialExpressionTextureObjectParameter, -800, 0, parameter_name="Bilde",
-           texture=unreal.load_asset("/Engine/EngineResources/DefaultTexture"))
-mel.connect_material_expressions(tex, "", kode, "Bilde")
-mel.connect_material_expressions(node(unreal.MaterialExpressionTextureCoordinate, -800, 200), "", kode, "UV")
-mel.connect_material_expressions(node(unreal.MaterialExpressionTime, -800, 300), "", kode, "Tid")
-mel.connect_material_expressions(node(unreal.MaterialExpressionScalarParameter, -800, 400, parameter_name="Lysstyrke", default_value=1.0), "", kode, "Lysstyrke")
-mel.connect_material_property(kode, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
-svart = node(unreal.MaterialExpressionConstant3Vector, -400, 300, constant=unreal.LinearColor(0.004, 0.005, 0.005, 1))
-mel.connect_material_property(svart, "", unreal.MaterialProperty.MP_BASE_COLOR)
-mel.connect_material_property(node(unreal.MaterialExpressionConstant, -400, 450, r=0.13), "", unreal.MaterialProperty.MP_ROUGHNESS)
-mel.recompile_material(m)
-eal.save_asset(STI)
+if not BARE_KART:
+    lag_skjermmateriale()
 
 # ---------------------------------------------------------------- kartet
 nivaa = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 akt = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 if eal.does_asset_exist(KART):
-    eal.delete_asset(KART)
-nivaa.new_level(KART)
+    # Et kart som er lastet kan ikke slettes, så det tømmes i stedet
+    nivaa.load_level(KART)
+    akt.destroy_actors([a for a in akt.get_all_level_actors() if not isinstance(a, (unreal.WorldSettings, unreal.Brush))])
+else:
+    nivaa.new_level(KART)
 
 
 def sett(objekt, **k):
@@ -109,7 +119,9 @@ antall = 0
 for sti in eal.list_assets("/Game/Rom", recursive=True):
     a = unreal.load_asset(sti)
     if isinstance(a, unreal.StaticMesh):
-        o = akt.spawn_actor_from_object(a, unreal.Vector(0, 0, 0))
+        # spawn_actor_from_object gir None når skriptet kjøres uten editorvindu
+        o = akt.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(0, 0, 0))
+        o.static_mesh_component.set_static_mesh(a)
         o.set_actor_label(a.get_name())
         antall += 1
 unreal.log(f"Rommet har {antall} modeller")
@@ -150,6 +162,7 @@ for navn, verdi in dict(auto_exposure_method=unreal.AutoExposureMethod.AEM_MANUA
     i.set_editor_property(navn, verdi)
 pp.set_editor_property("settings", i)
 
-nivaa.save_current_level()
+if not nivaa.save_current_level():
+    raise RuntimeError("Klarte ikke å lagre kartet")
 eal.save_directory("/Game", only_if_is_dirty=True, recursive=True)
 unreal.log("BYGG_ROM FERDIG")
