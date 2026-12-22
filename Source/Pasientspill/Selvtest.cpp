@@ -1,4 +1,4 @@
-﻿// Automatisk prøve av spillet, startet fra kommandolinjen. Prøvene bruker sin egen lagringsfil, Saved/Selvtest.txt.
+// Automatisk prøve av spillet, startet fra kommandolinjen. Prøvene bruker sin egen lagringsfil, Saved/Selvtest.txt.
 //   -Selvtest                    spiller gjennom den første pasienten med mus og taster, og avslutter
 //   -Bildemappe=<mappe>          lagrer skjermbilder underveis i selvtesten
 //   -Bilde=<fil> -Skjerm=<navn>  ett skjermbilde uten test, og avslutter. Navn: valg, rom, journal, se, samtale, maal,
@@ -49,7 +49,7 @@ void ASpiller::TestTast(const FKey& Tast)
 bool ASpiller::TestKlikk(const FString& Navn)
 {
 	UGameViewportClient* V = GetWorld()->GetGameViewport();
-	FVector2D Punkt;
+	FVector2D Punkt = FVector2D::ZeroVector;
 	if (!V || !V->GetWindow() || !Grensesnitt || !Grensesnitt->FinnMidten(Navn, Punkt)) return false;
 	FSlateApplication& Slate = FSlateApplication::Get();
 	Slate.OnMouseDown(V->GetWindow()->GetNativeWindow(), EMouseButtons::Left, Punkt);

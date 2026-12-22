@@ -1,6 +1,7 @@
 #include "Stil.h"
 
 #include "Brushes/SlateNoResource.h"
+#include "Fonts/CompositeFont.h"
 #include "Misc/Paths.h"
 #include "Styling/CoreStyle.h"
 
@@ -59,7 +60,10 @@ FStil::FStil()
 
 FSlateFontInfo FStil::Skrift(ESkrift Type, float Punkter) const
 {
-	static const FString Mappe = FPaths::ProjectContentDir() / TEXT("Skrift");
-	static const FString Filer[] = {Mappe / TEXT("Inter.ttf"), Mappe / TEXT("InterHalvfet.ttf"), Mappe / TEXT("News.ttf")};
-	return FSlateFontInfo(Filer[static_cast<int32>(Type)], Punkter * 0.75f); // Slate regner i 96 punkter per tomme
+	const auto Les = [](const TCHAR* Fil) -> TSharedPtr<const FCompositeFont>
+	{
+		return MakeShared<FCompositeFont>(NAME_None, FPaths::ProjectContentDir() / TEXT("Skrift") / Fil, EFontHinting::Default, EFontLoadingPolicy::LazyLoad);
+	};
+	static const TSharedPtr<const FCompositeFont> Skrifter[] = {Les(TEXT("Inter.ttf")), Les(TEXT("InterHalvfet.ttf")), Les(TEXT("News.ttf"))};
+	return FSlateFontInfo(Skrifter[static_cast<int32>(Type)], Punkter * 0.75f); // Slate regner i 96 punkter per tomme
 }
