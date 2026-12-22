@@ -1,0 +1,720 @@
+{
+  "id": "leif",
+  "avdeling": "sykehjem",
+  "rom": "2",
+  "modell": "leif",
+  "pasient": {
+    "navn": "Leif Haugen",
+    "alder": 74,
+    "kjonn": "mann",
+    "vanlig": "Tidligere bussjåfør. Klar, blid og full av historier fra veien. Han er nøye med klokka og går en tur med fysioterapeuten to ganger i uka.",
+    "diagnoser": ["Diabetes type 2, behandles med insulin", "Høyt blodtrykk"],
+    "medisiner": [
+      {"navn": "Hurtigvirkende insulin til måltidene", "hvorfor": "Senker blodsukkeret etter mat. Virker raskt."},
+      {"navn": "Langtidsvirkende insulin om kvelden", "hvorfor": "Holder blodsukkeret jevnt gjennom døgnet"},
+      {"navn": "Losartan", "hvorfor": "Senker blodtrykket"}
+    ],
+    "allergier": "Ingen kjente"
+  },
+  "start": {
+    "kl": "10:20",
+    "rapport": "Leif på rom 2 fikk insulin klokka åtte, som han pleier. Natta var rolig. I formiddag var han ute og gikk med fysioterapeuten. Nå er han grinete og kjeftet på Jonas for ingenting. Det ligner ikke ham. Kan du ta en titt?"
+  },
+  "ser": [
+    {
+      "id": "ansikt",
+      "sted": "ansikt",
+      "tekst": "Han er blek, og svetten står på overleppa. Ansiktet er likt på begge sider. Han ser på deg, men virker ukonsentrert.",
+      "funn": ["svett_blek", "vaken_svelger"]
+    },
+    {"id": "hud", "sted": "hud", "tekst": "Skjorta er våt på ryggen, selv om rommet er kjølig. Huden er klam og kald.", "funn": ["svett_blek"]},
+    {"id": "pust", "sted": "pust", "tekst": "Han puster rolig og snakker uten problemer. Du kjenner ingen spesiell lukt av pusten.", "funn": []},
+    {
+      "id": "hender",
+      "sted": "hender",
+      "tekst": "Hendene skjelver. Han prøver å kneppe skjorta, men får det ikke til og gir opp.",
+      "funn": ["skjelven"]
+    },
+    {
+      "id": "nattbord",
+      "sted": "nattbord",
+      "tekst": "På frokostbrettet ligger det en halv brødskive igjen, og egget er urørt. Glasset med melk er fullt.",
+      "funn": ["spist_lite"]
+    },
+    {
+      "id": "rom",
+      "sted": "rom",
+      "tekst": "Joggeskoene og jakka ligger slengt på gulvet. På veggen henger et bilde av ham foran en rød buss.",
+      "funn": ["gaatur"]
+    }
+  ],
+  "apning": "Hva er det nå da? Kan ikke folk få være i fred her på huset?",
+  "sporsmal": [
+    {
+      "id": "hvordan_naa",
+      "gruppe": "plager",
+      "hvem": "pasient",
+      "tekst": "Du virker ikke helt i form, Leif. Hvordan kjennes det i kroppen?",
+      "svar": "Skjelven. Som å kjøre på vaskebrett. Det kom liksom av seg selv nå nettopp.",
+      "uttrykk": "urolig",
+      "funn": ["skjelven", "endret"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Du sier hva du ser og spør åpent. Han forteller at det kom brått."
+    },
+    {
+      "id": "spist",
+      "gruppe": "mat",
+      "hvem": "pasient",
+      "tekst": "Hva spiste du til frokost?",
+      "svar": "En halv skive. Brødet var tørt som veisalt. Jeg skulle ta resten etterpå, men så kom hun fysio-dama.",
+      "uttrykk": "urolig",
+      "funn": ["spist_lite", "gaatur"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Hos en som bruker insulin, må du alltid vite hva han faktisk har spist."
+    },
+    {
+      "id": "sulten",
+      "gruppe": "mat",
+      "hvem": "pasient",
+      "tekst": "Er du sulten nå?",
+      "svar": "Sulten? Jeg kunne spist rattet. Får man ikke mat her, eller?",
+      "uttrykk": "urolig",
+      "funn": ["skjelven"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Plutselig og sterk sult kan være et varsel fra kroppen."
+    },
+    {
+      "id": "kjent_for",
+      "gruppe": "plager",
+      "hvem": "pasient",
+      "tekst": "Har du kjent det sånn før?",
+      "svar": "En gang på jobben. Måtte svinge inn på en rasteplass. Kona hadde lagt en kjeks i hanskerommet, heldigvis.",
+      "uttrykk": "sliten",
+      "funn": ["kjent_folelse"],
+      "krever": ["hvordan_naa"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Mange kjenner igjen sine egne tegn. Hva som hjalp sist, er et nyttig spor."
+    },
+    {
+      "id": "brystsmerter",
+      "gruppe": "smerte",
+      "hvem": "pasient",
+      "tekst": "Har du vondt i brystet, eller er du tung i pusten?",
+      "svar": "Nei. Hjertet dundrer litt, men det gjør ikke vondt. Ikke mas.",
+      "uttrykk": "urolig",
+      "funn": ["ingen_brystsmerter"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Å være blek og kaldsvett kan også komme fra hjertet. Derfor må du spørre."
+    },
+    {
+      "id": "orientert",
+      "gruppe": "orientering",
+      "hvem": "pasient",
+      "tekst": "Kan du si meg hvor vi er, og hvilken dag det er?",
+      "svar": "Solbakken, rom to. Og det er tirsdag, for da er det fysio. Jeg er ikke tullete.",
+      "uttrykk": "urolig",
+      "funn": ["vaken_svelger"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Han er våken og klar. Da er det trygt å gi noe i munnen. Det kan endre seg fort."
+    },
+    {
+      "id": "svelge",
+      "gruppe": "mat",
+      "hvem": "pasient",
+      "tekst": "Klarer du å svelge en slurk vann mens jeg ser på?",
+      "svar": "Selvfølgelig kan jeg svelge. Se her.",
+      "sceneanvisning": "Drikker en slurk uten å hoste. Han søler litt fordi hånda skjelver.",
+      "uttrykk": "urolig",
+      "funn": ["vaken_svelger"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Bare den som er våken og kan svelge, skal få noe i munnen. Ellers kan det havne i lungene."
+    },
+    {
+      "id": "infeksjon",
+      "gruppe": "plager",
+      "hvem": "pasient",
+      "tekst": "Har du hostet, hatt feber eller følt deg syk de siste dagene?",
+      "svar": "Nei da. Jeg var i fin form i dag tidlig. Slo av en prat med hele spisesalen.",
+      "uttrykk": "rolig",
+      "funn": ["endret"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Du leter etter tegn på infeksjon. Svaret viser også at dette er nytt i dag."
+    },
+    {
+      "id": "hvorfor_sint",
+      "gruppe": "annet",
+      "hvem": "pasient",
+      "tekst": "Hvorfor er du så sur i dag?",
+      "svar": "Sur? Det er dere som maser! Gå ut igjen, du.",
+      "sceneanvisning": "Snur seg mot veggen.",
+      "uttrykk": "urolig",
+      "funn": [],
+      "min": 1,
+      "god": false,
+      "hvorfor": "Han hører kritikk og stenger av. Irritasjon kan være et tegn på sykdom. Si heller: Du ligner ikke deg selv i dag, og jeg vil gjerne hjelpe."
+    },
+    {
+      "id": "ledende_kaffe",
+      "gruppe": "annet",
+      "hvem": "pasient",
+      "tekst": "Du er bare litt sliten etter turen, er du ikke?",
+      "svar": "Jo, sikkert. La meg ligge, så går det over.",
+      "uttrykk": "sliten",
+      "funn": [],
+      "min": 1,
+      "god": false,
+      "hvorfor": "Du gir ham en ufarlig forklaring, og han tar imot den. Går du nå, kan han bli mye dårligere. Spør åpent og mål."
+    },
+    {
+      "id": "kollega_mat",
+      "gruppe": "mat",
+      "hvem": "kollega",
+      "tekst": "Jonas, så du hvor mye han spiste til frokost?",
+      "svar": "Nesten ingenting. Jeg tenkte han skulle spise resten etter turen, så jeg lot brettet stå. Han pleier jo å spise alt.",
+      "sceneanvisning": "Helsefagarbeideren står i døra.",
+      "uttrykk": "urolig",
+      "funn": ["spist_lite"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Du får bekreftet hva han har spist, og at det er mindre enn vanlig."
+    },
+    {
+      "id": "kollega_insulin",
+      "gruppe": "medisiner",
+      "hvem": "kollega",
+      "tekst": "Når fikk han insulin, og hvor mye?",
+      "svar": "Klokka åtte, rett før frokost. Vanlig dose, den som er skrevet opp. Det var ingen som visste at han kom til å la maten stå.",
+      "uttrykk": "rolig",
+      "funn": ["insulin_gitt"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Tidspunkt, type og dose er viktig. Hurtigvirkende insulin kan fortsatt virke etter et par timer."
+    },
+    {
+      "id": "kollega_tur",
+      "gruppe": "annet",
+      "hvem": "kollega",
+      "tekst": "Hvor lenge var han ute og gikk?",
+      "svar": "Tre kvarter, sa fysioterapeuten. De tok bakken også. Han var sprek som bare det da de dro.",
+      "uttrykk": "rolig",
+      "funn": ["gaatur"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Når musklene jobber, bruker de sukker. Det kan trekke blodsukkeret ned."
+    },
+    {
+      "id": "parorende",
+      "gruppe": "annet",
+      "hvem": "parorende",
+      "tekst": "Hei, Turid. Leif er irritabel i dag. Kjenner du ham igjen i det?",
+      "svar": "Leif? Nei, han er godheten selv. Men han blir sånn når han har for lite i seg. Da pleide jeg bare å stikke til ham et glass saft.",
+      "sceneanvisning": "Kona er på telefonen.",
+      "uttrykk": "rolig",
+      "funn": ["endret", "kjent_folelse"],
+      "min": 3,
+      "god": true,
+      "hvorfor": "Kona kjenner tegnene hans. Men skjelver han og er svett, bør du måle blodsukkeret før du bruker tid på telefon."
+    }
+  ],
+  "malinger": [
+    {
+      "id": "blodsukker",
+      "visning": "2,8",
+      "enhet": "mmol/l",
+      "verdi": 2.8,
+      "slik": "Vask og tørk fingeren, for sukker på huden kan gi feil svar. Stikk på siden av fingertuppen, og bruk en ny lansett.",
+      "tolkning": "For lavt. Hos en med diabetes er under 4,0 for lavt. Han trenger raskt sukker nå, før du ringer noen. Blodsukker gir ingen poeng i NEWS2.",
+      "funn": ["lavt_blodsukker"],
+      "min": 1
+    },
+    {
+      "id": "rf",
+      "visning": "18",
+      "enhet": "per min",
+      "verdi": 18,
+      "slik": "Tell pusten i ett helt minutt mens han hviler. Ikke si at du teller.",
+      "tolkning": "Normalt. Det gir 0 poeng.",
+      "funn": [],
+      "min": 2
+    },
+    {
+      "id": "spo2",
+      "visning": "97",
+      "enhet": "%",
+      "verdi": 97,
+      "slik": "Hold hånda hans i ro, for skjelving kan forstyrre målingen. Varm fingeren hvis den er kald.",
+      "tolkning": "Normalt. Det gir 0 poeng.",
+      "funn": [],
+      "min": 1
+    },
+    {
+      "id": "oksygen",
+      "visning": "Luft",
+      "enhet": "",
+      "verdi": "luft",
+      "slik": "Se om pasienten får oksygen på nesekateter eller maske.",
+      "tolkning": "Han puster vanlig luft. Det gir 0 poeng.",
+      "funn": [],
+      "min": 1
+    },
+    {
+      "id": "bt",
+      "visning": "148/82",
+      "enhet": "mmHg",
+      "verdi": 148,
+      "dia": 82,
+      "slik": "Støtt armen i høyde med hjertet, og be ham holde den i ro.",
+      "tolkning": "Litt høyt, men det gir 0 poeng. Kroppen er i alarm, og da kan blodtrykket stige.",
+      "funn": [],
+      "min": 3
+    },
+    {
+      "id": "puls",
+      "visning": "106",
+      "enhet": "per min",
+      "verdi": 106,
+      "slik": "Kjenn på håndleddet og tell i ett minutt. Kjenn om den er jevn.",
+      "tolkning": "Rask og jevn. Når blodsukkeret faller, skiller kroppen ut adrenalin. Det gir hjertebank. Pulsen gir 1 poeng.",
+      "funn": ["rask_puls"],
+      "min": 1
+    },
+    {
+      "id": "bevissthet",
+      "visning": "A (våken og klar)",
+      "enhet": "",
+      "verdi": "A",
+      "slik": "Se om han er våken og svarer som vanlig. Spør om sted og dag.",
+      "tolkning": "Han er våken og orientert. Det gir 0 poeng. Følg nøye med, for hjernen trenger sukker, og dette kan endre seg fort.",
+      "funn": ["vaken_svelger"],
+      "min": 1
+    },
+    {
+      "id": "temp",
+      "visning": "36,4",
+      "enhet": "°C",
+      "verdi": 36.4,
+      "slik": "Følg rutinen på avdelingen, og skriv ned hvor du målte.",
+      "tolkning": "Normalt. Svetten kommer altså ikke av feber.",
+      "funn": ["ingen_feber"],
+      "min": 2
+    },
+    {
+      "id": "kapillaerfylling",
+      "visning": "2",
+      "enhet": "sekunder",
+      "verdi": 2,
+      "slik": "Trykk på en fingertupp i fem sekunder, slipp, og tell til fargen er tilbake.",
+      "tolkning": "Normalt. Det gir ikke mistanke om at blodet sirkulerer dårlig.",
+      "funn": [],
+      "min": 1
+    }
+  ],
+  "funn": [
+    {
+      "id": "lavt_blodsukker",
+      "tekst": "Blodsukkeret er 2,8.",
+      "viktig": true,
+      "abcde": "D",
+      "hvorfor": "Hjernen trenger sukker hele tiden. Faller blodsukkeret mer, kan han bli forvirret og miste bevisstheten.",
+      "kilde": "ah_lavt_blodsukker"
+    },
+    {
+      "id": "svett_blek",
+      "tekst": "Han er blek og kaldsvett.",
+      "viktig": true,
+      "abcde": "C",
+      "hvorfor": "Svette og blekhet er vanlige tidlige tegn på føling. Det kan også være hjertet, så mål og spør.",
+      "kilde": "ah_fagprosedyre_diabetes"
+    },
+    {
+      "id": "skjelven",
+      "tekst": "Han skjelver på hendene og er plutselig veldig sulten.",
+      "viktig": true,
+      "abcde": "D",
+      "hvorfor": "Skjelving og sult er måter kroppen varsler på når blodsukkeret faller.",
+      "kilde": "ah_fagprosedyre_diabetes"
+    },
+    {
+      "id": "endret",
+      "tekst": "Han er irritabel, og det er nytt i dag.",
+      "viktig": true,
+      "abcde": "D",
+      "hvorfor": "Endret oppførsel kan være et tegn på lavt blodsukker. Det er lett å tro at han bare er i dårlig humør.",
+      "kilde": "ah_lavt_blodsukker"
+    },
+    {
+      "id": "insulin_gitt",
+      "tekst": "Han fikk vanlig dose hurtigvirkende insulin klokka åtte.",
+      "viktig": true,
+      "abcde": "D",
+      "hvorfor": "Føling kommer når det er for mye insulin i forhold til mat og aktivitet.",
+      "kilde": "nhi_hypoglykemi"
+    },
+    {
+      "id": "spist_lite",
+      "tekst": "Han spiste bare en halv brødskive.",
+      "viktig": true,
+      "abcde": "D",
+      "hvorfor": "Han fikk vanlig dose, men spiste mye mindre enn vanlig. Da ble det for mye insulin.",
+      "kilde": "nhi_hypoglykemi"
+    },
+    {
+      "id": "gaatur",
+      "tekst": "Han gikk tur i tre kvarter etter frokost.",
+      "viktig": false,
+      "abcde": "D",
+      "hvorfor": "Fysisk aktivitet bruker sukker og kan senke blodsukkeret ytterligere.",
+      "kilde": "nhi_hypoglykemi"
+    },
+    {
+      "id": "kjent_folelse",
+      "tekst": "Han har hatt det slik før, og da hjalp det å spise eller drikke noe søtt.",
+      "viktig": false,
+      "abcde": "D",
+      "hvorfor": "Raskt sukker er det som hjelper mot føling. At det hjalp sist, er et nyttig spor.",
+      "kilde": "ah_fagprosedyre_diabetes"
+    },
+    {
+      "id": "vaken_svelger",
+      "tekst": "Han er våken og kan svelge.",
+      "viktig": true,
+      "abcde": "A",
+      "hvorfor": "Det avgjør behandlingen. Bare en våken pasient som kan svelge, skal få sukker i munnen.",
+      "kilde": "ah_lavt_blodsukker"
+    },
+    {
+      "id": "rask_puls",
+      "tekst": "Pulsen er 106.",
+      "viktig": false,
+      "abcde": "C",
+      "hvorfor": "Rask puls og hjertebank er vanlig ved føling. Pulsen er det eneste som gir poeng i NEWS2 her.",
+      "kilde": "nhi_hypoglykemi"
+    },
+    {
+      "id": "ingen_brystsmerter",
+      "tekst": "Han har ikke brystsmerter og puster godt.",
+      "viktig": false,
+      "abcde": "C",
+      "hvorfor": "Det gjør hjerteinfarkt mindre trolig. Eldre kan ha uklare tegn på infarkt, så følg med videre.",
+      "kilde": "grimstad_klinobs"
+    },
+    {
+      "id": "ingen_feber",
+      "tekst": "Han har ikke feber, temperaturen er 36,4.",
+      "viktig": false,
+      "abcde": "E",
+      "hvorfor": "Det gjør infeksjon mindre trolig. Feber kan mangle hos eldre, så det utelukker den ikke.",
+      "kilde": "grimstad_klinobs"
+    }
+  ],
+  "vurdering": {
+    "mistanke": [
+      {
+        "id": "infarkt",
+        "tekst": "Hjerteinfarkt",
+        "riktig": false,
+        "hvorfor": "Bra at du tenker på det når noen er blek og kaldsvett. Men han har ikke brystsmerter, og blodsukkeret på 2,8 forklarer tegnene. Er han ikke bedre når blodsukkeret er normalt, må du tenke på nytt."
+      },
+      {
+        "id": "hoyt_blodsukker",
+        "tekst": "For høyt blodsukker",
+        "riktig": false,
+        "hvorfor": "Det gir ofte tørste og hyppig vannlating, og det utvikler seg vanligvis saktere. Målingen på 2,8 viser det motsatte."
+      },
+      {
+        "id": "infeksjon",
+        "tekst": "Begynnende infeksjon som ikke har gitt feber",
+        "riktig": false,
+        "hvorfor": "Eldre kan bli endret av infeksjon, så tanken er god. Men dette kom brått, og han har verken feber, hoste eller andre plager."
+      },
+      {
+        "id": "foling",
+        "tekst": "Lavt blodsukker, også kalt føling",
+        "riktig": true,
+        "hvorfor": "Han fikk insulin, spiste lite og gikk tur. Svette, skjelving, sult og dårlig humør passer, og målingen bekrefter det."
+      }
+    ],
+    "hast": [
+      {
+        "id": "naa",
+        "tekst": "Gi raskt sukker nå, og varsle etterpå",
+        "riktig": true,
+        "hvorfor": "Han er våken og kan svelge. Du kan hjelpe ham med en gang, og hvert minutt teller når blodsukkeret er lavt."
+      },
+      {
+        "id": "time",
+        "tekst": "Ring legen først, og vent på beskjed om hva du skal gi",
+        "riktig": false,
+        "hvorfor": "Legen skal varsles, men ikke før han har fått sukker. Mens du venter i telefonen, kan han miste bevisstheten."
+      },
+      {
+        "id": "dag",
+        "tekst": "La ham hvile, og mål på nytt til lunsj",
+        "riktig": false,
+        "hvorfor": "Insulinet kan fortsatt virke. Blodsukkeret kan falle mer mens han ligger der alene."
+      }
+    ],
+    "taler_for": ["lavt_blodsukker", "svett_blek", "skjelven", "endret", "insulin_gitt", "spist_lite", "gaatur", "kjent_folelse"],
+    "taler_mot": [
+      {"funn": "ingen_brystsmerter", "hva": "Svekker mistanken om hjerteinfarkt"},
+      {"funn": "lavt_blodsukker", "hva": "Avkrefter mistanken om for høyt blodsukker"},
+      {"funn": "ingen_feber", "hva": "Svekker mistanken om infeksjon"}
+    ]
+  },
+  "tiltak": [
+    {
+      "id": "raskt_sukker",
+      "tekst": "Gi 10 til 15 gram raskt sukker, for eksempel et glass juice eller druesukker",
+      "type": "viktig",
+      "hvorfor": "Raskt sukker virker i løpet av minutter. Han er våken og kan svelge, så dette er trygt. Følg prosedyren på stedet. Får du ikke målt raskt, gir du sukker først og måler etterpå.",
+      "kilde": "ah_fagprosedyre_diabetes",
+      "min": 15,
+      "forst": true,
+      "krever_maling": ["blodsukker"],
+      "gir_tilstand": "bedre"
+    },
+    {
+      "id": "bli_hos",
+      "tekst": "Bli hos ham, og be en kollega hente det du trenger",
+      "type": "viktig",
+      "hvorfor": "Han kan bli dårligere fort. Er du der, ser du om han blir sløv eller ikke kan svelge lenger.",
+      "kilde": "ah_fagprosedyre_diabetes",
+      "min": 1
+    },
+    {
+      "id": "maal_igjen",
+      "tekst": "Mål blodsukkeret på nytt 10 til 15 minutter etter sukkeret",
+      "type": "viktig",
+      "hvorfor": "Du må vite om det virket. Er det fortsatt under 4,0, gir du en ny porsjon og måler igjen. Noen steder skal du måle allerede etter 5 minutter, så sjekk prosedyren.",
+      "kilde": "helsenorge_foling",
+      "min": 2,
+      "krever_maling": ["blodsukker"]
+    },
+    {
+      "id": "langsom_mat",
+      "tekst": "Gi brødskive med pålegg når blodsukkeret er oppe igjen",
+      "type": "viktig",
+      "hvorfor": "Raskt sukker virker kort, og det er lenge til lunsj. Brødmat holder blodsukkeret oppe mens insulinet fortsatt virker.",
+      "kilde": "ah_fagprosedyre_diabetes",
+      "min": 10,
+      "krever_maling": ["blodsukker"],
+      "gir_tilstand": "mett"
+    },
+    {
+      "id": "varsle",
+      "tekst": "Ring lege når han er bedre, og spør om neste insulindose",
+      "type": "viktig",
+      "hvorfor": "All føling skal meldes til legen. Legen må vurdere hvorfor det skjedde, og om dosen skal endres.",
+      "kilde": "ah_fagprosedyre_diabetes",
+      "min": 4
+    },
+    {
+      "id": "dokumenter",
+      "tekst": "Skriv ned tallene, klokkeslettene og hva han fikk",
+      "type": "nyttig",
+      "hvorfor": "De neste på vakt må vite at han har hatt føling, så de kan følge med.",
+      "kilde": "ah_fagprosedyre_diabetes",
+      "min": 3
+    },
+    {
+      "id": "forebygg",
+      "tekst": "Avtal at noen sjekker at han har spist når han har fått insulin",
+      "type": "nyttig",
+      "hvorfor": "Slik kan dere hindre at det skjer igjen. En fast avtale er bedre enn å håpe at noen husker det.",
+      "kilde": "nhi_hypoglykemi",
+      "min": 3
+    },
+    {
+      "id": "brystsmerte_ekg",
+      "tekst": "Ring 113 og si at han har hjerteinfarkt",
+      "type": "unodig",
+      "hvorfor": "Han har ikke brystsmerter, og du har en annen forklaring. Ring 113 hvis han mister bevisstheten, ikke kan svelge, eller får brystsmerter.",
+      "kilde": "ah_lavt_blodsukker",
+      "min": 5
+    },
+    {
+      "id": "sjokolade",
+      "tekst": "Gi en bit sjokolade og se det an",
+      "type": "unodig",
+      "hvorfor": "Fettet i sjokolade gjør at sukkeret tas opp saktere. Bruk druesukker, juice eller saft med sukker.",
+      "kilde": "ah_fagprosedyre_diabetes",
+      "min": 5
+    },
+    {
+      "id": "mer_insulin",
+      "tekst": "Gi litt ekstra insulin, siden han har diabetes og er dårlig",
+      "type": "skadelig",
+      "hvorfor": "Insulin senker blodsukkeret enda mer. Det kan gjøre ham bevisstløs. Mål alltid først, og følg forordningen.",
+      "kilde": "nhi_hypoglykemi",
+      "min": 2
+    },
+    {
+      "id": "la_sove",
+      "tekst": "Dra for gardinene og la ham sove det av seg",
+      "type": "skadelig",
+      "hvorfor": "Lavt blodsukker kan ligne tretthet. Sover han, ser ingen at han blir dårligere.",
+      "kilde": "ah_fagprosedyre_diabetes",
+      "min": 1
+    },
+    {
+      "id": "saft_sovende",
+      "tekst": "Legg ham flatt, og hell saft i munnen hans",
+      "type": "skadelig",
+      "hvorfor": "Han kan få væsken i lungene. La ham sitte og drikke selv. En som ikke er våken, skal aldri få noe i munnen.",
+      "kilde": "ah_lavt_blodsukker",
+      "min": 2
+    }
+  ],
+  "tilstander": [
+    {
+      "id": "bedre",
+      "tekst": "Det har gått 15 minutter. Leif skjelver mindre, og svetten tørker. Han ser på deg og smiler litt. Blodsukkeret er på vei opp, men han trenger mat som varer lenger.",
+      "replikk": "Du, unnskyld at jeg bjeffet. Det var ikke meg, det der. Er det noe å bite i?",
+      "uttrykk": "rolig",
+      "malinger": {"blodsukker": {"verdi": 4.9, "visning": "4,9"}, "puls": {"verdi": 88, "visning": "88"}}
+    },
+    {
+      "id": "mett",
+      "tekst": "Han har spist to brødskiver og drukket melk. Fargen er tilbake i ansiktet, og hendene er rolige.",
+      "replikk": "Nå er motoren i gang igjen. Har jeg fortalt deg om den gangen jeg kjørte feil vei til Trondheim?",
+      "uttrykk": "glad",
+      "malinger": {"blodsukker": {"verdi": 6.3, "visning": "6,3"}, "puls": {"verdi": 80, "visning": "80"}}
+    }
+  ],
+  "isbar": {
+    "I": [
+      {
+        "tekst": "Hei, jeg ringer fra Solbakken om en diabetiker som ble dårlig etter frokost i dag.",
+        "riktig": false,
+        "hvorfor": "Navnet ditt, rollen din og navnet på pasienten mangler. Han er heller ikke sykdommen sin. Si at han har diabetes."
+      },
+      {
+        "tekst": "Hei, det er [navn] på Solbakken. Har du tid til å høre litt om Leif på rom 2? Han har ikke vært helt i form i formiddag.",
+        "riktig": false,
+        "hvorfor": "Du er nær, men rollen din mangler, og legen trenger etternavn og alder."
+      },
+      {
+        "tekst": "Hei, jeg heter [navn] og er sykepleierstudent på Solbakken. Det gjelder Leif Haugen, 74 år, på rom 2.",
+        "riktig": true,
+        "hvorfor": "Legen vet hvem du er, hvor du er og hvem det gjelder."
+      }
+    ],
+    "S": [
+      {
+        "tekst": "Han hadde føling klokka 10:20 med blodsukker 2,8. Han fikk raskt sukker og er bedre nå.",
+        "riktig": true,
+        "hvorfor": "Legen får tallet, klokkeslettet, hva du gjorde, og hvordan det gikk."
+      },
+      {
+        "tekst": "Han hadde lavt blodsukker i sted, men det ordnet seg. Han er i godt humør igjen nå, så det er egentlig ikke så farlig.",
+        "riktig": false,
+        "hvorfor": "Tall og klokkeslett mangler, og du gjør hendelsen mindre enn den er. Den kan skje igjen."
+      },
+      {
+        "tekst": "Han har vært sint og urolig i formiddag og kjeftet på personalet.",
+        "riktig": false,
+        "hvorfor": "Du beskriver humøret, men ikke årsaken du fant. Blodsukkeret må komme først."
+      }
+    ],
+    "B": [
+      {
+        "tekst": "Han har diabetes og bruker insulin. Han har hatt diabetes lenge, og det pleier å gå fint.",
+        "riktig": false,
+        "hvorfor": "Legen må vite når han fikk insulin, hvilken type, og hva han spiste i dag."
+      },
+      {
+        "tekst": "Han har diabetes type 2. Han fikk vanlig dose hurtigvirkende insulin klokka 08, spiste en halv skive og gikk tur etterpå.",
+        "riktig": true,
+        "hvorfor": "Dette forklarer hvorfor blodsukkeret falt."
+      },
+      {
+        "tekst": "Jonas glemte å følge med på frokosten, og så tok fysioterapeuten ham med på en altfor lang tur.",
+        "riktig": false,
+        "hvorfor": "ISBAR er ikke stedet for å fordele skyld. Si hva som skjedde, uten å peke på noen."
+      }
+    ],
+    "A": [
+      {
+        "tekst": "Han fikk nok for mye insulin. Dosen er feil og bør settes ned.",
+        "riktig": false,
+        "hvorfor": "Du konkluderer om dosen. Det kan også være at han spiste for lite. Gi tallene, og la legen vurdere."
+      },
+      {
+        "tekst": "NEWS2 var 1, så han var stabil hele tiden. Oksygen, blodtrykk og temperatur var fine, og det var bare pulsen som var litt rask.",
+        "riktig": false,
+        "hvorfor": "NEWS2 måler ikke blodsukker. Derfor kan summen være lav selv om det haster."
+      },
+      {
+        "tekst": "Blodsukkeret var 2,8 og er nå 4,9. Puls 88, våken og klar. Jeg tror han fikk for lite mat til insulinet.",
+        "riktig": true,
+        "hvorfor": "Du viser utviklingen med tall og gir en vurdering uten å bestemme behandlingen."
+      }
+    ],
+    "R": [
+      {
+        "tekst": "Skal han ha insulin som vanlig til lunsj? Hvor ofte skal vi måle, og når skal vi ringe igjen?",
+        "riktig": true,
+        "hvorfor": "Du spør om det som er viktigst for å hindre ny føling, og får en klar plan."
+      },
+      {
+        "tekst": "Da tenker jeg at vi dropper insulinet resten av dagen, så han ikke får føling en gang til. Bare så du vet det.",
+        "riktig": false,
+        "hvorfor": "Insulin kan ikke stoppes på egen hånd. Da kan blodsukkeret bli for høyt. Spør legen om neste dose."
+      },
+      {
+        "tekst": "Vi trenger ikke noe nå. Jeg ville bare informere om det som skjedde.",
+        "riktig": false,
+        "hvorfor": "Dere trenger en plan for neste insulindose og for målingene videre."
+      }
+    ]
+  },
+  "legen": "Godt jobbet. Det var riktig å gi sukker før du ringte. Dette var føling fordi han spiste for lite til insulinet, og turen brukte også sukker. Mål blodsukkeret igjen om en time, før hvert måltid og til kvelden. Mål før lunsj, og ring meg med tallet før dere gir neste dose insulin. Jeg ser på dosene i dag. Ring 113 hvis han blir sløv, ikke kan svelge eller får kramper.",
+  "tilbakemelding": {
+    "tittel_godt": "Du handlet raskt og riktig",
+    "tittel_ok": "Du er på god vei med Leif",
+    "tittel_svakt": "Leif var ikke sur, han hadde lavt blodsukker",
+    "forklaring": "Insulin hjelper sukkeret fra blodet og inn i cellene. Leif fikk nok insulin til en hel frokost, men spiste bare en halv skive. Så gikk han tur, og musklene brukte enda mer sukker. Da falt blodsukkeret. Kroppen svarte med adrenalin. Det ga svette, skjelving og hjertebank. Hjernen fikk for lite sukker, og han ble irritabel. Raskt sukker virket på få minutter. Brødskiva etterpå holdt blodsukkeret oppe. NEWS2 var bare 1, selv om det hastet. Verktøyet måler ikke blodsukker.",
+    "husk": [
+      "Mål blodsukkeret tidlig når noen med diabetes blir endret, svett eller skjelven.",
+      "Våken og kan svelge: raskt sukker først, ny måling etter 10 til 15 minutter, så brødmat. Ring legen etterpå.",
+      "Lav NEWS2 betyr ikke alltid at det er trygt. Bruk også det du ser."
+    ],
+    "kilder": ["ah_fagprosedyre_diabetes", "helsenorge_foling", "ah_lavt_blodsukker", "nhi_hypoglykemi", "kb_news2_kort", "grimstad_isbar"]
+  },
+  "hint": [
+    {"fase": "se", "tekst": "Rommet er kjølig. Hvorfor er skjorta hans våt? Se også på frokostbrettet.", "mangler": ["svett_blek", "spist_lite"]},
+    {
+      "fase": "snakk",
+      "tekst": "Ikke la deg stoppe av tonen hans. Hva har han fått i seg i dag, og hva har han fått av medisiner?",
+      "mangler": ["spist_lite", "insulin_gitt"]
+    },
+    {
+      "fase": "mal",
+      "tekst": "Han har diabetes og er plutselig endret. Hvilken måling tar under ett minutt og bør komme først?",
+      "mangler": ["lavt_blodsukker"]
+    },
+    {
+      "fase": "vurder",
+      "tekst": "Tenk på insulin, mat og tur. Hva skjer med blodsukkeret når det er mye av det ene og lite av det andre?",
+      "mangler": ["insulin_gitt", "spist_lite", "gaatur"]
+    },
+    {
+      "fase": "tiltak",
+      "tekst": "Han er våken og kan svelge. Hva kan du gi ham med en gang, og når måler du igjen?",
+      "mangler": ["vaken_svelger", "lavt_blodsukker"]
+    },
+    {
+      "fase": "isbar",
+      "tekst": "Fortell om tallet før og etter at du hjalp ham. Hva må dere vite før neste måltid?",
+      "mangler": ["lavt_blodsukker", "insulin_gitt"]
+    }
+  ]
+}

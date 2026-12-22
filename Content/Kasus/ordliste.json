@@ -1,0 +1,360 @@
+[
+  {
+    "ord": "NEWS2",
+    "ogsa": [
+      "National Early Warning Score 2"
+    ],
+    "forklaring": "Et poengsystem for sju målinger og observasjoner. Høyere sum betyr større fare for at pasienten blir alvorlig syk, men lav sum utelukker det ikke.",
+    "normalt": "0 poeng er normalt. Sammenlign med det som er vanlig for pasienten.",
+    "kilde": "kb_news2_kort"
+  },
+  {
+    "ord": "ABCDE",
+    "ogsa": [],
+    "forklaring": "En fast rekkefølge for å undersøke pasienten: luftveier, pust, sirkulasjon, bevissthet og resten av kroppen. Det farligste sjekkes først.",
+    "kilde": "grimstad_klinobs"
+  },
+  {
+    "ord": "ISBAR",
+    "ogsa": [],
+    "forklaring": "En fast oppskrift for å gi beskjed: identitet, situasjon, bakgrunn, aktuell tilstand og råd. Den gjør at det viktigste kommer tydelig fram.",
+    "kilde": "kb_abcde_brett"
+  },
+  {
+    "ord": "ACVPU",
+    "ogsa": [
+      "bevissthetsnivå"
+    ],
+    "forklaring": "En enkel skala for bevissthet: våken, ny forvirring, reagerer på tale, reagerer på smerte eller reagerer ikke.",
+    "normalt": "A (våken)",
+    "kilde": "si_news2"
+  },
+  {
+    "ord": "habituell",
+    "ogsa": [
+      "habituell tilstand",
+      "vanlig tilstand"
+    ],
+    "forklaring": "Slik pasienten er til vanlig. Du trenger å vite det for å oppdage en endring.",
+    "kilde": "kristiansand_fagdag"
+  },
+  {
+    "ord": "delir",
+    "ogsa": [
+      "delirium",
+      "akutt forvirring"
+    ],
+    "forklaring": "Akutt forvirring som kommer på timer til dager og svinger gjennom døgnet. Pasienten har vansker med å følge med, og det finnes som regel en kroppslig årsak.",
+    "kilde": "tidsskriftet_delir"
+  },
+  {
+    "ord": "hypoaktivt delir",
+    "ogsa": [
+      "stille delir"
+    ],
+    "forklaring": "Delir der pasienten blir stille, treg og døsig i stedet for urolig. Det blir ofte oversett.",
+    "kilde": "tidsskriftet_delir"
+  },
+  {
+    "ord": "demens",
+    "ogsa": [],
+    "forklaring": "Sykdom som gradvis svekker hukommelse og tenkning. Demens kommer langsomt, mens delir kommer raskt.",
+    "kilde": "sykepleien_delir"
+  },
+  {
+    "ord": "4AT",
+    "ogsa": [],
+    "forklaring": "En kort test som viser om pasienten kan ha delir. Den stiller ikke diagnosen, men hjelper deg å vite når legen må vurdere pasienten.",
+    "normalt": "0 poeng. 4 eller mer gir mistanke om delir og/eller kognitiv svikt.",
+    "kilde": "fourat_norsk"
+  },
+  {
+    "ord": "kognitiv svikt",
+    "ogsa": [],
+    "forklaring": "Problemer med for eksempel hukommelse, oppmerksomhet eller orientering.",
+    "kilde": "fourat_norsk"
+  },
+  {
+    "ord": "respirasjonsfrekvens",
+    "ogsa": [
+      "RF",
+      "pustefrekvens"
+    ],
+    "forklaring": "Hvor mange ganger pasienten puster i minuttet. Inn og ut teller som én gang.",
+    "normalt": "12 til 20 per minutt",
+    "kilde": "grimstad_klinobs"
+  },
+  {
+    "ord": "SpO2",
+    "ogsa": [
+      "oksygenmetning",
+      "metning"
+    ],
+    "forklaring": "Hvor mye av blodets hemoglobin som bærer oksygen, målt med en klype på fingeren.",
+    "normalt": "96 prosent eller mer gir 0 poeng i NEWS2. Mange kilder regner 95 til 99 som normalt.",
+    "kilde": "grimstad_klinobs"
+  },
+  {
+    "ord": "systolisk blodtrykk",
+    "ogsa": [
+      "overtrykk"
+    ],
+    "forklaring": "Det øverste tallet i blodtrykket. Det er trykket når hjertet trekker seg sammen, og det er dette tallet som gir poeng i NEWS2.",
+    "normalt": "111 til 219 gir 0 poeng i NEWS2. Vanlig hos voksne er omtrent 100 til 140.",
+    "kilde": "grimstad_klinobs"
+  },
+  {
+    "ord": "diastolisk blodtrykk",
+    "ogsa": [
+      "undertrykk"
+    ],
+    "forklaring": "Det nederste tallet i blodtrykket. Det er trykket når hjertet hviler mellom slagene.",
+    "normalt": "Omtrent 60 til 90 mmHg",
+    "kilde": "grimstad_klinobs"
+  },
+  {
+    "ord": "puls",
+    "ogsa": [
+      "hjertefrekvens"
+    ],
+    "forklaring": "Hvor mange ganger hjertet slår i minuttet. Kjenn også om pulsen er jevn.",
+    "normalt": "51 til 90 gir 0 poeng i NEWS2",
+    "kilde": "grimstad_klinobs"
+  },
+  {
+    "ord": "takykardi",
+    "ogsa": [
+      "rask puls"
+    ],
+    "forklaring": "Raskere puls enn normalt. Det kan være kroppens måte å holde blodtrykket oppe på ved væsketap.",
+    "kilde": "nlh_vaesketap"
+  },
+  {
+    "ord": "kapillærfylling",
+    "ogsa": [
+      "kapillær fyllingstid"
+    ],
+    "forklaring": "Tiden det tar før fargen kommer tilbake etter at du har trykket på huden i fem sekunder. Lang tid kan bety dårlig sirkulasjon.",
+    "normalt": "Omtrent 2 til 3 sekunder. Over 3 er for lenge.",
+    "kilde": "grimstad_klinobs"
+  },
+  {
+    "ord": "ortostatisk blodtrykksfall",
+    "ogsa": [
+      "ortostatisk hypotensjon"
+    ],
+    "forklaring": "Blodtrykket faller når pasienten reiser seg. Det kan gi svimmelhet og fall.",
+    "normalt": "Unormalt: fall på minst 20 systolisk eller 10 diastolisk innen 3 minutter",
+    "kilde": "nhi_ortostatisk"
+  },
+  {
+    "ord": "feber",
+    "ogsa": [],
+    "forklaring": "Forhøyet kroppstemperatur, ofte ved infeksjon. Eldre kan ha alvorlig infeksjon uten feber.",
+    "normalt": "Vanligvis over 38 grader målt i endetarmen",
+    "kilde": "fhi_feber"
+  },
+  {
+    "ord": "sepsis",
+    "ogsa": [
+      "blodforgiftning"
+    ],
+    "forklaring": "Livstruende tilstand der en infeksjon skader kroppens egne organer. Ved mistanke må pasienten vurderes med en gang.",
+    "normalt": "NEWS2 5 eller mer og mulig infeksjon: tenk sepsis",
+    "kilde": "hdir_news2_tabell"
+  },
+  {
+    "ord": "qSOFA",
+    "ogsa": [],
+    "forklaring": "En rask sjekk for sepsis: rask pust, lavt systolisk blodtrykk og endret mental tilstand. To eller flere tegn gir sterk mistanke.",
+    "normalt": "0 tegn",
+    "kilde": "grimstad_sepsis"
+  },
+  {
+    "ord": "urinveisinfeksjon",
+    "ogsa": [
+      "UVI",
+      "cystitt",
+      "blærekatarr"
+    ],
+    "forklaring": "Infeksjon i urinveiene. Vanlige tegn er svie, hyppig vannlating og sterk vannlatingstrang.",
+    "kilde": "helsenorge_blaerekatarr"
+  },
+  {
+    "ord": "pyelonefritt",
+    "ogsa": [
+      "nyrebekkenbetennelse"
+    ],
+    "forklaring": "Infeksjon som har nådd nyrene. Den kan gi feber og smerter i siden, men omtrent én av tre eldre har ikke feber.",
+    "kilde": "nhi_pyelonefritt"
+  },
+  {
+    "ord": "asymptomatisk bakteriuri",
+    "ogsa": [
+      "ABU"
+    ],
+    "forklaring": "Bakterier i urinen uten at pasienten er syk av dem. Det er vanlig på sykehjem og skal vanligvis ikke behandles.",
+    "kilde": "hdir_uvi_sykehjem"
+  },
+  {
+    "ord": "urinstiks",
+    "ogsa": [
+      "urinstrimmel",
+      "ustix"
+    ],
+    "forklaring": "En strimmel som viser blant annet hvite blodceller og nitritt i urinen. Den kan ikke skille en infeksjon fra bakterier som bare er der.",
+    "normalt": "Negativ, men positivt funn er vanlig hos eldre uten infeksjon",
+    "kilde": "asp_urinprove"
+  },
+  {
+    "ord": "urindyrkning",
+    "ogsa": [
+      "dyrkning og resistens"
+    ],
+    "forklaring": "Urinprøve som sendes til laboratoriet for å finne bakterien og hvilken antibiotika som virker. Prøven tas før antibiotika startes.",
+    "kilde": "hdir_uvi_sykehjem"
+  },
+  {
+    "ord": "urinretensjon",
+    "ogsa": [
+      "full blære"
+    ],
+    "forklaring": "Pasienten klarer ikke å tømme blæren. Det kan utløse delir, og kan sjekkes med blæreskanner.",
+    "kilde": "ah_delir"
+  },
+  {
+    "ord": "blæreskanner",
+    "ogsa": [
+      "bladder scan"
+    ],
+    "forklaring": "Et ultralydapparat som viser hvor mye urin det er i blæren.",
+    "kilde": "ah_delir"
+  },
+  {
+    "ord": "obstipasjon",
+    "ogsa": [
+      "forstoppelse"
+    ],
+    "forklaring": "Avføringen er hard eller kommer for sjelden. Hos eldre kan det bidra til delir.",
+    "kilde": "ah_delir"
+  },
+  {
+    "ord": "dehydrering",
+    "ogsa": [
+      "væskemangel",
+      "uttørring"
+    ],
+    "forklaring": "Kroppen har mistet mer væske enn den har fått. Hos eldre kan det gi svimmelhet, forvirring og fall.",
+    "kilde": "nhi_dehydrering_eldre"
+  },
+  {
+    "ord": "hudturgor",
+    "ogsa": [
+      "turgor",
+      "hudspenst"
+    ],
+    "forklaring": "Hvor raskt en hudfold glatter seg ut når du slipper den. Eldre hud er mindre spenstig, så tegnet må brukes sammen med andre funn.",
+    "normalt": "Hudfolden forsvinner raskt",
+    "kilde": "medlineplus_turgor"
+  },
+  {
+    "ord": "slimhinner",
+    "ogsa": [],
+    "forklaring": "Den fuktige huden inne i munnen og andre kroppsåpninger. Tørr munn kan tyde på væskemangel, men også skyldes medisiner.",
+    "normalt": "Fuktige",
+    "kilde": "sundhed_dehydrering"
+  },
+  {
+    "ord": "drikkeliste",
+    "ogsa": [
+      "væskeliste",
+      "væskeregnskap"
+    ],
+    "forklaring": "En liste der du skriver opp hva pasienten drikker, og gjerne også hvor mye urin som kommer. Den viser om pasienten får i seg nok.",
+    "kilde": "asp_lommekort"
+  },
+  {
+    "ord": "diurese",
+    "ogsa": [
+      "urinproduksjon"
+    ],
+    "forklaring": "Hvor mye urin kroppen lager. Lite og mørk urin kan tyde på væskemangel.",
+    "kilde": "sundhed_dehydrering"
+  },
+  {
+    "ord": "diuretika",
+    "ogsa": [
+      "vanndrivende"
+    ],
+    "forklaring": "Medisiner som får nyrene til å skille ut mer vann og salt. De brukes ved blant annet høyt blodtrykk og hjertesvikt.",
+    "kilde": "nhi_vanndrivende"
+  },
+  {
+    "ord": "elektrolytter",
+    "ogsa": [
+      "salter i blodet"
+    ],
+    "forklaring": "Salter som natrium og kalium. Vanndrivende medisin og væsketap kan gi ubalanse, og det må sjekkes med blodprøve.",
+    "kilde": "nlh_hydroklortiazid"
+  },
+  {
+    "ord": "blodsukker",
+    "ogsa": [
+      "glukose"
+    ],
+    "forklaring": "Mengden sukker i blodet, målt med et stikk i fingeren.",
+    "normalt": "4 til 7 mmol/L fastende. Legen kan sette egne mål ved diabetes.",
+    "kilde": "grimstad_klinobs"
+  },
+  {
+    "ord": "føling",
+    "ogsa": [
+      "hypoglykemi",
+      "lavt blodsukker"
+    ],
+    "forklaring": "For lavt blodsukker. Tegn kan være skjelving, svette, blekhet, sult eller forvirring, men eldre får ikke alltid typiske tegn.",
+    "normalt": "Lavt er under 4,0 mmol/L",
+    "kilde": "ah_fagprosedyre_diabetes"
+  },
+  {
+    "ord": "insulin",
+    "ogsa": [],
+    "forklaring": "Medisin og hormon som senker blodsukkeret. Hvis pasienten får insulin, men spiser lite, kan blodsukkeret bli for lavt.",
+    "kilde": "nhi_hypoglykemi"
+  },
+  {
+    "ord": "raske karbohydrater",
+    "ogsa": [
+      "raskt sukker"
+    ],
+    "forklaring": "Sukker som går fort over i blodet, for eksempel jus, saft eller sukkerbiter. Sjokolade virker saktere fordi den inneholder fett.",
+    "normalt": "10 til 15 gram ved føling hos våken pasient",
+    "kilde": "ah_fagprosedyre_diabetes"
+  },
+  {
+    "ord": "langsomme karbohydrater",
+    "ogsa": [],
+    "forklaring": "Mat som holder blodsukkeret oppe lenger, for eksempel brød eller grovt knekkebrød. Det gis etter det raske sukkeret.",
+    "kilde": "ah_lavt_blodsukker"
+  },
+  {
+    "ord": "glukagon",
+    "ogsa": [],
+    "forklaring": "Medisin som får leveren til å slippe ut sukker. Den gis som sprøyte eller nesespray når pasienten med føling er bevisstløs, etter ordinering eller lokal prosedyre.",
+    "kilde": "helsenorge_foling"
+  },
+  {
+    "ord": "ordinering",
+    "ogsa": [
+      "forordning"
+    ],
+    "forklaring": "Beslutning om å starte, fortsette eller endre en medisin. Den tas av helsepersonell med rekvireringsrett, vanligvis legen.",
+    "kilde": "hdir_legemiddel_def"
+  },
+  {
+    "ord": "stabilt sideleie",
+    "ogsa": [],
+    "forklaring": "Pasienten ligger på siden slik at luftveiene holdes åpne. Det brukes når en pasient er bevisstløs, men puster.",
+    "kilde": "ah_lavt_blodsukker"
+  }
+]

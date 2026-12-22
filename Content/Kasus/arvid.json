@@ -1,0 +1,735 @@
+{
+  "id": "arvid",
+  "avdeling": "sykehjem",
+  "rom": "4",
+  "modell": "arvid",
+  "pasient": {
+    "navn": "Arvid Nilsen",
+    "alder": 82,
+    "kjonn": "mann",
+    "vanlig": "Pensjonert fisker. Til vanlig klar og orientert. Han går med rullator, leser avisen hver morgen og vet alltid hvordan været blir. Datteren Ingrid ringer nesten hver dag.",
+    "diagnoser": ["Høyt blodtrykk", "Forstørret prostata", "Slitasje i hoftene"],
+    "medisiner": [
+      {"navn": "Amlodipin", "hvorfor": "Senker blodtrykket"},
+      {"navn": "Tamsulosin", "hvorfor": "Gjør det lettere å tisse når prostata er stor"},
+      {"navn": "Paracetamol ved behov", "hvorfor": "Mot smerter i hoftene. Kan også senke feber. Ikke gitt det siste døgnet."}
+    ],
+    "allergier": "Ingen kjente"
+  },
+  "start": {
+    "kl": "08:10",
+    "rapport": "Arvid på rom 4 har vært urolig i natt. Han var oppe mange ganger og ville hjem. Han sov nok bare et par timer. Vi fulgte ham tilbake til senga. Vi målte ingenting, for han ville ikke være med på det. Kan du se til ham først?"
+  },
+  "ser": [
+    {
+      "id": "ansikt",
+      "sted": "ansikt",
+      "tekst": "Han er blussende i kinnene. Ansiktet er likt på begge sider. Blikket flytter seg rundt i rommet, og han mister tråden mens du presenterer deg.",
+      "funn": ["ny_forvirring", "ingen_slagtegn"]
+    },
+    {"id": "hud", "sted": "hud", "tekst": "Huden i pannen er varm og litt klam. Du ser ingen sår eller utslett.", "funn": ["feber"]},
+    {
+      "id": "pust",
+      "sted": "pust",
+      "tekst": "Han puster rolig og snakker i hele setninger. Du hører ingen hoste og ingen pipelyder.",
+      "funn": ["rolig_pust"]
+    },
+    {
+      "id": "hender",
+      "sted": "hender",
+      "tekst": "Han plukker på dynekanten med begge hendene. Så drar han i pyjamasbuksa, som om noe plager ham der nede.",
+      "funn": ["vannlatingsplager"]
+    },
+    {
+      "id": "nattbord",
+      "sted": "nattbord",
+      "tekst": "Vannglasset fra i går er nesten fullt. Høreapparatene og brillene ligger i skuffen. Avisen er ikke åpnet.",
+      "funn": ["drikker_lite", "mangler_sanser"]
+    },
+    {
+      "id": "rom",
+      "sted": "rom",
+      "tekst": "Støvlene står midt på gulvet, og rullatoren er langt unna. Døra til badet står åpen, og lyset er på.",
+      "funn": ["fallfare"]
+    }
+  ],
+  "apning": "Der er du, ja. Har du sett sydvesten min? Jeg må hjem nå. Mor venter med maten.",
+  "sporsmal": [
+    {
+      "id": "hvor_er_du",
+      "gruppe": "orientering",
+      "hvem": "pasient",
+      "tekst": "Kan du si meg hvor du er nå?",
+      "svar": "På kaia, vel. Eller … det er så mange dører her. Båten går snart.",
+      "sceneanvisning": "Ser mot vinduet og leter etter noe.",
+      "uttrykk": "forvirret",
+      "funn": ["ny_forvirring"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Du sjekker om han er orientert for sted, uten å rette på ham."
+    },
+    {
+      "id": "hvilken_dag",
+      "gruppe": "orientering",
+      "hvem": "pasient",
+      "tekst": "Vet du hvilken dag det er i dag?",
+      "svar": "Det er vel lørdag. Nei, vent. Hva spurte du om?",
+      "uttrykk": "forvirret",
+      "funn": ["ny_forvirring"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Han klarer ikke å holde på spørsmålet. Slik svikt i oppmerksomheten er typisk for delir, som er akutt forvirring."
+    },
+    {
+      "id": "mor_dod",
+      "gruppe": "orientering",
+      "hvem": "pasient",
+      "tekst": "Men moren din døde vel for lenge siden, Arvid?",
+      "svar": "Døde? Mor? Hvem har sagt det? Slipp meg fram!",
+      "sceneanvisning": "Prøver å reise seg.",
+      "uttrykk": "urolig",
+      "funn": [],
+      "min": 2,
+      "god": false,
+      "hvorfor": "Å rette på ham kan gjøre ham redd og mer urolig. Møt følelsen i stedet, for eksempel: Du savner moren din. Fortell meg om henne."
+    },
+    {
+      "id": "fortell_hjem",
+      "gruppe": "annet",
+      "hvem": "pasient",
+      "tekst": "Du vil hjem. Hva er det som haster sånn?",
+      "svar": "Jeg må jo ut. Jeg må ut hele tida, forstår du. Og så er det nesten ikke noe når jeg først står der.",
+      "sceneanvisning": "Holder hånda mot nedre del av magen.",
+      "uttrykk": "urolig",
+      "funn": ["vannlatingsplager"],
+      "min": 2,
+      "god": true,
+      "hvorfor": "Du tar uroen på alvor. Bak ønsket om å komme seg ut kan det ligge et behov han ikke får forklart."
+    },
+    {
+      "id": "svir_det",
+      "gruppe": "vannlating",
+      "hvem": "pasient",
+      "tekst": "Hvordan er det når du tisser?",
+      "svar": "Det snakker vi ikke om til frokost. Men det brenner, om du absolutt må vite det. Som saltvann i et sår.",
+      "uttrykk": "smerte",
+      "funn": ["vannlatingsplager"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Et åpent spørsmål. Svie og hyppig vannlating er plager fra urinveiene, og de teller mer enn en urinstiks alene."
+    },
+    {
+      "id": "vondt_hvor",
+      "gruppe": "smerte",
+      "hvem": "pasient",
+      "tekst": "Har du vondt noe sted? Kan du peke?",
+      "svar": "Her nede murrer det. Ryggen er grei, den. Den har båret fisk i femti år.",
+      "sceneanvisning": "Peker rett over kjønnsbeinet.",
+      "uttrykk": "smerte",
+      "funn": ["vannlatingsplager"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Når ordene svikter, er det lettere å peke. Du får også vite at han ikke har vondt i ryggen."
+    },
+    {
+      "id": "hoste",
+      "gruppe": "plager",
+      "hvem": "pasient",
+      "tekst": "Har du hostet eller vært tung i pusten?",
+      "svar": "Nei da. Jeg har god pust. Det skulle bare mangle.",
+      "uttrykk": "rolig",
+      "funn": ["rolig_pust"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Feber og forvirring kan også komme fra lungene. Du leter etter flere forklaringer."
+    },
+    {
+      "id": "drukket",
+      "gruppe": "vaeske",
+      "hvem": "pasient",
+      "tekst": "Hva har du fått i deg å drikke siden i går?",
+      "svar": "En kaffeskvett. Drikker jeg, må jeg jo ut igjen. Og det vil jeg helst slippe.",
+      "uttrykk": "sliten",
+      "funn": ["drikker_lite"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Mange drikker mindre når det gjør vondt å tisse. For lite væske kan gjøre forvirringen verre."
+    },
+    {
+      "id": "ledende_uvi",
+      "gruppe": "vannlating",
+      "hvem": "pasient",
+      "tekst": "Du har sikkert bare urinveisinfeksjon, ikke sant?",
+      "svar": "Ja, ja. Det sier du.",
+      "sceneanvisning": "Nikker uten å se på deg.",
+      "uttrykk": "forvirret",
+      "funn": [],
+      "min": 1,
+      "god": false,
+      "hvorfor": "Spørsmålet legger svaret i munnen på ham. En forvirret pasient sier ofte ja for å bli ferdig. Spør åpent, og la ham beskrive."
+    },
+    {
+      "id": "parorende_vanlig",
+      "gruppe": "orientering",
+      "hvem": "parorende",
+      "tekst": "Hei, Ingrid. Hvordan er faren din til vanlig?",
+      "svar": "Pappa? Han er klar som bare det. Vi snakket om fisketuren i forrige uke, og han husket alt. Men i går kveld kalte han meg for Astrid. Det var mora hans. Det har han aldri gjort før.",
+      "sceneanvisning": "Datteren er på telefonen.",
+      "uttrykk": "urolig",
+      "funn": ["ny_forvirring"],
+      "min": 3,
+      "god": true,
+      "hvorfor": "Pårørende vet hvordan han pleier å være. Bare slik får du vite om forvirringen er ny, og ny forvirring gir 3 poeng i NEWS2."
+    },
+    {
+      "id": "parorende_plager",
+      "gruppe": "vannlating",
+      "hvem": "parorende",
+      "tekst": "Har du merket noe annet nytt de siste dagene, Ingrid?",
+      "svar": "Han måtte legge på midt i samtalen to ganger på onsdag. Han sa bare at han måtte på do igjen. Jeg tenkte ikke mer over det, jeg.",
+      "sceneanvisning": "Datteren er på telefonen.",
+      "uttrykk": "urolig",
+      "funn": ["vannlatingsplager"],
+      "krever": ["parorende_vanlig"],
+      "min": 2,
+      "god": true,
+      "hvorfor": "Du får vite når plagene startet. Det skal med i rapporten til legen."
+    },
+    {
+      "id": "kollega_natt",
+      "gruppe": "annet",
+      "hvem": "kollega",
+      "tekst": "Amina, hva har du sett i kveld og i natt?",
+      "svar": "Det gikk opp og ned. Midt på natta visste han godt hvem jeg var. En time senere skulle han ut og dra garn. Og han var på do seks, sju ganger, men det kom bare noen dråper.",
+      "sceneanvisning": "Helsefagarbeideren står i døra med jakka på.",
+      "uttrykk": "rolig",
+      "funn": ["svinger", "vannlatingsplager"],
+      "min": 2,
+      "god": true,
+      "hvorfor": "Delir svinger gjennom døgnet. Den som var der i natt, har sett noe du ikke kan se nå."
+    },
+    {
+      "id": "kollega_fall",
+      "gruppe": "annet",
+      "hvem": "kollega",
+      "tekst": "Har han falt eller slått hodet?",
+      "svar": "Nei, ikke det vi vet om. Jeg så over ham da han skiftet pyjamas. Ingen blåmerker. Men han går uten rullatoren når han er sånn.",
+      "uttrykk": "rolig",
+      "funn": ["fallfare"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Et slag mot hodet kan også gi ny forvirring. Derfor må du spørre om fall."
+    },
+    {
+      "id": "medisiner",
+      "gruppe": "medisiner",
+      "hvem": "kollega",
+      "tekst": "Har han fått noen nye medisiner i det siste?",
+      "svar": "Nei, det er de samme som før. Og Paracet har han ikke fått siden forrige uke.",
+      "uttrykk": "rolig",
+      "funn": [],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Nye medisiner er en vanlig årsak til delir. Paracetamol kan også skjule feber, så det er nyttig å vite at han ikke har fått det."
+    }
+  ],
+  "malinger": [
+    {
+      "id": "rf",
+      "visning": "20",
+      "enhet": "per min",
+      "verdi": 20,
+      "slik": "Tell pusten i ett helt minutt mens han hviler. Ikke si at du teller, for da puster mange annerledes.",
+      "tolkning": "20 er øverst i det normale. Det gir 0 poeng, men følg med videre.",
+      "funn": ["rolig_pust"],
+      "min": 2
+    },
+    {
+      "id": "spo2",
+      "visning": "96",
+      "enhet": "%",
+      "verdi": 96,
+      "slik": "Sett klypa på en varm finger uten neglelakk. Vent til tallet er stabilt.",
+      "tolkning": "96 prosent er bra. Det taler mot at lungene er problemet, men utelukker det ikke.",
+      "funn": ["rolig_pust"],
+      "min": 1
+    },
+    {
+      "id": "oksygen",
+      "visning": "Luft",
+      "enhet": "",
+      "verdi": "luft",
+      "slik": "Se om pasienten får oksygen på nesekateter eller maske.",
+      "tolkning": "Han puster vanlig luft. Det gir 0 poeng.",
+      "funn": [],
+      "min": 1
+    },
+    {
+      "id": "bt",
+      "visning": "128/74",
+      "enhet": "mmHg",
+      "verdi": 128,
+      "dia": 74,
+      "slik": "La ham sitte eller ligge i ro først. Bruk riktig mansjett, og hold armen i høyde med hjertet.",
+      "tolkning": "Blodtrykket er greit nå. Ved infeksjon kan det falle senere, så mål det på nytt.",
+      "funn": [],
+      "min": 3
+    },
+    {
+      "id": "puls",
+      "visning": "96",
+      "enhet": "per min",
+      "verdi": 96,
+      "slik": "Kjenn på håndleddet og tell i ett minutt. Kjenn også om pulsen er jevn.",
+      "tolkning": "Litt rask, og jevn. Feber, smerter og uro kan øke pulsen. Det gir 1 poeng.",
+      "funn": ["rask_puls"],
+      "min": 1
+    },
+    {
+      "id": "bevissthet",
+      "visning": "C (ny forvirring)",
+      "enhet": "",
+      "verdi": "C",
+      "slik": "Se om han er våken og klar. Spør noen som kjenner ham, om forvirringen er ny.",
+      "tolkning": "Han er våken, men nylig forvirret. Bokstaven C betyr ny forvirring og gir 3 poeng alene.",
+      "funn": ["ny_forvirring"],
+      "min": 2
+    },
+    {
+      "id": "temp",
+      "visning": "38,2",
+      "enhet": "°C",
+      "verdi": 38.2,
+      "slik": "Følg rutinen på avdelingen, og skriv ned hvor du målte.",
+      "tolkning": "Han har feber. Eldre kan få mindre feber enn yngre når de har en infeksjon, så 38,2 er verdt å ta på alvor.",
+      "funn": ["feber"],
+      "min": 2
+    },
+    {
+      "id": "blodsukker",
+      "visning": "6,4",
+      "enhet": "mmol/l",
+      "verdi": 6.4,
+      "slik": "Vask og tørk fingeren. Stikk på siden av fingertuppen, og bruk en ny lansett.",
+      "tolkning": "Normalt. Da er ikke lavt blodsukker grunnen til at han er forvirret.",
+      "funn": ["blodsukker_ok"],
+      "min": 2
+    },
+    {
+      "id": "urinstiks",
+      "visning": "Leukocytter 3+, nitritt positiv",
+      "enhet": "",
+      "verdi": "positiv",
+      "slik": "Bruk fersk urin, helst midtstråleurin. Les av etter tiden som står på boksen.",
+      "tolkning": "Det er tegn til hvite blodceller og bakterier i urinen. Mange eldre har bakterier i urinen uten å være syke. Prøven gir bare mening sammen med svien, de mange toalettbesøkene og feberen.",
+      "funn": ["stiks_positiv"],
+      "min": 4
+    },
+    {
+      "id": "bladder",
+      "visning": "70",
+      "enhet": "ml",
+      "verdi": 70,
+      "slik": "La ham tisse først. Skann over kjønnsbeinet for å se hvor mye urin som er igjen i blæra.",
+      "tolkning": "Det er lite urin igjen etter at han har tisset. Da er det lite trolig at blæra er overfylt, selv om han har stor prostata.",
+      "funn": [],
+      "min": 4
+    }
+  ],
+  "funn": [
+    {
+      "id": "ny_forvirring",
+      "tekst": "Forvirringen er ny. Han var klar i forrige uke.",
+      "viktig": true,
+      "abcde": "D",
+      "hvorfor": "Delir kommer på timer til dager og har ofte en sykdom bak. Ny forvirring gir 3 poeng i NEWS2 alene.",
+      "kilde": "tidsskriftet_delir"
+    },
+    {
+      "id": "svinger",
+      "tekst": "Forvirringen kommer og går gjennom døgnet.",
+      "viktig": true,
+      "abcde": "D",
+      "hvorfor": "At tilstanden svinger, er typisk for delir. Demens utvikler seg vanligvis sakte.",
+      "kilde": "sykepleien_delir"
+    },
+    {
+      "id": "vannlatingsplager",
+      "tekst": "Han tisser ofte og lite, og det svir.",
+      "viktig": true,
+      "abcde": "E",
+      "hvorfor": "Nye plager fra urinveiene må til for å mistenke urinveisinfeksjon. En urinstiks alene er ikke nok.",
+      "kilde": "asp_urinprove"
+    },
+    {
+      "id": "feber",
+      "tekst": "Han har feber, 38,2 grader.",
+      "viktig": true,
+      "abcde": "E",
+      "hvorfor": "Feber gir 1 poeng i NEWS2. Sammen med NEWS2 på 5 må dere tenke på sepsis, som er en livstruende reaksjon på infeksjon.",
+      "kilde": "hdir_news2_tabell"
+    },
+    {
+      "id": "rask_puls",
+      "tekst": "Pulsen er litt rask, 96.",
+      "viktig": true,
+      "abcde": "C",
+      "hvorfor": "Pulsen gir 1 poeng i NEWS2. Sammen med de andre tallene blir summen 5.",
+      "kilde": "hdir_news2_tabell"
+    },
+    {
+      "id": "drikker_lite",
+      "tekst": "Han har nesten ikke drukket siden i går.",
+      "viktig": true,
+      "abcde": "C",
+      "hvorfor": "For lite væske kan utløse delir eller gjøre det verre.",
+      "kilde": "ah_delir"
+    },
+    {
+      "id": "mangler_sanser",
+      "tekst": "Briller og høreapparater ligger i skuffen.",
+      "viktig": false,
+      "abcde": "D",
+      "hvorfor": "Den som ser og hører dårlig, blir lettere forvirret. Dette kan du gjøre noe med straks.",
+      "kilde": "ah_delir"
+    },
+    {
+      "id": "fallfare",
+      "tekst": "Han går uten rullator når han er forvirret.",
+      "viktig": true,
+      "abcde": "E",
+      "hvorfor": "Uro, dårlig søvn og mange turer til toalettet gjør at han lettere faller.",
+      "kilde": "ah_delir"
+    },
+    {
+      "id": "rolig_pust",
+      "tekst": "Han puster rolig, hoster ikke og har 96 prosent oksygenmetning.",
+      "viktig": false,
+      "abcde": "B",
+      "hvorfor": "Pust og oksygenmetning gir 0 poeng i NEWS2. Det gjør lungebetennelse mindre trolig, men utelukker den ikke.",
+      "kilde": "hdir_news2_tabell"
+    },
+    {
+      "id": "ingen_slagtegn",
+      "tekst": "Ansiktet er likt på begge sider, han bruker begge hendene og snakker tydelig.",
+      "viktig": false,
+      "abcde": "D",
+      "hvorfor": "Skjevt ansikt, svak arm og utydelig tale er vanlige tegn på hjerneslag.",
+      "kilde": "grimstad_isbar"
+    },
+    {
+      "id": "stiks_positiv",
+      "tekst": "Urinstiksen viser leukocytter og nitritt.",
+      "viktig": false,
+      "abcde": "E",
+      "hvorfor": "Den støtter mistanken fordi han også har plager. Alene beviser den ikke infeksjon.",
+      "kilde": "asp_urinprove"
+    },
+    {
+      "id": "blodsukker_ok",
+      "tekst": "Blodsukkeret er normalt, 6,4.",
+      "viktig": false,
+      "abcde": "D",
+      "hvorfor": "Lavt blodsukker kan gi akutt forvirring og er raskt å utelukke.",
+      "kilde": "grimstad_klinobs"
+    }
+  ],
+  "vurdering": {
+    "mistanke": [
+      {
+        "id": "demens",
+        "tekst": "Begynnende demens",
+        "riktig": false,
+        "hvorfor": "Demens kommer vanligvis sakte, over måneder og år. Arvid var klar for en uke siden. Rask endring må alltid undersøkes."
+      },
+      {
+        "id": "lungebetennelse",
+        "tekst": "Lungebetennelse med feber og uro",
+        "riktig": false,
+        "hvorfor": "Det er en rimelig tanke, for feber og forvirring passer. Men han puster rolig, hoster ikke og har god oksygenmetning. Plagene hans kommer fra urinveiene."
+      },
+      {
+        "id": "uvi_delir",
+        "tekst": "Urinveisinfeksjon med delir",
+        "riktig": true,
+        "hvorfor": "Svie, hyppig vannlating og feber peker mot urinveiene. Forvirringen kom raskt og svinger. Det passer med delir."
+      },
+      {
+        "id": "hjerneslag",
+        "tekst": "Hjerneslag",
+        "riktig": false,
+        "hvorfor": "Bra at du tenker på det ved akutt endring. Men ansiktet er likt på begge sider, han bruker begge hendene, og talen er tydelig. Får han slike tegn, ringer du 113."
+      }
+    ],
+    "hast": [
+      {
+        "id": "dag",
+        "tekst": "Ta det opp på legevisitten senere i dag, når legen likevel er på huset",
+        "riktig": false,
+        "hvorfor": "Det er for sent. Ny forvirring og feber hos en eldre kan bli alvorlig på få timer."
+      },
+      {
+        "id": "naa",
+        "tekst": "Ring legen med en gang, og si at det haster",
+        "riktig": true,
+        "hvorfor": "NEWS2 er 5, og han kan ha en infeksjon. Da skal lege kontaktes umiddelbart, og dere må tenke på sepsis. Det er en livstruende reaksjon på infeksjon. Får du ikke tak i lege, eller blir han dårligere, ringer du 113."
+      },
+      {
+        "id": "time",
+        "tekst": "Mål en gang til om en time, og ring legen hvis summen har steget",
+        "riktig": false,
+        "hvorfor": "Å måle på nytt er riktig, men ikke å vente med å ringe. NEWS2 på 5 er nok til å kontakte lege nå."
+      }
+    ],
+    "taler_for": ["ny_forvirring", "svinger", "vannlatingsplager", "feber", "rask_puls", "stiks_positiv"],
+    "taler_mot": [
+      {"funn": "rolig_pust", "hva": "Svekker mistanken om lungebetennelse"},
+      {"funn": "ingen_slagtegn", "hva": "Svekker mistanken om hjerneslag"},
+      {"funn": "svinger", "hva": "Svekker mistanken om demens"},
+      {"funn": "blodsukker_ok", "hva": "Svekker mistanken om lavt blodsukker"}
+    ]
+  },
+  "tiltak": [
+    {
+      "id": "ro_og_trygghet",
+      "tekst": "Sett deg ned, snakk rolig, og gi ham briller og høreapparater",
+      "type": "viktig",
+      "hvorfor": "Ro og kjente ting demper uroen. Han forstår deg også bedre når han ser og hører.",
+      "kilde": "ah_delir",
+      "min": 4,
+      "forst": true,
+      "gir_tilstand": "roligere"
+    },
+    {
+      "id": "ikke_alene",
+      "tekst": "Be en kollega sitte hos ham mens du ringer legen",
+      "type": "viktig",
+      "hvorfor": "Han vil ut av senga og kan falle. En rolig person i rommet er tryggere enn tvang.",
+      "kilde": "ah_delir",
+      "min": 2
+    },
+    {
+      "id": "news_paa_nytt",
+      "tekst": "Mål NEWS2 på nytt minst hver time til legen har tatt over",
+      "type": "viktig",
+      "hvorfor": "Når NEWS2 er 5 eller 6, skal det måles minst hver time. Nye tall viser hvilken vei det går.",
+      "kilde": "grimstad_isbar",
+      "min": 5,
+      "krever_maling": ["rf", "spo2", "oksygen", "bt", "puls", "bevissthet", "temp"]
+    },
+    {
+      "id": "urinprove",
+      "tekst": "Skaff en ren urinprøve til dyrkning",
+      "type": "viktig",
+      "hvorfor": "Prøven bør tas før en eventuell antibiotikakur. Dyrkning viser hvilken bakterie det er, og hva som virker.",
+      "kilde": "hdir_uvi_sykehjem",
+      "min": 6
+    },
+    {
+      "id": "toalett",
+      "tekst": "Følg ham til toalettet med rullatoren og gode sko",
+      "type": "nyttig",
+      "hvorfor": "Trangen er en stor del av uroen. Følge gjør turen tryggere.",
+      "kilde": "ah_delir",
+      "min": 6,
+      "gir_tilstand": "etter_toalett"
+    },
+    {
+      "id": "drikke",
+      "tekst": "Tilby små slurker å drikke, og start en drikkeliste",
+      "type": "nyttig",
+      "hvorfor": "Han har drukket lite og har feber. Listen viser legen hvor mye han får i seg.",
+      "kilde": "nhi_dehydrering_eldre",
+      "min": 3
+    },
+    {
+      "id": "informer_ingrid",
+      "tekst": "Fortell Ingrid hva du ser, og spør om hun kan komme",
+      "type": "nyttig",
+      "hvorfor": "Et kjent ansikt kan gi ro. Spør Arvid først hvis han kan svare, og følg reglene om taushetsplikt.",
+      "kilde": "tidsskriftet_delir",
+      "min": 3
+    },
+    {
+      "id": "hoftebilde",
+      "tekst": "Bestill røntgen av hoftene",
+      "type": "unodig",
+      "hvorfor": "Han har ikke falt og har ikke nye smerter i hoftene. Tiltak skal bygge på det du faktisk har funnet. Det er dessuten legen som henviser til røntgen.",
+      "kilde": "hdir_rask_respons",
+      "min": 5
+    },
+    {
+      "id": "sove",
+      "tekst": "Gi en sovetablett så han får hvilt",
+      "type": "skadelig",
+      "hvorfor": "Noen slike medisiner, blant annet benzodiazepiner, kan gjøre delir verre. De krever uansett forordning fra lege.",
+      "kilde": "tidsskriftet_delir",
+      "min": 3
+    },
+    {
+      "id": "laase",
+      "tekst": "Lås døra så han ikke går ut",
+      "type": "skadelig",
+      "hvorfor": "Det kan skremme ham og gjøre ham mer urolig. Å låse noen inne er tvang, og det er ikke noe du kan bestemme. Bruk ro, følge og en fast person i rommet.",
+      "kilde": "ah_delir",
+      "min": 1
+    },
+    {
+      "id": "antibiotika",
+      "tekst": "Gi antibiotika som ligger igjen på avdelingen",
+      "type": "skadelig",
+      "hvorfor": "Legen må vurdere og forordne først. Dyrkningsprøven skal også tas før antibiotika.",
+      "kilde": "hdir_uvi_sykehjem",
+      "min": 3
+    },
+    {
+      "id": "vent",
+      "tekst": "La ham sove litt, og se an til kvelden",
+      "type": "skadelig",
+      "hvorfor": "NEWS2 er 5. Venter dere, kan en alvorlig infeksjon utvikle seg uten at noen ser det.",
+      "kilde": "hdir_news2_tabell",
+      "min": 1
+    }
+  ],
+  "tilstander": [
+    {
+      "id": "roligere",
+      "tekst": "Arvid har fått på briller og høreapparater. Skuldrene senker seg. Han er fortsatt forvirret og varm, så legen må fortsatt kontaktes.",
+      "replikk": "Å, der er du, ja. Du har snille øyne. Er det kaffe her?",
+      "uttrykk": "rolig",
+      "malinger": {"puls": {"verdi": 92, "visning": "92"}}
+    },
+    {
+      "id": "etter_toalett",
+      "tekst": "Han går trygt med rullator og følge. Det kommer bare en liten skvett, og han skjærer en grimase. Etterpå er han mindre rastløs.",
+      "replikk": "Uff, det svir. Men takk for følget. Det var stødigere enn dekket hjemme.",
+      "uttrykk": "sliten",
+      "malinger": {"puls": {"verdi": 94, "visning": "94"}}
+    }
+  ],
+  "isbar": {
+    "I": [
+      {
+        "tekst": "Hei, det er fra Solbakken. Det gjelder en beboer som er dårlig.",
+        "riktig": false,
+        "hvorfor": "Legen vet ikke hvem du er eller hvem det gjelder. Si navn, rolle, avdeling og pasientens navn og alder."
+      },
+      {
+        "tekst": "Hei, jeg heter [navn] og er sykepleierstudent på Solbakken. Jeg ringer om Arvid Nilsen, 82 år, rom 4.",
+        "riktig": true,
+        "hvorfor": "Legen vet hvem som ringer, hvor fra og om hvem."
+      },
+      {
+        "tekst": "Hei, jeg ringer om Arvid på rom 4. Datteren hans er urolig og vil gjerne at noen fra dere skal komme og se på ham.",
+        "riktig": false,
+        "hvorfor": "Du sier ikke hvem du er, og pasienten mangler etternavn og alder. Det er dine observasjoner som er grunnen til at du ringer."
+      }
+    ],
+    "S": [
+      {
+        "tekst": "Han ble akutt forvirret i går kveld. Nå har han 38,2 i feber, og NEWS2 er 5.",
+        "riktig": true,
+        "hvorfor": "Kort og tydelig. Legen hører hva som er nytt, og hvor mye det haster."
+      },
+      {
+        "tekst": "Han har vært litt rar og urolig i natt, og han virker varm. Vi synes ikke han er helt seg selv.",
+        "riktig": false,
+        "hvorfor": "Det er for vagt. Legen trenger å vite at forvirringen er ny, og trenger temperatur og NEWS2."
+      },
+      {
+        "tekst": "Han har fått urinveisinfeksjon og må ha antibiotika.",
+        "riktig": false,
+        "hvorfor": "Her stiller du diagnosen. Si hva du har sett og målt, og la legen konkludere."
+      }
+    ],
+    "B": [
+      {
+        "tekst": "Han er pensjonert fisker, har rom for seg selv og en datter som ringer ofte. Han pleier å lese avisen og snakke om været.",
+        "riktig": false,
+        "hvorfor": "Dette er fint å vite, men legen trenger sykdommer, medisiner og hvordan han er til vanlig."
+      },
+      {
+        "tekst": "Han er gammel og har mange plager fra før. Alt står i journalen hvis du vil se.",
+        "riktig": false,
+        "hvorfor": "Legen har kanskje ikke journalen foran seg. Gi det viktigste selv."
+      },
+      {
+        "tekst": "Han er klar til vanlig. Han har høyt blodtrykk og stor prostata, og ingen kjente allergier. Medisinene er ikke endret.",
+        "riktig": true,
+        "hvorfor": "Legen får vite at forvirringen er ny, og hva som kan påvirke valget av behandling."
+      }
+    ],
+    "A": [
+      {
+        "tekst": "RF 20, SpO2 96 uten oksygen, BT 128/74, puls 96, temp 38,2. Han tisser ofte, og det svir. Jeg mistenker infeksjon i urinveiene og delir.",
+        "riktig": true,
+        "hvorfor": "Du gir tallene, det viktigste funnet og en mistanke. Du sier ikke at diagnosen er sikker."
+      },
+      {
+        "tekst": "Blodtrykk og oksygen er fint, men han er forvirret. Jeg tror det er alderen, og at han kanskje holder på å bli dement, for han snakker om moren sin.",
+        "riktig": false,
+        "hvorfor": "Tallene mangler. Forvirring som kommer på et døgn, skal ikke forklares med alder."
+      },
+      {
+        "tekst": "Urinstiksen var positiv på både leukocytter og nitritt, så da er det klart hva det er. Resten av prøvene så greie ut, og han puster fint.",
+        "riktig": false,
+        "hvorfor": "Stiksen alene er ikke nok. Mange eldre har bakterier i urinen uten å være syke. Du må ha med plagene og tallene."
+      }
+    ],
+    "R": [
+      {
+        "tekst": "Jeg ville bare si fra. Vi ser det an, og så ringer vi igjen hvis det blir verre.",
+        "riktig": false,
+        "hvorfor": "Du ber ikke om noe. Med NEWS2 på 5 må du be om en vurdering og få en klar avtale."
+      },
+      {
+        "tekst": "Kan du vurdere ham nå? Jeg tenker på sepsis. Skal vi ta urindyrkning, og når skal jeg ringe igjen?",
+        "riktig": true,
+        "hvorfor": "Du sier at det haster, ber om noe konkret og avtaler hva som skal skje videre. Gjenta svaret, så dere er enige."
+      },
+      {
+        "tekst": "Kan du skrive ut antibiotika og noe å sove på til i kveld? Da slipper du å komme.",
+        "riktig": false,
+        "hvorfor": "Du ber om behandling før han er undersøkt. Sovemedisin kan gjøre delir verre."
+      }
+    ]
+  },
+  "legen": "Takk, det var en tydelig rapport. Med de tallene og mulig infeksjon må vi tenke på sepsis. Ta urinprøve til dyrkning nå, og mål NEWS2 hver halvtime. Jeg kommer med en gang og vurderer om han må legges inn. Ring 113 hvis han blir slapp, får lavt blodtrykk eller puster tungt. Etter undersøkelsen sier legen: Dette er mest sannsynlig en urinveisinfeksjon som har utløst delir. Fordi han er mann og har feber, må vi også vurdere nyrene og prostata. Jeg tar blodprøver og bestemmer antibiotika. Fortsett med drikke, ro og fast følge.",
+  "tilbakemelding": {
+    "tittel_godt": "Du så at forvirringen var ny",
+    "tittel_ok": "Du er på rett spor med Arvid",
+    "tittel_svakt": "Arvid trenger at du ser litt nærmere",
+    "forklaring": "Arvid hadde mest sannsynlig en infeksjon i urinveiene. En infeksjon belaster hele kroppen, og hos eldre kan hjernen reagere med akutt forvirring. Det kalles delir. Forvirringen kom raskt og svingte gjennom natta. Det skiller den fra demens, som vanligvis kommer sakte. Svie, mange toalettbesøk og feber pekte mot urinveiene. Urinstiksen støttet mistanken, men den kunne ikke avgjøre saken alene. De enkelte tallene så ikke skremmende ut, men sammen ga de NEWS2 5. Ny forvirring ga 3 av poengene.",
+    "husk": [
+      "Spør alltid noen som kjenner pasienten: Er dette nytt?",
+      "Bakterier i urinen er vanlig hos eldre. Se etter plager, ikke bare på stiksen.",
+      "NEWS2 på 5 betyr at lege må kontaktes med en gang. Ro, sansehjelp og følge hjelper mens dere venter."
+    ],
+    "kilder": ["tidsskriftet_delir", "sykepleien_delir", "asp_urinprove", "hdir_uvi_sykehjem", "hdir_news2_tabell", "grimstad_isbar"]
+  },
+  "hint": [
+    {
+      "fase": "se",
+      "tekst": "Se på hendene hans og på nattbordet. Hva kan kroppen fortelle når ordene ikke gjør det?",
+      "mangler": ["vannlatingsplager", "drikker_lite", "mangler_sanser"]
+    },
+    {
+      "fase": "snakk",
+      "tekst": "Arvid kan ikke si om han er annerledes enn før. Hvem kjenner ham godt nok til å svare?",
+      "mangler": ["ny_forvirring", "svinger"]
+    },
+    {"fase": "snakk", "tekst": "Han må ut hele tida. Kan det handle om noe annet enn å reise hjem?", "mangler": ["vannlatingsplager"]},
+    {"fase": "mal", "tekst": "Han er varm i pannen. Ta hele NEWS2, også når ett og ett tall ser greit ut.", "mangler": ["feber", "rask_puls"]},
+    {
+      "fase": "vurder",
+      "tekst": "Tenk på hvor fort dette kom. Hva kommer på et døgn, og hva kommer over flere år?",
+      "mangler": ["ny_forvirring", "svinger"]
+    },
+    {"fase": "tiltak", "tekst": "Hva kan gjøre ham tryggere nå, helt uten medisiner?", "mangler": ["mangler_sanser", "fallfare"]},
+    {
+      "fase": "isbar",
+      "tekst": "Ha tallene klare før du ringer. Si hva du ser, hva du mistenker, og hva du ber om.",
+      "mangler": ["feber", "ny_forvirring"]
+    }
+  ]
+}

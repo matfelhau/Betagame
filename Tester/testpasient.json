@@ -1,0 +1,61 @@
+{
+  "id": "test", "avdeling": "sykehjem", "rom": "1", "modell": "test",
+  "pasient": { "navn": "Test Testesen", "alder": 80, "kjonn": "mann", "vanlig": "Klar og blid.", "diagnoser": ["høyt blodtrykk"],
+    "medisiner": [{ "navn": "Blodtrykksmedisin", "hvorfor": "høyt blodtrykk" }], "allergier": "Ingen kjente" },
+  "start": { "kl": "23:55", "rapport": "Han er uklar." },
+  "ser": [{ "id": "blikk", "sted": "ansikt", "tekst": "Blikket flakker.", "funn": ["uklar"] }],
+  "apning": "Hvor er jeg?",
+  "sporsmal": [
+    { "id": "hvor", "gruppe": "orientering", "hvem": "pasient", "tekst": "Hvor er du?", "svar": "Hjemme.", "uttrykk": "forvirret", "funn": ["uklar"], "min": 2 },
+    { "id": "naar", "gruppe": "annet", "hvem": "parorende", "tekst": "Når startet det?", "svar": "I går.", "uttrykk": "urolig", "funn": ["nytt"], "krever": ["hvor"] },
+    { "id": "ledende", "gruppe": "annet", "hvem": "pasient", "tekst": "Du har det bra?", "svar": "Ja.", "uttrykk": "glad", "god": false, "hvorfor": "Spørsmålet er ledende." }
+  ],
+  "malinger": [
+    { "id": "rf", "visning": "20", "enhet": "per min", "verdi": 20, "slik": "Tell i ett minutt.", "tolkning": "Vanlig.", "funn": [], "min": 1 },
+    { "id": "spo2", "visning": "96", "enhet": "%", "verdi": 96, "slik": "Varm finger.", "tolkning": "Vanlig." },
+    { "id": "oksygen", "visning": "Luft", "verdi": "luft", "slik": "Se etter utstyr.", "tolkning": "Vanlig." },
+    { "id": "bt", "visning": "128/74", "enhet": "mmHg", "verdi": 128, "dia": 74, "slik": "Riktig mansjett.", "tolkning": "Vanlig." },
+    { "id": "puls", "visning": "96", "enhet": "per min", "verdi": 96, "slik": "Tell.", "tolkning": "Litt rask." },
+    { "id": "bevissthet", "visning": "Ny forvirring", "verdi": "C", "slik": "Snakk.", "tolkning": "Nytt.", "funn": ["uklar"] },
+    { "id": "temp", "visning": "38,2", "enhet": "°C", "verdi": 38.2, "slik": "I øret.", "tolkning": "Feber.", "funn": ["feber"] }
+  ],
+  "funn": [
+    { "id": "uklar", "tekst": "Uklar", "viktig": true, "abcde": "D", "hvorfor": "Varseltegn.", "kilde": "k1" },
+    { "id": "nytt", "tekst": "Det er nytt", "viktig": true, "abcde": "D", "hvorfor": "Akutt endring.", "kilde": "k1" },
+    { "id": "feber", "tekst": "Feber", "viktig": false, "abcde": "E", "hvorfor": "Tegn på infeksjon.", "kilde": "k2" }
+  ],
+  "vurdering": {
+    "mistanke": [
+      { "id": "a", "tekst": "Infeksjon", "riktig": true, "hvorfor": "Feber og ny forvirring." },
+      { "id": "b", "tekst": "Demens", "riktig": false, "hvorfor": "Kommer sakte." },
+      { "id": "c", "tekst": "Slag", "riktig": false, "hvorfor": "Ingen lammelser." },
+      { "id": "d", "tekst": "Trøtthet", "riktig": false, "hvorfor": "Forklarer ikke feber." }
+    ],
+    "hast": [
+      { "id": "naa", "tekst": "Ring 113", "riktig": false, "hvorfor": "Han er stabil." },
+      { "id": "time", "tekst": "Ring legen nå", "riktig": true, "hvorfor": "NEWS2 er 5." },
+      { "id": "dag", "tekst": "Vent til i morgen", "riktig": false, "hvorfor": "Det er for sent." }
+    ],
+    "taler_for": ["uklar", "feber"], "taler_mot": [{ "funn": "nytt", "hva": "demens" }]
+  },
+  "tiltak": [
+    { "id": "trygg", "tekst": "Trygg ham", "type": "viktig", "hvorfor": "Ro hjelper.", "kilde": "k1", "min": 3, "forst": true, "gir_tilstand": "rolig" },
+    { "id": "prove", "tekst": "Ta prøve", "type": "viktig", "hvorfor": "Gir svar.", "kilde": "k2", "min": 5, "krever_maling": ["temp"] },
+    { "id": "rontgen", "tekst": "Røntgen", "type": "unodig", "hvorfor": "Ingen grunn.", "kilde": "k1" },
+    { "id": "sove", "tekst": "Gi sovemedisin", "type": "skadelig", "hvorfor": "Kan gjøre ham verre.", "kilde": "k1" }
+  ],
+  "tilstander": [{ "id": "rolig", "tekst": "Han slapper av.", "replikk": "Takk.", "uttrykk": "rolig", "malinger": { "puls": { "verdi": 84, "visning": "84" } } }],
+  "isbar": {
+    "I": [{ "tekst": "i1", "riktig": true, "hvorfor": "h" }, { "tekst": "i2", "riktig": false, "hvorfor": "h" }, { "tekst": "i3", "riktig": false, "hvorfor": "h" }],
+    "S": [{ "tekst": "s1", "riktig": true, "hvorfor": "h" }, { "tekst": "s2", "riktig": false, "hvorfor": "h" }, { "tekst": "s3", "riktig": false, "hvorfor": "h" }],
+    "B": [{ "tekst": "b1", "riktig": true, "hvorfor": "h" }, { "tekst": "b2", "riktig": false, "hvorfor": "h" }, { "tekst": "b3", "riktig": false, "hvorfor": "h" }],
+    "A": [{ "tekst": "a1", "riktig": true, "hvorfor": "h" }, { "tekst": "a2", "riktig": false, "hvorfor": "h" }, { "tekst": "a3", "riktig": false, "hvorfor": "h" }],
+    "R": [{ "tekst": "r1", "riktig": true, "hvorfor": "h" }, { "tekst": "r2", "riktig": false, "hvorfor": "h" }, { "tekst": "r3", "riktig": false, "hvorfor": "h" }]
+  },
+  "legen": "Jeg kommer.",
+  "tilbakemelding": { "tittel_godt": "Godt", "tittel_ok": "Ok", "tittel_svakt": "Svakt", "forklaring": "Infeksjon.", "husk": ["en", "to", "tre"], "kilder": ["k1"] },
+  "hint": [
+    { "fase": "snakk", "tekst": "Hvem kjenner ham?", "mangler": ["nytt"] },
+    { "fase": "snakk", "tekst": "Ta deg tid." }
+  ]
+}

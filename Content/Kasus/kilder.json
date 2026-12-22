@@ -1,0 +1,352 @@
+[
+  {
+    "id": "hdir_news2_tabell",
+    "tittel": "NEWS2-tabell, vedlegg til retningslinjen for antibiotika i primærhelsetjenesten",
+    "utgiver": "Helsedirektoratet",
+    "url": "https://helsedirektoratet.no/api/product/69be96f4-f994-4ecb-a822-bf69c3a5c737/_/attachment/inline/5b581161-eb77-4b40-9b94-212c7f0bd04a:7545bde67022510f78309529c4ff9e610f0e9f31/NEWS2-tabell%20-%20antibiotika%20i%20prim%C3%A6r.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "kb_news2_kort",
+    "tittel": "NEWS2-kort med skår og respons",
+    "utgiver": "Kompetansebroen",
+    "url": "https://kompetansebroen.no/wp-content/uploads/2025/03/news2-kort-20-04-2018-fargekorrigert.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "kb_abcde_brett",
+    "tittel": "ABCDE-brettet: observasjon, tiltak, ISBAR og NEWS2",
+    "utgiver": "Kompetansebroen",
+    "url": "https://www.kompetansebroen.no/wp-content/uploads/2020/04/ABCDEbrettet_IKKE-trykklar.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "hdir_rask_respons",
+    "tittel": "Rutiner for varsling og respons ved tegn på forverret tilstand",
+    "utgiver": "Helsedirektoratet",
+    "url": "https://www.helsedirektoratet.no/faglige-rad/tidlig-oppdagelse-og-rask-respons-ved-forverret-somatisk-tilstand/rutiner-for-rask-respons-ved-forverret-tilstand/virksomheten-bor-etablere-rutiner-for-varsling-og-respons-ved-tegn-pa-forverret-tilstand",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "hdir_sepsis",
+    "tittel": "Sepsis, antibiotika i primærhelsetjenesten",
+    "utgiver": "Helsedirektoratet",
+    "url": "https://www.helsedirektoratet.no/retningslinjer/antibiotika-i-primaerhelsetjenesten/andre-infeksjoner/sepsis",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "hdir_uvi",
+    "tittel": "Urinveisinfeksjoner, antibiotika i primærhelsetjenesten",
+    "utgiver": "Helsedirektoratet",
+    "url": "https://www.helsedirektoratet.no/retningslinjer/antibiotika-i-primaerhelsetjenesten/urinveisinfeksjoner",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "hdir_uvi_sykehjem",
+    "tittel": "Akutt cystitt hos sykehjemspasienter",
+    "utgiver": "Helsedirektoratet",
+    "url": "https://www.helsedirektoratet.no/retningslinjer/antibiotika-i-primaerhelsetjenesten/urinveisinfeksjoner/akutt-cystitt-hos-sykehjemspasienter",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "hdir_abu",
+    "tittel": "Asymptomatisk bakteriuri",
+    "utgiver": "Helsedirektoratet",
+    "url": "https://www.helsedirektoratet.no/retningslinjer/antibiotika-i-primaerhelsetjenesten/urinveisinfeksjoner/asymptomatisk-bakteriuri",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "hdir_legemiddel_def",
+    "tittel": "Definisjoner i rundskriv om legemiddelhåndtering",
+    "utgiver": "Helsedirektoratet",
+    "url": "https://www.helsedirektoratet.no/rundskriv/legemiddelhandtering/definisjoner-og-prosess-for-legemiddelhandtering--3/definisjoner",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "grimstad_klinobs",
+    "tittel": "Klinisk observasjonskompetanse, trinn 1",
+    "utgiver": "Grimstad kommune / USHT",
+    "url": "https://www.grimstad.kommune.no/_f/p1/ia93ae019-eb88-486b-bed6-4703d6caf8bd/klin-obs-trinn1-web-enkeltsider.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "grimstad_isbar",
+    "tittel": "ISBAR-kort med NEWS-respons for kommunen",
+    "utgiver": "Grimstad kommune / USHT",
+    "url": "https://www.grimstad.kommune.no/_f/p1/i6805904c-0493-4086-b0dc-be4e9c36c54e/isbar-2020-002.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "grimstad_kurve",
+    "tittel": "NEWS2 observasjonskurve, kommuneversjon",
+    "utgiver": "Grimstad kommune / USHT",
+    "url": "https://www.grimstad.kommune.no/_f/p1/ibb2f4e04-b9ed-4875-989e-32c38f90d4e4/news-2-observasjonskurve-kommuneversjon-002.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "grimstad_sepsis",
+    "tittel": "Sepsis, undervisning 30.10.2025",
+    "utgiver": "Grimstad kommune / USHT",
+    "url": "https://www.grimstad.kommune.no/_f/p1/i70c88cd3-c759-4cd8-8a38-74ba4d19d197/sepsis-301025.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "kristiansand_news2",
+    "tittel": "Rutine ved bruk av NEWS2",
+    "utgiver": "Kristiansand kommune / USHT",
+    "url": "https://www.kristiansand.kommune.no/contentassets/f6e84a18ac484ab496ab25f784b53ae0/rutine-ved-bruk-av-news2-09.21.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "kristiansand_fagdag",
+    "tittel": "Fagdag for nye instruktører 04.12.2025",
+    "utgiver": "Kristiansand kommune / USHT",
+    "url": "https://www.kristiansand.kommune.no/contentassets/7fcedb8af7d54325a2b467239195f9ce/fagdag-nye-instruktorer-041225.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "si_news2",
+    "tittel": "Prosedyre for NEWS2",
+    "utgiver": "Sykehuset Innlandet",
+    "url": "https://kvalitet.sykehuset-innlandet.no/docs/pub/dok38966.htm",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "asp_urinprove",
+    "tittel": "Urinprøvesjekkliste for eldre",
+    "utgiver": "Antibiotikasenteret for primærmedisin (ASP)",
+    "url": "https://www.antibiotika.no/492eea/siteassets/underomrade-asp/informasjonsmateriell/urinprovesjekklisten/asp_urinprovesjekkliste_a4.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "asp_lommekort",
+    "tittel": "Lommekort om urinveisinfeksjon",
+    "utgiver": "Antibiotikasenteret for primærmedisin (ASP), publisert av UNN",
+    "url": "https://www.unn.no/48f0dd/siteassets/documents/kompetansetjenester--sentre-og-fagrad/kompetansesenter-i-smittevern-helse-nord-korsn/smittevern-for-kommunehelsetjenesten/infeksjonskontrollprogram/asp-uvi-lommekort-justert-versjon.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "sykepleien_urinstiks",
+    "tittel": "Fagartikkel om urinstiks hos sykehjemspasienter",
+    "utgiver": "Sykepleien",
+    "url": "https://sykepleien.no/sites/default/files/pdf-export/pdf-export-58641.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "sykepleien_antibiotika",
+    "tittel": "Antibiotika eller ikke: Sykepleiere spiller en viktig rolle",
+    "utgiver": "Sykepleien",
+    "url": "https://sykepleien.no/2021/06/antibiotika-eller-ikke-sykepleiere-spiller-en-viktig-rolle",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nhi_pyelonefritt",
+    "tittel": "Nyrebekkenbetennelse, symptomer",
+    "utgiver": "NHI",
+    "url": "https://nhi.no/sykdommer/infeksjoner/bakteriesykdommer/nyrebekkenbetennelse-pyelonefritt/symptomer",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "helsenorge_blaerekatarr",
+    "tittel": "Urinveisinfeksjon (blærekatarr)",
+    "utgiver": "Helsenorge",
+    "url": "https://www.helsenorge.no/sykdom/nyrer-og-urinveier/blarekatarr/",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "fhi_feber",
+    "tittel": "Diagnostisk nøyaktighet av termometre hos voksne i sykehus og sykehjem (2009)",
+    "utgiver": "FHI (Kunnskapssenteret)",
+    "url": "https://www.fhi.no/globalassets/dokumenterfiler/rapporter/2009-og-eldre/rapport_0919_febermaaling.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "fourat_norsk",
+    "tittel": "4AT, norsk versjon",
+    "utgiver": "the4AT.com",
+    "url": "https://www.the4at.com/wp-content/uploads/2026/07/4AT_Norsk.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nsf_delir",
+    "tittel": "Lommekort om delir",
+    "utgiver": "Norsk Sykepleierforbund",
+    "url": "https://nsf.no/sites/default/files/2023-09/lommekort-delir.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "ah_delir",
+    "tittel": "Tiltakspakke for tidlig identifisering og oppfølging ved delirium og kognitiv svikt",
+    "utgiver": "Nasjonalt senter for aldring og helse",
+    "url": "https://www.aldringoghelse.no/wp-content/uploads/2024/05/tiltakspakke-for-tidlig-identifisering-og-oppfolging-av-pasienter-med-delirium-og-kognitiv-svikt-10-21082020.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "tidsskriftet_delir",
+    "tittel": "Delirium hos eldre pasienter (2013)",
+    "utgiver": "Tidsskrift for Den norske legeforening",
+    "url": "https://tidsskriftet.no/2013/08/oversiktsartikkel/delirium-hos-eldre-pasienter",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "sykepleien_delir",
+    "tittel": "Delirium hos pasienter med demens: Kartleggingsverktøy kan gi bedre helsetjenester (2024)",
+    "utgiver": "Sykepleien",
+    "url": "https://sykepleien.no/fag/2024/01/delirium-hos-pasienter-med-demens-kartleggingsverktoy-kan-gi-bedre-helsetjenester",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "sf_delir_sykehjem",
+    "tittel": "Delirium i sykehjem, foredrag 2026",
+    "utgiver": "Statsforvalteren i Innlandet",
+    "url": "https://www.statsforvalteren.no/siteassets/sf-innlandet/04-helse-omsorg-og-sosialtjenester/demenskonferansen-2026/delirium-i-sykehjem.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nhi_dehydrering_eldre",
+    "tittel": "Mange eldre er dehydrerte",
+    "utgiver": "NHI",
+    "url": "https://nhi.no/kosthold/ernaring/mange-eldre-er-dehydrerte",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nhi_torste",
+    "tittel": "Tørste og dehydrering, hva kan årsaken være?",
+    "utgiver": "NHI",
+    "url": "https://nhi.no/symptomer/nyrer-og-urinveier/torste-og-dehydrering-hva-kan-arsaken-vare",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nhi_dehydrering_forstehjelp",
+    "tittel": "Dehydrering (inntørring), førstehjelp",
+    "utgiver": "NHI",
+    "url": "https://nhi.no/forstehjelp/varmekuldeskader/dehydrering-inntorring",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nhi_akutt_nyre",
+    "tittel": "Årsaker til akutt nyreskade",
+    "utgiver": "NHI",
+    "url": "https://nhi.no/sykdommer/nyrerurinveier/akutt-nyresvikt/akutt-nyresvikt-arsaker",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nhi_vanndrivende",
+    "tittel": "Vanndrivende medisiner",
+    "utgiver": "NHI",
+    "url": "https://nhi.no/sykdommer/hjertekar/legemidler/vanndrivende",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nlh_vaesketap",
+    "tittel": "Korreksjon av patologiske tap",
+    "utgiver": "Norsk legemiddelhåndbok",
+    "url": "https://www.legemiddelhandboka.no/extended/ernaering-vaeskesubstitusjon-og-elektrolyttforstyrrelser/vaeske-og-elektrolyttbehandling/korreksjonavpatologisketap",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nlh_hydroklortiazid",
+    "tittel": "Hydroklortiazid",
+    "utgiver": "Norsk legemiddelhåndbok",
+    "url": "https://www.legemiddelhandboka.no/extended/virkestoff/hydroklortiazid",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nlh_eldre",
+    "tittel": "Eldre og legemidler",
+    "utgiver": "Norsk legemiddelhåndbok",
+    "url": "https://www.legemiddelhandboka.no/extended/spesielle-pasientgrupper/eldre-og-legemidler",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "sundhed_dehydrering",
+    "tittel": "Dehydrering hos voksne, vurdering (dansk)",
+    "utgiver": "Lægehåndbogen, sundhed.dk",
+    "url": "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/undersoegelser-og-proever/skemaer/akut/dehydrering-hos-voksne-vurdering/",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "pmc_dehydrering",
+    "tittel": "Studie om pleiepersonalets kunnskap om dehydrering hos eldre (engelsk)",
+    "utgiver": "PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290809",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "medlineplus_turgor",
+    "tittel": "Skin turgor (engelsk)",
+    "utgiver": "MedlinePlus",
+    "url": "https://medlineplus.gov/ency/article/003281.htm",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "sshf_ortostatisk",
+    "tittel": "Ortostatisk blodtrykksmåling, prosedyre",
+    "utgiver": "Sørlandet sykehus",
+    "url": "https://kvalitet.sshf.no/docs/pub/dok26803.htm",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nhi_ortostatisk",
+    "tittel": "Lavt blodtrykk, stillingsbetinget",
+    "utgiver": "NHI",
+    "url": "https://nhi.no/symptomer/hjerne-og-nervesystem/lavt-blodtrykk-stillingsbetinget-veiviser/all",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "cdc_ortostatisk",
+    "tittel": "Measuring Orthostatic Blood Pressure (engelsk)",
+    "utgiver": "CDC STEADI",
+    "url": "https://cdc.gov/steadi/media/pdfs/steadi-assessment-measuringbp-508.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "fhi_norovirus",
+    "tittel": "Norovirus i helseinstitusjoner utenfor sykehus (2022)",
+    "utgiver": "FHI",
+    "url": "https://www.fhi.no/contentassets/b59426f9c60b4227af6a8cc6001f9205/norovirus-i-helseinstitusjoner-utenfor-sykehus-2022.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "fhi_norovirus_handbok",
+    "tittel": "Norovirus og sapovirus-enteritt, håndbok for helsepersonell",
+    "utgiver": "FHI",
+    "url": "https://fhi.no/sm/smittevernhandboka/sykdommer-a-a/norovirusenteritt",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "ah_fagprosedyre_diabetes",
+    "tittel": "Fagprosedyre for diabetes i kommunale helse- og omsorgstjenester",
+    "utgiver": "Nasjonalt senter for aldring og helse",
+    "url": "https://butikk.aldringoghelse.no/ViewFile.aspx?ItemID=11967",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "ah_lavt_blodsukker",
+    "tittel": "Lavt blodsukker",
+    "utgiver": "Nasjonalt senter for aldring og helse",
+    "url": "https://www.aldringoghelse.no/wp-content/uploads/2022/12/4-lavt-blodsukker.pdf",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "helsenorge_foling",
+    "tittel": "Lavt blodsukker og føling",
+    "utgiver": "Helsenorge",
+    "url": "https://www.helsenorge.no/sykdom/diabetes/lavt-blodsukker-foling/",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "nhi_hypoglykemi",
+    "tittel": "Lavt blodsukker, hypoglykemi, ved diabetes",
+    "utgiver": "NHI",
+    "url": "https://nhi.no/sykdommer/hormoner-og-naring/diabetes-type-1/lavt-blodsukker-hypoglykemi-ved-diabetes",
+    "hentet": "2026-12-22"
+  },
+  {
+    "id": "sshf_hypoglykemi",
+    "tittel": "Alvorlig hypoglykemi, glukagon",
+    "utgiver": "Sørlandet sykehus",
+    "url": "https://kvalitet.sshf.no/docs/pub/dok34528.htm",
+    "hentet": "2026-12-22"
+  }
+]

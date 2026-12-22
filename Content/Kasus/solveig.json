@@ -1,0 +1,724 @@
+{
+  "id": "solveig",
+  "avdeling": "sykehjem",
+  "rom": "7",
+  "modell": "solveig",
+  "pasient": {
+    "navn": "Solveig Berg",
+    "alder": 79,
+    "kjonn": "kvinne",
+    "vanlig": "Pensjonert norsklærer. Klar og orientert. Hun er opptatt av å klare seg selv og går uten hjelpemidler. Hun løser kryssord etter frokost og kommer alltid ned til kaffen.",
+    "diagnoser": ["Høyt blodtrykk", "Slitasjegikt i hendene"],
+    "medisiner": [
+      {"navn": "Hydroklortiazid", "hvorfor": "Vanndrivende. Senker blodtrykket ved at hun tisser ut mer salt og vann."},
+      {"navn": "Enalapril", "hvorfor": "Senker blodtrykket"},
+      {"navn": "Paracetamol ved behov", "hvorfor": "Mot smerter i hendene"}
+    ],
+    "allergier": "Penicillin (utslett)"
+  },
+  "start": {
+    "kl": "08:40",
+    "rapport": "Solveig på rom 7 har hatt løs mage i tre dager. Hun sier at det går fint, og hun har ordnet seg selv på badet. I dag kom hun ikke ned til frokost. Hun ville heller ligge litt. Morgenmedisinene hennes ligger klare, men er ikke gitt."
+  },
+  "ser": [
+    {
+      "id": "ansikt",
+      "sted": "ansikt",
+      "tekst": "Hun smiler til deg, men øynene ligger litt dypt. Leppene er tørre og sprukne. Tunga klistrer seg når hun snakker.",
+      "funn": ["torr_munn"]
+    },
+    {"id": "hud", "sted": "hud", "tekst": "Hun er blek, og huden er tørr. Du ser ingen sår eller blåmerker.", "funn": []},
+    {"id": "pust", "sted": "pust", "tekst": "Hun puster rolig og stille. Hun snakker uten å stoppe for å få luft.", "funn": []},
+    {"id": "hender", "sted": "hender", "tekst": "Hendene er kjølige. Hun holder fast i sengekanten når hun setter seg opp.", "funn": ["svimmel"]},
+    {
+      "id": "nattbord",
+      "sted": "nattbord",
+      "tekst": "En full kanne med vann står urørt. Teen er kald. Kryssordet er ikke begynt på.",
+      "funn": ["drikker_lite"]
+    },
+    {
+      "id": "rom",
+      "sted": "rom",
+      "tekst": "Teppet ved senga er brettet opp i kanten. Det er langt til badet, og snora til alarmen henger utenfor rekkevidde.",
+      "funn": ["fallfare"]
+    }
+  ],
+  "apning": "God morgen! Så hyggelig. Men du skal ikke bruke tiden din på meg. Jeg er bare litt slapp.",
+  "sporsmal": [
+    {
+      "id": "hvordan_gar_det",
+      "gruppe": "plager",
+      "hvem": "pasient",
+      "tekst": "Hvordan har du hatt det de siste dagene?",
+      "svar": "Å, jeg skal ikke klage. Magen har vært litt i ulage, men den slags går over. Det er mange som har det verre.",
+      "uttrykk": "rolig",
+      "funn": ["los_mage"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Et åpent spørsmål lar henne fortelle selv. Legg merke til at hun gjør plagene små."
+    },
+    {
+      "id": "hvor_ofte",
+      "gruppe": "plager",
+      "hvem": "pasient",
+      "tekst": "Hvor mange ganger har du vært på do med løs mage siden i går?",
+      "svar": "Skal vi telle, altså? Fem, tror jeg. Kanskje seks. Det er bare vann nå, om du må ha det til protokollen.",
+      "uttrykk": "sliten",
+      "funn": ["los_mage"],
+      "krever": ["hvordan_gar_det"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Når noen bagatelliserer, hjelper det å spørre etter tall. Litt i ulage ble til fem eller seks ganger."
+    },
+    {
+      "id": "blod_avforing",
+      "gruppe": "plager",
+      "hvem": "pasient",
+      "tekst": "Har du sett blod i avføringen, eller har den vært svart?",
+      "svar": "Nei, det hadde jeg lagt merke til. Den er lysebrun og tynn.",
+      "uttrykk": "rolig",
+      "funn": [],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Blod eller svart avføring kan være tegn på blødning. Det må legen få vite om straks."
+    },
+    {
+      "id": "vondt",
+      "gruppe": "smerte",
+      "hvem": "pasient",
+      "tekst": "Har du vondt noe sted?",
+      "svar": "Litt knip før jeg må løpe. Ellers ikke. Ikke i brystet heller, hvis det er det du lurer på.",
+      "uttrykk": "rolig",
+      "funn": [],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Du sjekker om det er sterke smerter som krever noe annet. Det er det ikke."
+    },
+    {
+      "id": "drukket",
+      "gruppe": "vaeske",
+      "hvem": "pasient",
+      "tekst": "Hva har du drukket siden i går morges?",
+      "svar": "En kopp te til kvelds. Og en slurk vann til tablettene. Det renner jo bare rett gjennom likevel, så hva er vitsen?",
+      "uttrykk": "sliten",
+      "funn": ["drikker_lite"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Du spør om hva og når, ikke om det er nok. Da får du et svar du kan regne på."
+    },
+    {
+      "id": "torst",
+      "gruppe": "vaeske",
+      "hvem": "pasient",
+      "tekst": "Kjenner du deg tørst?",
+      "svar": "Nei, egentlig ikke. Munnen er bare litt tørr. Som kritt på en gammel tavle.",
+      "uttrykk": "rolig",
+      "funn": ["torr_munn"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Eldre kan kjenne lite tørst selv om de mangler væske. Et nei her gjør deg ikke trygg."
+    },
+    {
+      "id": "tisset",
+      "gruppe": "vannlating",
+      "hvem": "pasient",
+      "tekst": "Når tisset du sist, og hvordan så det ut?",
+      "svar": "I går kveld, tror jeg. Det var lite. Mørkt som sterk te. Det svir ikke, om du skulle spørre om det også.",
+      "uttrykk": "rolig",
+      "funn": ["lite_urin"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Lite og mørk urin tyder på at nyrene sparer på vannet. Hun har ikke svie."
+    },
+    {
+      "id": "reise_seg",
+      "gruppe": "plager",
+      "hvem": "pasient",
+      "tekst": "Hva skjer når du reiser deg?",
+      "svar": "Da må jeg stå litt og samle meg. Det svartner bare et øyeblikk. Jeg holder meg i vasken, så det går fint.",
+      "uttrykk": "sliten",
+      "funn": ["svimmel", "fallfare"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Du får vite at svimmelheten kommer når hun reiser seg. Det er et viktig spor og en fare for fall."
+    },
+    {
+      "id": "snurrer",
+      "gruppe": "plager",
+      "hvem": "pasient",
+      "tekst": "Snurrer rommet rundt, for eksempel når du snur deg i senga?",
+      "svar": "Nei, det snurrer ikke. Jeg blir bare tom i hodet når jeg kommer opp. Ligger jeg, er alt i skjønneste orden.",
+      "uttrykk": "rolig",
+      "funn": ["svimmel"],
+      "krever": ["reise_seg"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Ordet svimmel kan bety flere ting. Snurring peker mot balanseorganet. Hun blir nær ved å besvime når hun reiser seg."
+    },
+    {
+      "id": "tabletter",
+      "gruppe": "medisiner",
+      "hvem": "pasient",
+      "tekst": "Har du tatt tablettene dine de siste dagene?",
+      "svar": "Selvfølgelig. Hver eneste morgen. Jeg har aldri glemt lekser, og jeg glemmer ikke tabletter.",
+      "uttrykk": "glad",
+      "funn": ["vanndrivende"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Hun har altså tatt vanndrivende mens hun mistet væske på andre måter også."
+    },
+    {
+      "id": "ledende_bra",
+      "gruppe": "annet",
+      "hvem": "pasient",
+      "tekst": "Men du har det egentlig bra, har du ikke?",
+      "svar": "Jo da, kjære deg. Helt fint. Gå til dem som trenger deg, du.",
+      "uttrykk": "glad",
+      "funn": [],
+      "min": 1,
+      "god": false,
+      "hvorfor": "Du ber nesten om å få høre at alt er bra. En pasient som ikke vil være til bry, sier ja. Spør heller hva som er annerledes i dag."
+    },
+    {
+      "id": "ledende_drikke",
+      "gruppe": "vaeske",
+      "hvem": "pasient",
+      "tekst": "Du har vel husket å drikke nok, Solveig?",
+      "svar": "Ja da. Jeg er jo ikke født i går.",
+      "sceneanvisning": "Skyver tekoppen litt unna.",
+      "uttrykk": "rolig",
+      "funn": [],
+      "min": 1,
+      "god": false,
+      "hvorfor": "Spørsmålet er ledende og kan høres ut som kritikk. Spør hva hun har drukket, og se i glasset."
+    },
+    {
+      "id": "sonn",
+      "gruppe": "annet",
+      "hvem": "parorende",
+      "tekst": "Hei, Per. Hvordan synes du moren din har vært i det siste?",
+      "svar": "Hun sier alltid at alt er fint. Det sa hun da hun brakk håndleddet også. Men i går orket hun ikke kryssordet på telefonen. Da ble jeg litt bekymret, altså.",
+      "sceneanvisning": "Sønnen er på telefonen.",
+      "uttrykk": "urolig",
+      "funn": [],
+      "min": 3,
+      "god": true,
+      "hvorfor": "Per kjenner henne. Han forteller at hun gjør ting små, og at hun orker mindre enn før."
+    },
+    {
+      "id": "kollega_utbrudd",
+      "gruppe": "annet",
+      "hvem": "kollega",
+      "tekst": "Jonas, er det flere her som har løs mage?",
+      "svar": "Ja, to stykker borte i gangen siden i helga. Så det går nok noe. Vi har ikke skrevet det ned skikkelig ennå.",
+      "sceneanvisning": "Helsefagarbeideren står ved linskapet.",
+      "uttrykk": "rolig",
+      "funn": ["smitte"],
+      "min": 2,
+      "god": true,
+      "hvorfor": "Flere syke samtidig kan bety smitte. Da må dere beskytte de andre beboerne."
+    },
+    {
+      "id": "kollega_medisin",
+      "gruppe": "medisiner",
+      "hvem": "kollega",
+      "tekst": "Har noen gitt henne morgenmedisinene i dag?",
+      "svar": "Nei, de står der ennå. Både den vanndrivende og blodtrykkstabletten. Skal jeg bare gi dem?",
+      "uttrykk": "rolig",
+      "funn": ["vanndrivende"],
+      "min": 1,
+      "god": true,
+      "hvorfor": "Godt at du spurte. Nå kan dere vente med dem til du har snakket med legen."
+    }
+  ],
+  "malinger": [
+    {
+      "id": "rf",
+      "visning": "18",
+      "enhet": "per min",
+      "verdi": 18,
+      "slik": "Tell pusten i ett helt minutt mens hun hviler, helst uten at hun merker det.",
+      "tolkning": "Normalt. Det gir 0 poeng.",
+      "funn": [],
+      "min": 2
+    },
+    {
+      "id": "spo2",
+      "visning": "96",
+      "enhet": "%",
+      "verdi": 96,
+      "slik": "Hendene er kjølige. Varm fingeren først, ellers kan tallet bli feil.",
+      "tolkning": "Normalt. Det gir 0 poeng.",
+      "funn": [],
+      "min": 1
+    },
+    {
+      "id": "oksygen",
+      "visning": "Luft",
+      "enhet": "",
+      "verdi": "luft",
+      "slik": "Se om pasienten får oksygen på nesekateter eller maske.",
+      "tolkning": "Hun puster vanlig luft. Det gir 0 poeng.",
+      "funn": [],
+      "min": 1
+    },
+    {
+      "id": "bt",
+      "visning": "108/64",
+      "enhet": "mmHg",
+      "verdi": 108,
+      "dia": 64,
+      "slik": "Mål etter at hun har ligget i ro i fem til ti minutter. La henne så stå, og mål igjen etter ett og tre minutter. Ha en kollega ved siden av og senga bak henne. Avbryt hvis hun blir dårlig. Følg lokal rutine.",
+      "tolkning": "Liggende er det 108/64. Det gir 1 poeng, og bare målingen i ro teller i NEWS2. Hun pleier å ligge rundt 140/80. Etter ett minutt stående er det 84/52, og hun blir svimmel. Da avbryter du og hjelper henne ned igjen. Et fall på 20 eller mer i det øverste tallet kalles ortostatisk blodtrykksfall.",
+      "funn": ["bt_fall", "svimmel"],
+      "min": 8
+    },
+    {
+      "id": "puls",
+      "visning": "98",
+      "enhet": "per min",
+      "verdi": 98,
+      "slik": "Kjenn på håndleddet og tell i ett minutt. Kjenn også om den er svak eller ujevn.",
+      "tolkning": "Rask og jevn. Hjertet slår fortere når det er mindre væske i blodårene. Det gir 1 poeng.",
+      "funn": ["rask_puls"],
+      "min": 1
+    },
+    {
+      "id": "bevissthet",
+      "visning": "A (våken og klar)",
+      "enhet": "",
+      "verdi": "A",
+      "slik": "Snakk med henne. Er hun våken, og vet hun hvor hun er og hvilken dag det er?",
+      "tolkning": "Hun er våken og klar. Det gir 0 poeng. Blir hun forvirret, er det et faresignal.",
+      "funn": [],
+      "min": 1
+    },
+    {
+      "id": "temp",
+      "visning": "37,1",
+      "enhet": "°C",
+      "verdi": 37.1,
+      "slik": "Følg rutinen på avdelingen, og skriv ned hvor du målte.",
+      "tolkning": "Hun har ikke feber. Det utelukker ikke at løs mage skyldes smitte.",
+      "funn": [],
+      "min": 2
+    },
+    {
+      "id": "vekt",
+      "visning": "61,2",
+      "enhet": "kg",
+      "verdi": 61.2,
+      "slik": "Bruk samme vekt og omtrent like mye klær som sist. Hjelp henne på og av.",
+      "tolkning": "For en uke siden veide hun 63,4 kg. Hun har mistet 2,2 kg. Så raskt vekttap er mest væske.",
+      "funn": ["vekttap"],
+      "min": 4
+    },
+    {
+      "id": "kapillaerfylling",
+      "visning": "3",
+      "enhet": "sekunder",
+      "verdi": 3,
+      "slik": "Trykk på en fingertupp i fem sekunder, slipp, og tell til fargen er tilbake. Varm hendene først.",
+      "tolkning": "Litt tregt. Det kan komme av mindre blod ut til huden, men også av kalde hender og alder.",
+      "funn": [],
+      "min": 1
+    },
+    {
+      "id": "hudturgor",
+      "visning": "Hudfolden blir stående litt",
+      "enhet": "",
+      "verdi": "nedsatt",
+      "slik": "Løft en liten hudfold, for eksempel på brystet, og slipp. Se hvor fort den legger seg flat.",
+      "tolkning": "Folden retter seg sakte. Eldre hud er mindre elastisk, så dette er et usikkert tegn alene. Se det sammen med resten.",
+      "funn": [],
+      "min": 1
+    }
+  ],
+  "funn": [
+    {
+      "id": "los_mage",
+      "tekst": "Hun har hatt løs mage i tre dager, nå fem til seks ganger i døgnet.",
+      "viktig": true,
+      "abcde": "E",
+      "hvorfor": "Diaré gjør at kroppen mister både vann og salter.",
+      "kilde": "nhi_torste"
+    },
+    {
+      "id": "drikker_lite",
+      "tekst": "Hun har drukket en kopp te og litt vann på ett døgn.",
+      "viktig": true,
+      "abcde": "C",
+      "hvorfor": "Hun mister mye og får i seg lite. Da går regnskapet i minus.",
+      "kilde": "nhi_dehydrering_forstehjelp"
+    },
+    {
+      "id": "lite_urin",
+      "tekst": "Hun har tisset lite, og urinen er mørk.",
+      "viktig": true,
+      "abcde": "C",
+      "hvorfor": "Lite og mørk urin er et tegn på væskemangel. Det må legen vite.",
+      "kilde": "sundhed_dehydrering"
+    },
+    {
+      "id": "torr_munn",
+      "tekst": "Munnen og leppene er tørre.",
+      "viktig": true,
+      "abcde": "C",
+      "hvorfor": "Tørr munn kan passe med væskemangel, men kan også komme av medisiner. Hos eldre er flere tegn sammen sikrere enn ett.",
+      "kilde": "pmc_dehydrering"
+    },
+    {
+      "id": "svimmel",
+      "tekst": "Hun blir svimmel når hun reiser seg.",
+      "viktig": true,
+      "abcde": "D",
+      "hvorfor": "Når hun står, faller blodtrykket, og hjernen får for lite blod et øyeblikk. Hun kan besvime og falle.",
+      "kilde": "nhi_ortostatisk"
+    },
+    {
+      "id": "bt_fall",
+      "tekst": "Blodtrykket faller fra 108 til 84 når hun står.",
+      "viktig": true,
+      "abcde": "C",
+      "hvorfor": "Et fall på 20 eller mer innen tre minutter er unormalt. Du finner det bare hvis du måler stående også.",
+      "kilde": "nhi_ortostatisk"
+    },
+    {
+      "id": "rask_puls",
+      "tekst": "Pulsen er 98.",
+      "viktig": true,
+      "abcde": "C",
+      "hvorfor": "Ved væsketap stiger ofte pulsen først. Hjertet slår fortere for å holde blodtrykket oppe.",
+      "kilde": "nlh_vaesketap"
+    },
+    {
+      "id": "vekttap",
+      "tekst": "Hun har mistet 2,2 kg på en uke.",
+      "viktig": true,
+      "abcde": "E",
+      "hvorfor": "Raskt vekttap er et tegn på at hun har mistet væske.",
+      "kilde": "sundhed_dehydrering"
+    },
+    {
+      "id": "vanndrivende",
+      "tekst": "Hun har tatt vanndrivende og blodtrykksmedisin hver dag.",
+      "viktig": true,
+      "abcde": "C",
+      "hvorfor": "Vanndrivende øker faren for væskemangel og blodtrykksfall, særlig hos eldre.",
+      "kilde": "nlh_hydroklortiazid"
+    },
+    {
+      "id": "fallfare",
+      "tekst": "Hun har brettet teppe, lang vei til badet og alarm utenfor rekkevidde.",
+      "viktig": true,
+      "abcde": "E",
+      "hvorfor": "Svimmelhet og hastverk til toalettet gir stor fare for fall.",
+      "kilde": "nhi_dehydrering_eldre"
+    },
+    {
+      "id": "smitte",
+      "tekst": "To andre beboere har også løs mage.",
+      "viktig": false,
+      "abcde": "E",
+      "hvorfor": "Det kan være smittsomt. God håndvask og eget toalett beskytter de andre.",
+      "kilde": "fhi_norovirus"
+    }
+  ],
+  "vurdering": {
+    "mistanke": [
+      {
+        "id": "dehydrering",
+        "tekst": "Dehydrering, altså at kroppen mangler væske",
+        "riktig": true,
+        "hvorfor": "Hun mister væske med løs mage og vanndrivende, og hun drikker lite. Tørr munn, mørk urin, vekttap og blodtrykksfall passer sammen."
+      },
+      {
+        "id": "krystallsyke",
+        "tekst": "Krystallsyke, som er svimmelhet fra balanseorganet i øret",
+        "riktig": false,
+        "hvorfor": "Da snurrer det ofte rundt når man snur hodet eller ligger i senga. Solveig blir svimmel når hun reiser seg, og blodtrykket faller."
+      },
+      {
+        "id": "blodning",
+        "tekst": "Blødning i magen eller tarmen",
+        "riktig": false,
+        "hvorfor": "Godt tenkt, for blødning kan også gi rask puls og blodtrykksfall. Men avføringen er lysebrun og uten blod. Blir den svart eller blodig, må legen vite det straks."
+      },
+      {
+        "id": "uvi",
+        "tekst": "Urinveisinfeksjon",
+        "riktig": false,
+        "hvorfor": "Mørk urin kommer ofte av at man drikker lite. Hun har ikke svie, ikke feber og tisser sjelden."
+      }
+    ],
+    "hast": [
+      {
+        "id": "naa",
+        "tekst": "Ring 113 med en gang",
+        "riktig": false,
+        "hvorfor": "Hun er våken og klar og har greit blodtrykk når hun ligger. Besvimer hun, blir forvirret eller får blodig avføring, må du handle raskere."
+      },
+      {
+        "id": "dag",
+        "tekst": "Ring legen nå i formiddag, før hun får morgenmedisinene",
+        "riktig": true,
+        "hvorfor": "NEWS2 er bare 2, men helheten er bekymringsfull. Legen må ta stilling til medisinene, væske og blodprøver i dag."
+      },
+      {
+        "id": "time",
+        "tekst": "Gi morgenmedisinene som vanlig, og ring legen om en times tid",
+        "riktig": false,
+        "hvorfor": "Tidspunktet er ikke så galt. Problemet er at hun får mer vanndrivende før legen har tatt stilling til det."
+      }
+    ],
+    "taler_for": ["los_mage", "drikker_lite", "lite_urin", "torr_munn", "svimmel", "bt_fall", "rask_puls", "vekttap", "vanndrivende"],
+    "taler_mot": [
+      {"funn": "bt_fall", "hva": "Svekker mistanken om krystallsyke"},
+      {"funn": "lite_urin", "hva": "Svekker mistanken om urinveisinfeksjon, der man ofte tisser hyppig"}
+    ]
+  },
+  "tiltak": [
+    {
+      "id": "trygg_i_seng",
+      "tekst": "La henne ligge, og be henne ringe på før hun reiser seg",
+      "type": "viktig",
+      "hvorfor": "Blodtrykket faller når hun står, og eldre tåler det dårligere. Snora må ligge der hun når den, og teppet må bort.",
+      "kilde": "nlh_eldre",
+      "min": 3,
+      "forst": true
+    },
+    {
+      "id": "smaa_slurker",
+      "tekst": "Tilby små mengder drikke ofte, gjerne noe hun liker",
+      "type": "viktig",
+      "hvorfor": "Små slurker er lettere å beholde når magen er urolig. Spør legen om hun også bør ha noe med salt og sukker.",
+      "kilde": "nhi_dehydrering_forstehjelp",
+      "min": 6,
+      "gir_tilstand": "har_drukket"
+    },
+    {
+      "id": "vent_medisin",
+      "tekst": "La dagens blodtrykksmedisiner ligge til du har spurt legen",
+      "type": "viktig",
+      "hvorfor": "Vanndrivende kan gjøre væskemangelen verre. Å stoppe eller endre en medisin er legens avgjørelse. Derfor ringer du før dosen skal gis.",
+      "kilde": "hdir_legemiddel_def",
+      "min": 1
+    },
+    {
+      "id": "drikkeliste",
+      "tekst": "Start en liste over drikke, urin og avføring",
+      "type": "viktig",
+      "hvorfor": "Da ser dere om hun får i seg mer enn hun mister. Legen kan bruke tallene.",
+      "kilde": "nhi_dehydrering_eldre",
+      "min": 3
+    },
+    {
+      "id": "smittevern",
+      "tekst": "Bruk hansker og frakk, vask hendene med såpe og vann, og la henne ha eget rom og toalett",
+      "type": "viktig",
+      "hvorfor": "Flere har løs mage, så det kan være norovirus. Håndsprit virker dårligere mot det viruset enn håndvask.",
+      "kilde": "fhi_norovirus",
+      "min": 4
+    },
+    {
+      "id": "reise_sakte",
+      "tekst": "Lær henne å reise seg i trinn, og følg henne til badet",
+      "type": "nyttig",
+      "hvorfor": "Først sitter hun litt på sengekanten. Så står hun med støtte av deg. Da kan dere stoppe hvis hun blir svimmel.",
+      "kilde": "nhi_ortostatisk",
+      "min": 4,
+      "krever_maling": ["bt"],
+      "gir_tilstand": "trygt_opp"
+    },
+    {
+      "id": "maal_igjen",
+      "tekst": "Mål blodtrykk og puls på nytt senere i formiddag",
+      "type": "nyttig",
+      "hvorfor": "Tallene viser om hun kommer seg eller blir dårligere.",
+      "kilde": "grimstad_isbar",
+      "min": 4,
+      "krever_maling": ["bt", "puls"]
+    },
+    {
+      "id": "orebehandling",
+      "tekst": "Prøv øvelser mot krystallsyke",
+      "type": "unodig",
+      "hvorfor": "Hun blir svimmel fordi blodtrykket faller når hun står. Det snurrer ikke, og øvelsene hjelper ikke mot blodtrykksfall.",
+      "kilde": "nhi_ortostatisk",
+      "min": 8
+    },
+    {
+      "id": "stiks",
+      "tekst": "Ta urinstiks for sikkerhets skyld",
+      "type": "unodig",
+      "hvorfor": "Hun har ingen plager fra urinveiene. Et positivt svar kan føre dere på feil spor, for mange eldre har bakterier i urinen uten å være syke.",
+      "kilde": "asp_urinprove",
+      "min": 5
+    },
+    {
+      "id": "gi_medisin",
+      "tekst": "Gi vanndrivende som vanlig, siden den er forordnet",
+      "type": "skadelig",
+      "hvorfor": "Situasjonen er en annen enn da legen skrev den ut. Medisinen kan gi mer væskemangel og lavere blodtrykk. Spør legen først.",
+      "kilde": "nlh_hydroklortiazid",
+      "min": 2
+    },
+    {
+      "id": "stoppende",
+      "tekst": "Gi stoppende tabletter fra medisinskapet på eget initiativ",
+      "type": "skadelig",
+      "hvorfor": "Medisiner skal være forordnet av lege eller stå i lokal prosedyre. Legen må først vurdere hvorfor magen er løs.",
+      "kilde": "hdir_legemiddel_def",
+      "min": 2
+    },
+    {
+      "id": "tur_alene",
+      "tekst": "Be henne gå en tur i gangen for å få fart på kroppen",
+      "type": "skadelig",
+      "hvorfor": "Hun kan besvime og falle. Hun må ha hjelp til å reise seg til blodtrykket er bedre.",
+      "kilde": "nhi_ortostatisk",
+      "min": 3
+    }
+  ],
+  "tilstander": [
+    {
+      "id": "har_drukket",
+      "tekst": "Solveig har drukket et halvt glass saft i små slurker og beholder det. Hun er litt mindre tørr i munnen. Hun mangler fortsatt mye væske, og legen må fortsatt kontaktes.",
+      "replikk": "Bringebærsaft! Det har jeg ikke fått siden skoleturene. Ja, den gikk faktisk ned.",
+      "uttrykk": "glad",
+      "malinger": {"puls": {"verdi": 94, "visning": "94"}}
+    },
+    {
+      "id": "trygt_opp",
+      "tekst": "Hun sitter lenge på sengekanten før hun står med støtte av deg. Hun er litt ør, men det svartner ikke. Dere går rolig til badet.",
+      "replikk": "Jeg ville ikke være til bry, skjønner du. Men det var godt å ha en arm å holde i.",
+      "uttrykk": "rolig",
+      "malinger": {}
+    }
+  ],
+  "isbar": {
+    "I": [
+      {
+        "tekst": "Hei, jeg heter [navn] og er sykepleierstudent på Solbakken. Det gjelder Solveig Berg, 79 år, på rom 7.",
+        "riktig": true,
+        "hvorfor": "Navn, rolle, sted og pasient kommer først."
+      },
+      {
+        "tekst": "Hei, det er [navn]. Jeg ringer om hun på rom 7 som har vært dårlig i magen. Er det du som har vakt i dag?",
+        "riktig": false,
+        "hvorfor": "Legen vet ikke hvor du ringer fra, eller hvem pasienten er. Bruk fullt navn og alder."
+      },
+      {
+        "tekst": "Hei, det er sykepleierstudenten på Solbakken. Jeg har en eldre dame her.",
+        "riktig": false,
+        "hvorfor": "Pasientens navn og alder mangler. Legen må kunne finne riktig journal."
+      }
+    ],
+    "S": [
+      {
+        "tekst": "Hun er litt slapp og kom ikke ned til frokost i dag. Magen har vært i ulage, men hun sier selv at det går helt fint.",
+        "riktig": false,
+        "hvorfor": "Du gjentar at det er lite å bry seg om. Diaréen, svimmelheten og blodtrykksfallet mangler."
+      },
+      {
+        "tekst": "Hun er dehydrert og trenger væske intravenøst.",
+        "riktig": false,
+        "hvorfor": "Du hopper rett til diagnose og behandling. Fortell først hva du ser. Legen bestemmer hva slags væske hun skal ha."
+      },
+      {
+        "tekst": "Hun har hatt diaré i tre dager og drikker lite. I dag blir hun svimmel og får blodtrykksfall når hun står.",
+        "riktig": true,
+        "hvorfor": "Legen skjønner raskt hva som er nytt, og hvorfor du ringer."
+      }
+    ],
+    "B": [
+      {
+        "tekst": "Hun har høyt blodtrykk og bruker noen tabletter for det, og litt smertestillende for hendene. Ellers har hun vært frisk og sprek.",
+        "riktig": false,
+        "hvorfor": "Nesten. Men legen må få navnene på medisinene. Den vanndrivende er viktig her. Allergien mangler også."
+      },
+      {
+        "tekst": "Hun bruker hydroklortiazid og enalapril mot høyt blodtrykk. Hun tåler ikke penicillin. Dagens doser er ikke gitt.",
+        "riktig": true,
+        "hvorfor": "Medisinene er en del av problemet. Legen får også vite at det er mulig å vente med dem."
+      },
+      {
+        "tekst": "Hun har løst kryssord hver dag, men orket det ikke i går. Sønnen heter Per og er bekymret.",
+        "riktig": false,
+        "hvorfor": "Det viser at hun er endret, men sykdommer, medisiner og allergi må med."
+      }
+    ],
+    "A": [
+      {
+        "tekst": "Alle målingene er ganske normale, og NEWS2 er bare 2. Hun er klar og har ikke feber.",
+        "riktig": false,
+        "hvorfor": "Lav NEWS2 kan gi falsk trygghet. Blodtrykket stående, vekttapet og den lille urinmengden må med."
+      },
+      {
+        "tekst": "BT 108/64 liggende, 84/52 stående. Puls 98, NEWS2 2. Ned 2,2 kg, tisser lite. Jeg mistenker væskemangel.",
+        "riktig": true,
+        "hvorfor": "Tallene forteller hele historien, og mistanken følger av det du har målt."
+      },
+      {
+        "tekst": "Blodtrykket er lavt når hun står, og pulsen er rask. Hun er tørr i munnen, tisser lite og har gått ned en del i vekt.",
+        "riktig": false,
+        "hvorfor": "Riktige observasjoner, men uten tall. Lavt og rask kan bety så mangt. Si hva du målte."
+      }
+    ],
+    "R": [
+      {
+        "tekst": "Kan du vurdere henne i dag? Skal hun ha blodtrykksmedisinene, og trenger hun blodprøver?",
+        "riktig": true,
+        "hvorfor": "Du ber om vurdering og spør om medisinene. Avtal også når du skal ringe igjen, og gjenta beskjeden."
+      },
+      {
+        "tekst": "Vi prøver å få i henne litt mer å drikke. Du kan jo se på henne neste gang du er her på visitt.",
+        "riktig": false,
+        "hvorfor": "Drikke er bra, men legen må ta stilling til medisiner og prøver i dag."
+      },
+      {
+        "tekst": "Jeg har stoppet blodtrykksmedisinene hennes for resten av uka. Er det greit for deg?",
+        "riktig": false,
+        "hvorfor": "Du kan la dosen ligge mens du spør. Å stoppe en medisin er legens avgjørelse."
+      }
+    ]
+  },
+  "legen": "Bra at du målte blodtrykket stående, og at du ventet med medisinene. Hold tilbake begge blodtrykksmedisinene til jeg har sett henne. Gi drikke med salter og sukker i små mengder, og før liste. Jeg kommer i formiddag og tar blodprøver av nyrer og salter. Ring før hvis hun blir forvirret, besvimer, kaster opp eller ikke får i seg drikke. Etter undersøkelsen sier legen: Dette er dehydrering etter diaré, og den vanndrivende medisinen har gjort det verre.",
+  "tilbakemelding": {
+    "tittel_godt": "Du så bak smilet",
+    "tittel_ok": "Du fant viktige spor hos Solveig",
+    "tittel_svakt": "Solveig sa det gikk fint, men kroppen sa noe annet",
+    "forklaring": "Solveig mistet væske på to måter: med løs mage og med vanndrivende medisin. Samtidig drakk hun nesten ingenting. Da ble det mindre væske i blodårene. Hjertet slo fortere for å holde blodtrykket oppe. Når hun lå, gikk det nesten greit. Når hun reiste seg, falt blodtrykket, og hjernen fikk for lite blod et øyeblikk. Derfor svartnet det. Nyrene sparte på vannet, så urinen ble lite og mørk. NEWS2 var bare 2. Verktøyet måler ikke blodtrykk stående, vekttap eller hvor mye hun tisser. Derfor må du bruke øynene og spørsmålene dine også.",
+    "husk": [
+      "Spør etter tall når noen sier at det går fint: Hvor mange ganger, og hvor mye?",
+      "Mål blodtrykket både liggende og stående når noen er svimmel, og ha hjelp ved siden av.",
+      "Løs mage og vanndrivende sammen er et varsel. Spør legen før neste dose."
+    ],
+    "kilder": ["sundhed_dehydrering", "nhi_dehydrering_eldre", "nlh_hydroklortiazid", "nhi_ortostatisk", "fhi_norovirus", "kb_news2_kort", "grimstad_isbar"]
+  },
+  "hint": [
+    {"fase": "se", "tekst": "Hun smiler, men se på leppene hennes og på vannkanna.", "mangler": ["torr_munn", "drikker_lite"]},
+    {
+      "fase": "snakk",
+      "tekst": "Solveig vil ikke være til bry. Spør om hvor mye og hvor mange ganger, ikke om det går bra.",
+      "mangler": ["los_mage", "lite_urin", "drikker_lite"]
+    },
+    {"fase": "snakk", "tekst": "Hva bruker hun av medisiner som kan ha noe å si nå?", "mangler": ["vanndrivende"]},
+    {
+      "fase": "mal",
+      "tekst": "Hun blir svimmel når hun reiser seg. Hvilken måling bør du ta både liggende og stående? Vekta kan også fortelle noe.",
+      "mangler": ["bt_fall", "vekttap"]
+    },
+    {
+      "fase": "vurder",
+      "tekst": "Sett opp et regnskap. Hva har gått ut av kroppen, og hva har kommet inn?",
+      "mangler": ["los_mage", "drikker_lite", "vanndrivende"]
+    },
+    {
+      "fase": "tiltak",
+      "tekst": "Tenk trygghet først. Hva skjer hvis hun reiser seg alene? Og hva bør vente til legen har svart?",
+      "mangler": ["fallfare", "vanndrivende"]
+    },
+    {"fase": "isbar", "tekst": "NEWS2 er lav. Hvilke andre tall viser hvorfor du er bekymret?", "mangler": ["bt_fall", "vekttap", "lite_urin"]}
+  ]
+}
