@@ -250,16 +250,16 @@ def lys(type_, pos, mot, w, farge, str_=.1, **k):
     d = bpy.data.lights.new("l", type_); d.energy = w; d.color = farge; o = bpy.data.objects.new("l", d); o.location = pos; o.rotation_euler = (Vector(mot) - Vector(pos)).to_track_quat("-Z", "Y").to_euler(); S.collection.objects.link(o)
     if type_ == "AREA": d.size = str_
     if type_ == "SPOT": d.spot_size = R(130); d.spot_blend = .6; d.shadow_soft_size = .03
-lys("SPOT", (LX, LY - .07, BORD + .262), (LX, LY - .07, BORD), 5.5, (1, .66, .34))
+lys("SPOT", (LX, LY - .07, BORD + .262), (LX, LY - .07, BORD), 9, (1, .66, .34))
 lys("SPOT", (LX, LY - .07, BORD + .42), (LX, LY + .3, BORD + 1), 1.6, (1, .66, .34))
-lys("AREA", (VX, VY + .3, VZ + .3), (-.1, -.3, BORD), 9, (.42, .50, 1), .7)
-lys("AREA", (-.6, -1.4, 1.3), (0, 0, 0), 5, (1, .72, .50), 1.0)
+lys("AREA", (VX, VY + .3, VZ + .3), (-.1, -.3, BORD), 16, (.42, .50, 1), .7)
+lys("AREA", (-.6, -1.4, 1.3), (0, 0, 0), 15, (1, .72, .50), 1.0)
 W = bpy.data.worlds.new("w"); S.world = W; W.use_nodes = True; W.node_tree.nodes["Background"].inputs[0].default_value = (.10, .12, .22, 1); W.node_tree.nodes["Background"].inputs[1].default_value = .12
 cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); S.collection.objects.link(cam); S.camera = cam; cam.data.clip_start = .01
-if len(A) > 4: cam.location = (-.10, -1.05, .20); mot = Vector((-.02, 0, .035)); cam.data.angle = R(52)
+if len(A) > 4: cam.location = (-.10, -1.12, .22); mot = Vector((-.03, 0, .035)); cam.data.angle = R(58)
 else: cam.location = (0, -.70, .012); mot = Vector((0, 0, -.006)); cam.data.angle = R(44)
 cam.rotation_euler = (mot - cam.location).to_track_quat("-Z", "Y").to_euler()
-S.render.engine = "CYCLES"; S.cycles.samples = 40; S.render.resolution_x, S.render.resolution_y = 1280, 720; S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"
+S.render.engine = "CYCLES"; S.cycles.samples = 80; S.cycles.sample_clamp_indirect = 1.5; S.cycles.sample_clamp_direct = 12; S.render.resolution_x, S.render.resolution_y = 1280, 720; S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"
 S.cycles.max_bounces = 5
 try: S.cycles.use_denoising = True; S.cycles.denoiser = "OPENIMAGEDENOISE"
 except Exception: S.cycles.use_denoising = False

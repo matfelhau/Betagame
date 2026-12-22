@@ -134,10 +134,10 @@ def lys(klasse, navn, fra, til, farge, **k):
 
 
 BORD = -0.235
-lys(unreal.SpotLight, "Lampe ned", (-.47, .01, BORD + .262), (-.47, .0101, BORD), (1, .62, .30), intensity=60.0, outer_cone_angle=66.0, inner_cone_angle=30.0, source_radius=3.0, attenuation_radius=300.0)
+lys(unreal.SpotLight, "Lampe ned", (-.47, .01, BORD + .262), (-.47, .0101, BORD), (1, .62, .30), intensity=100.0, outer_cone_angle=66.0, inner_cone_angle=30.0, source_radius=3.0, attenuation_radius=300.0)
 lys(unreal.SpotLight, "Lampe opp", (-.47, .01, BORD + .42), (-.47, .38, BORD + 1), (1, .62, .30), intensity=16.0, outer_cone_angle=66.0, inner_cone_angle=20.0, source_radius=3.0, attenuation_radius=300.0)
-lys(unreal.RectLight, "Kveldslys fra vinduet", (.80, .92, .63), (-.1, -.3, BORD), (.42, .50, 1), intensity=90.0, source_width=70.0, source_height=80.0, attenuation_radius=500.0)
-lys(unreal.RectLight, "Rommet bak", (-.6, -1.4, 1.3), (0, 0, 0), (1, .70, .46), intensity=45.0, source_width=100.0, source_height=100.0, attenuation_radius=500.0)
+lys(unreal.RectLight, "Kveldslys fra vinduet", (.80, .92, .63), (-.1, -.3, BORD), (.42, .50, 1), intensity=160.0, source_width=70.0, source_height=80.0, attenuation_radius=500.0)
+lys(unreal.RectLight, "Rommet bak", (-.6, -1.4, 1.3), (0, 0, 0), (1, .70, .46), intensity=130.0, source_width=100.0, source_height=100.0, attenuation_radius=500.0)
 
 pp = akt.spawn_actor_from_class(unreal.PostProcessVolume, unreal.Vector(0, 0, 0))
 pp.set_actor_label("Bilde")
