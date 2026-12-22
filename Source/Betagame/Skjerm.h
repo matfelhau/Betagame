@@ -33,6 +33,9 @@ public:
 	kjerne::Maskin* HentMaskin() const { return Maskin.Get(); }
 	void Lagre() const;
 
+	/** Testene har sin egen fil, slik at de aldri skriver over spillerens. */
+	static FString Lagringsfil();
+
 	/** Høyere tall gir en lysere skjerm. */
 	UPROPERTY(EditAnywhere, Category = "Skjerm")
 	float Lysstyrke = 1.0f;

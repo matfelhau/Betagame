@@ -36,9 +36,7 @@ void ASpiller::BeginPlay()
 
 	bLent = FParse::Param(FCommandLine::Get(), TEXT("Lent"));
 	OppdaterKamera(0);
-	bSelvtest = FParse::Param(FCommandLine::Get(), TEXT("Selvtest"));
-	FParse::Value(FCommandLine::Get(), TEXT("Bilde="), Bildefil);
-	FParse::Value(FCommandLine::Get(), TEXT("Etter="), Bildetid);
+	LagTest();
 }
 
 void ASpiller::OppdaterKamera(float Dt)
@@ -69,7 +67,7 @@ void ASpiller::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
 	OppdaterKamera(DeltaTime);
-	if (bSelvtest || !Bildefil.IsEmpty()) KjorTest(DeltaTime);
+	KjorTest(DeltaTime);
 
 	FVector Start, Retning;
 	FIntPoint P;

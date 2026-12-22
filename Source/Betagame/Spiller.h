@@ -25,15 +25,17 @@ private:
 
 	// Automatisk prøve, se Selvtest.cpp
 	void KjorTest(float DeltaTime);
+	void LagTest();
 	void TestTast(const FKey& Tast, bool bNed);
-	bool bSelvtest = false;
+	void Sjekk(const TCHAR* Navn, bool bOk);
+	bool LagretErLik() const;
+	TArray<TFunction<bool()>> Teststeg; // hvert steg gir true når det er ferdig
+	int32 Stegnr = 0, Testfeil = 0;
+	float Testpause = 0.0f, Stegtid = 0.0f, Bildetid = 8.0f;
+	double Testtall = 0;
 	bool bTestmus = false;
 	FVector2D Testmus = FVector2D::ZeroVector;
-	FString Bildefil;
-	float Bildetid = 8.0f;
-	float Testtid = 0.0f;
-	int32 Teststeg = 0;
-	int64 AntallFoer = 0;
+	FString Bildefil, Bildemappe;
 
 	UPROPERTY(Transient)
 	TObjectPtr<ASkjerm> Skjerm;

@@ -12,9 +12,9 @@ struct Tema
 {
 	uint32_t Flate = Farge(0xCFC8B6), Lys = Farge(0xF6F2E6), Skygge = Farge(0x918A77), Mork = Farge(0x2B2822);
 	uint32_t Tittel1 = Farge(0x0D3B47), Tittel2 = Farge(0x3A9A96), TittelAv1 = Farge(0x77715F), TittelAv2 = Farge(0xA8A18E);
-	uint32_t Papir = Farge(0xFCF8EE), Blekk = Farge(0x1D1B17), Svak = Farge(0x6E6858), Valg = Farge(0x14545F);
+	uint32_t Papir = Farge(0xFCF8EE), Blekk = Farge(0x1D1B17), Svak = Farge(0x4A4538), Valg = Farge(0x14545F);
 	uint32_t Pluss = Farge(0x14783E), Minus = Farge(0xB8321F), Knapp1 = Farge(0x2E9E5B), Knapp2 = Farge(0xCB4A35);
-	uint32_t Graf = Farge(0x08141A), Rute = Farge(0x173039), GrafTekst = Farge(0x86A9AE);
+	uint32_t Graf = Farge(0x08141A), Rute = Farge(0x173039), GrafTekst = Farge(0xA9CBD0);
 	uint32_t GrafPluss = Farge(0x52D68F), GrafMinus = Farge(0xFF6F5B), Gul = Farge(0xF5BC4B), Blaa = Farge(0x6FC3E8);
 };
 
@@ -42,6 +42,8 @@ public:
 
 	void Aapne(EProgram P);
 	bool ErAapen(EProgram P) const { return Vinduer[static_cast<int>(P)].Aapen; }
+
+	bool StarterOpp() const { return OppstartTid > 0; }
 
 	// Spillmotoren tømmer disse hver gang skjermen er tegnet.
 	std::vector<ELyd> Lyder;

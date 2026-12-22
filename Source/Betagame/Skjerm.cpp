@@ -1,5 +1,6 @@
 #include "Skjerm.h"
 
+#include "Components/AudioComponent.h"
 #include "Components/RectLightComponent.h"
 #include "Engine/Texture2D.h"
 #include "HAL/FileManager.h"
@@ -29,8 +30,13 @@ double Bulning(double X, double Z)
 	const double V = 2.0 * Z / GlassH;
 	return Bule * (1.0 - 0.5 * U * U - 0.5 * V * V);
 }
+}
 
-FString Lagringsfil() { return FPaths::ProjectSavedDir() / TEXT("Diskett.sav"); }
+FString ASkjerm::Lagringsfil()
+{
+	const TCHAR* Linje = FCommandLine::Get();
+	const bool bTest = FParse::Param(Linje, TEXT("Selvtest")) || FParse::Param(Linje, TEXT("SelvtestLast")) || FParse::Param(Linje, TEXT("SelvtestOppstart"));
+	return FPaths::ProjectSavedDir() / (bTest ? TEXT("Selvtest.sav") : TEXT("Diskett.sav"));
 }
 
 ASkjerm::ASkjerm()
@@ -178,7 +184,10 @@ void ASkjerm::SpillLyd(int32 Lyd)
 {
 	static const TCHAR* Navn[] = {TEXT("Klikk"), TEXT("Kjop"), TEXT("Salg"), TEXT("Beskjed"), TEXT("Feil"), TEXT("Epost"), TEXT("Oppstart")};
 	const FString Sti = FString::Printf(TEXT("/Game/Lyder/S_%s.S_%s"), Navn[Lyd], Navn[Lyd]);
-	if (USoundBase* S = LoadObject<USoundBase>(nullptr, *Sti)) UGameplayStatics::PlaySoundAtLocation(this, S, GetActorLocation());
+	USoundBase* S = LoadObject<USoundBase>(nullptr, *Sti);
+	const UAudioComponent* Spilles = S ? UGameplayStatics::SpawnSoundAtLocation(this, S, GetActorLocation()) : nullptr;
+	if (!S) UE_LOG(LogTemp, Error, TEXT("Fant ikke lyden %s"), *Sti);
+	UE_LOG(LogTemp, Verbose, TEXT("LYD %s: %.2f s, %s"), Navn[Lyd], S ? S->GetDuration() : 0.0f, Spilles && Spilles->IsPlaying() ? TEXT("spilles") : TEXT("spilles IKKE"));
 }
 
 FVector ASkjerm::PunktIRommet(const FIntPoint& Punkt) const
