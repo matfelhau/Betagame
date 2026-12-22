@@ -123,7 +123,9 @@ void ASkjerm::BeginPlay()
 	}
 	if (!bFortsatte)
 	{
-		Maskin->Start(bFastFro ? static_cast<uint64_t>(Fro) : FPlatformTime::Cycles64(), FParse::Param(FCommandLine::Get(), TEXT("HoppOver")));
+		const bool bHopp = FParse::Param(FCommandLine::Get(), TEXT("HoppOver"));
+		if (bFastFro) Maskin->Start(static_cast<uint64_t>(Fro), bHopp);
+		else Maskin->StartMedValg(FPlatformTime::Cycles64(), bHopp);
 	}
 }
 

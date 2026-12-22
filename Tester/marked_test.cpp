@@ -8,9 +8,10 @@ static int Feil = 0;
 #define SJEKK(X) do { if (!(X)) { std::printf("FEIL linje %d: %s\n", __LINE__, #X); ++Feil; } } while (0)
 
 // Spiller n dager. Type 0: gjør ingenting, 1: fondet, 2: leser nyheter, 3: tilfeldig, 4: følger Rolf og Klara
-static double Spill(int Type, int Fro, int Dager)
+// 5: en nybegynner som leser i 20 minutter, kjøper for halvparten på gode nyheter, selger på dårlige og ellers etter to timer
+static double Spill(int Type, int Fro, int Dager, EVansk V = EVansk::Hard)
 {
-	Marked M; M.NyttSpill(Fro);
+	Marked M; M.NyttSpill(Fro, V);
 	Tilfeldig R; R.S = Fro;
 	size_t Sett = M.Nyheter.size(), SettPost = 0;
 	int64_t Ut[8] = {}; 
@@ -30,6 +31,14 @@ static double Spill(int Type, int Fro, int Dager)
 				if (N.Retning < 0) M.Selg(N.Selskap, M.Pos[N.Selskap].Antall);
 			}
 		}
+		if (Type == 5)
+			for (; Sett < M.Nyheter.size() && M.Nyheter[Sett].Tid + 20 <= M.Naa; ++Sett)
+			{
+				const Nyhet& N = M.Nyheter[Sett];
+				if (!M.Aapent() || N.Selskap < 0) continue;
+				if (N.Retning > 0 && M.Kjop(N.Selskap, M.MaksKjop(N.Selskap) / 2).empty()) Ut[N.Selskap] = M.Naa + 120;
+				if (N.Retning < 0) M.Selg(N.Selskap, M.Pos[N.Selskap].Antall);
+			}
 		if (Type == 3 && M.Aapent() && R.Sjanse(0.005)) { int I = R.Heltall(6); if (M.Kjop(I, M.MaksKjop(I) / 2).empty()) Ut[I] = M.Naa + 90; }
 		if (Type == 4 && M.Aapent())
 			for (; SettPost < M.Post.size(); ++SettPost)
@@ -40,7 +49,7 @@ static double Spill(int Type, int Fro, int Dager)
 		for (int I = 0; I < 6; ++I)
 			if (M.Pos[I].Antall && M.Naa >= Ut[I] && M.Aapent()) M.Selg(I, M.Pos[I].Antall);
 	}
-	return M.Formue();
+	return M.Formue() - M.StartBelop;
 }
 
 int main()
@@ -79,10 +88,21 @@ int main()
 	for (int T = 0; T < 5; ++T)
 	{
 		std::vector<double> R;
-		for (int S = 1; S <= 60; ++S) R.push_back(Spill(T, S, 28));
+		for (int S = 1; S <= 60; ++S) R.push_back(20000 + Spill(T, S, 28));
 		std::sort(R.begin(), R.end());
 		std::printf("%-10s 28 dager: 10%%=%7.0f  median=%7.0f  90%%=%7.0f\n", Navn[T], R[6], R[30], R[54]);
 	}
+	for (int V = 0; V < 3; ++V)
+		for (int Type : {5, 3})
+			for (int Dager : {1, 3, 5, 28})
+			{
+				std::vector<double> R;
+				for (int S = 1; S <= 60; ++S) R.push_back(Spill(Type, S, Dager, static_cast<EVansk>(V)));
+				std::sort(R.begin(), R.end());
+				const int Pluss = static_cast<int>(std::count_if(R.begin(), R.end(), [](double X) { return X > 0; })) * 100 / 60;
+				std::printf("%-6s %-10s %2d dager: i pluss %3d%%, 10%%=%6.0f median=%6.0f 90%%=%6.0f\n", NivaaInfo(static_cast<EVansk>(V)).Navn, Type == 5 ? "nybegynner" : "tilfeldig", Dager, Pluss, R[6], R[30], R[54]);
+				if (Type == 5 && Dager < 28) SJEKK(Pluss >= (V == 0 ? 85 : V == 1 ? 70 : 0)); // en nybegynner skal vanligvis tjene penger i starten
+			}
 	Marked K; K.NyttSpill(5);
 	size_t N0 = K.Nyheter.size(); for (int I = 0; I < 28 * 1440; ++I) K.Minutt();
 	std::printf("nyheter/uke %.1f, e-post/uke %.1f\n", (K.Nyheter.size() - N0) / 4.0, K.Post.size() / 4.0);

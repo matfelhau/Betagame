@@ -8,7 +8,7 @@ namespace kjerne
 namespace
 {
 constexpr int LinjeHoyde = 52;                 // oppgavelinjen
-constexpr int LagLinje = 100, LagMeny = 200, LagDialog = 300;
+constexpr int LagLinje = 100, LagLaerer = 150, LagMeny = 200, LagDialog = 300;
 constexpr int TittelH = 42;
 constexpr double OppstartLengde = 3.6;
 const double Minutter[] = {0, 1, 6, 30};       // spillminutter per sekund for hver fart
@@ -61,9 +61,14 @@ void Maskin::Nullstill()
 	Aapne(EProgram::Megler);
 }
 
-void Maskin::Start(uint64_t Fro, bool Hopp)
+void Maskin::StartMedValg(uint64_t Fro, bool Hopp)
 {
-	M.NyttSpill(Fro);
+	Start(Fro, Hopp);
+	Dialoger.push_back({"", "", 2, -1});
+}
+void Maskin::Start(uint64_t Fro, bool Hopp, EVansk V)
+{
+	M.NyttSpill(Fro, V);
 	Nullstill();
 	SettPost = 0; // velkomsten skal sprette opp
 	OppstartTid = Hopp ? 0 : OppstartLengde;
@@ -92,9 +97,10 @@ void Maskin::Aapne(EProgram P)
 	{
 		int N = 0;
 		for (const Vindu& W : Vinduer) N += W.Aapen;
-		if (N >= 2 && !M.Har(EOppgradering::Minne))
+		const int Maks = NivaaInfo(M.Vansk).Programmer;
+		if (N >= Maks && !M.Har(EOppgradering::Minne))
 		{
-			Dialoger.push_back({"Not enough memory", "Your computer can only run two programs at a time. Close one of them first. You can buy more memory in the Store.", 0, -1});
+			Dialoger.push_back({"Not enough memory", std::string("Your computer can only run ") + (Maks == 2 ? "two" : "three") + " programs at a time. Close one of them first. You can buy more memory in the Store.", 0, -1});
 			Lyder.push_back(ELyd::Feil);
 			return;
 		}
@@ -114,6 +120,7 @@ int Maskin::LagUnder(int X, int Y) const
 	if (!Dialoger.empty()) return LagDialog;
 	if (Hoyreklikk.Aapen || StartAapen) return LagMeny;
 	if (Y >= SkjermH - LinjeHoyde) return LagLinje;
+	if (M.Leksjon >= 0 && Opplaeringskort().Inni(X, Y)) return LagLaerer;
 	for (size_t K = Rekke.size(); K-- > 0;)
 	{
 		const Vindu& V = Vinduer[Rekke[K]];
@@ -216,7 +223,9 @@ void Maskin::Oppdater(double Dt)
 	}
 
 	// Tiden står stille mens en beskjed venter på svar.
-	if (Dialoger.empty())
+	// Det gjør den også mens opplæringen venter på at spilleren skal lese eller kjøpe.
+	const bool Venter = M.Leksjon == 0 || M.Leksjon == 3 || M.Leksjon == 5;
+	if (Dialoger.empty() && !Venter)
 	{
 		const bool Var = M.Aapent();
 		Rest += Dt * (Spoler ? 900 : Minutter[Fart]);
@@ -234,6 +243,7 @@ void Maskin::Oppdater(double Dt)
 	if (SettNyheter < M.Nyheter.size())
 	{
 		SettNyheter = M.Nyheter.size();
+		if (M.Vansk != EVansk::Hard && Fart > 1 && M.Nyheter.back().Retning && M.Aapent()) Fart = FartFoer = 1; // tid til å lese
 		if (!ErAapen(EProgram::Nyheter)) { Ballong = {"Breaking news", M.Nyheter.back().Tittel, EProgram::Nyheter, 7, static_cast<int>(SettNyheter) - 1}; Lyder.push_back(ELyd::Beskjed); }
 	}
 	if (SettPost < M.Post.size())
@@ -278,6 +288,8 @@ void Maskin::Oppdater(double Dt)
 	Lag = LagLinje;
 	Oppgavelinje();
 	TegnSprett();
+	Lag = LagLaerer;
+	if (M.Leksjon >= 0) TegnOpplaering();
 	Lag = LagMeny;
 	if (StartAapen) Startmeny();
 	if (Hoyreklikk.Aapen) TegnMeny();
@@ -410,7 +422,7 @@ void Maskin::Startmeny()
 	for (EProgram P : Alle) if (Valg(IkonS(static_cast<int>(P)), Navn[static_cast<int>(P)])) { StartAapen = false; Aapne(P); return; }
 	L.FyllAlfa({R.X + 20, Y + 5, R.B - 40, 1}, T.Lys, 0.12); Y += 12;
 	if (Valg(EBilde::DiskS, "Save game")) { OnskerLagring = true; Ballong = {"Saved", "Your game is saved.", EProgram::Antall, 3, 0}; Lukk = true; }
-	if (Valg(EBilde::MaskinS, "New game")) { Si("New game", "Do you want to start over? Anything you haven't saved will be lost.", 1); Lukk = true; }
+	if (Valg(EBilde::MaskinS, "New game")) { Dialoger.push_back({"", "", 1, -1}); Lukk = true; }
 	if (Valg(EBilde::MaskinS, "Save and shut down")) { OnskerLagring = OnskerAvslutning = true; Lukk = true; }
 	if (Lukk) StartAapen = false;
 }
@@ -437,6 +449,7 @@ void Maskin::TegnDialog()
 {
 	const Dialog D = Dialoger.front();
 	L.FyllAlfa({0, 0, SkjermB, SkjermH}, Farge(0x04060C), 0.5);
+	if (D.Type) { TegnNivaavalg(); return; }
 	const int Th = L.TekstAvsnitt(ESkrift::Normal, {0, 0, 370, 0}, D.Tekst, 0, 5, true);
 	const int H = Th + 146;
 	const Rekt R{(SkjermB - 500) / 2, (SkjermH - H) / 2 - 30, 500, H};
@@ -446,14 +459,111 @@ void Maskin::TegnDialog()
 	L.TekstAvsnitt(ESkrift::Normal, {R.X + 92, R.Y + 58, 370, 0}, D.Tekst, T.Svak, 5);
 	const Rekt Hoy{R.X + R.B - 24 - 120, R.Y + R.H - 58, 120, 36}, Ven{Hoy.X - 130, Hoy.Y, 120, 36};
 	const uint32_t Bl = Farge(0x5A6FDC);
-	if (D.Type == 1)
-	{
-		if (Knapp(Ven, "Cancel")) { Dialoger.pop_front(); return; }
-		if (Knapp(Hoy, "New game", false, true, Bl, T.Lys, ESkrift::Fet)) { Dialoger.pop_front(); Start(static_cast<uint64_t>(Klokke * 1000) + M.Rng.S, false); }
-		return;
-	}
 	if (D.Instr >= 0 && Knapp(Ven, "View chart")) { Dialoger.pop_front(); VisGraf(D.Instr); return; }
 	if (Knapp(Hoy, "OK", false, true, Bl, T.Lys, ESkrift::Fet)) Dialoger.pop_front();
+}
+
+void Maskin::TegnNivaavalg()
+{
+	const bool Forste = Dialoger.front().Type == 2;
+	const Rekt R{(SkjermB - 560) / 2, 190, 560, Forste ? 430 : 478};
+	Flytende(R);
+	L.Tekst(ESkrift::Stor, R.X + 30, R.Y + 26, "How hard should it be?", T.Lys);
+	L.Tekst(ESkrift::Normal, R.X + 30, R.Y + 58, Forste ? "New to trading? Easy is a good place to start." : "This starts a new game. Anything you haven't saved is lost.", T.Svak);
+	for (int I = 0; I < static_cast<int>(EVansk::Antall); ++I)
+	{
+		const EVansk V = static_cast<EVansk>(I);
+		const Nivaa& N = NivaaInfo(V);
+		const Rekt K{R.X + 24, R.Y + 98 + I * 104, R.B - 48, 94};
+		static const uint32_t Merke[] = {0x3FD68F, 0xF5BE52, 0xFF7272};
+		L.Rund(K, 10, Over(K) ? T.ValgFlate : T.Felt);
+		L.Rund({K.X + 14, K.Y + 18, 4, K.H - 36}, 2, Farge(Merke[I]));
+		L.Tekst(ESkrift::Stor, K.X + 34, K.Y + 11, N.Navn, T.Lys);
+		L.Tekst(ESkrift::Normal, K.X + 34, K.Y + 39, N.Tekst, T.Blekk);
+		L.Tekst(ESkrift::Liten, K.X + 34, K.Y + 64, "Start with " + Dollar(N.Kontanter) + "   Rent " + Dollar(N.Husleie) + " a week" + (N.RoligeDager ? "   Tutorial" : ""), T.Svak);
+		if (Klikket(K))
+		{
+			Lyder.push_back(ELyd::Klikk);
+			Start(static_cast<uint64_t>(Klokke * 1000) + M.Rng.S, true, V);
+			return;
+		}
+	}
+	if (!Forste && Knapp({R.X + R.B - 144, R.Y + R.H - 60, 120, 38}, "Cancel")) Dialoger.pop_front();
+}
+
+// ---------------------------------------------------------------- opplæringen
+
+Rekt Maskin::Opplaeringskort() const { return {452, SkjermH - LinjeHoyde - 208, 560, 194}; }
+
+void Maskin::TegnOpplaering()
+{
+	const std::string Navn = M.Laerselskap >= 0 ? M.Instr[M.Laerselskap].Navn : "";
+	int64_t Eier = 0;
+	for (const Posisjon& P : M.Pos) Eier += P.Antall;
+	auto Neste = [&] { ++M.Leksjon; Lyder.push_back(ELyd::Beskjed); };
+	// Går videre av seg selv når spilleren har gjort det steget ber om
+	if (M.Leksjon < 4 && Eier) { M.Leksjon = 4; Laergevinst = 0; }
+	else if (M.Leksjon == 1 && M.Aapent()) Neste();
+	else if (M.Leksjon == 2 && ErAapen(EProgram::Nyheter))
+	{
+		for (const Nyhet& N : M.Nyheter) if (N.Selskap == M.Laerselskap && N.Retning > 0 && N.Lest && N.Tid > M.Naa - 480 && N.Tid % 1440 >= AapnerMin) { Neste(); break; }
+	}
+	else if (M.Leksjon == 4 && !Eier) { for (const Handel& H : M.Handler) if (H.Antall < 0) Laergevinst = H.Gevinst; Neste(); }
+
+	bool Ute = false; // er nyheten kommet?
+	for (const Nyhet& N : M.Nyheter) Ute |= N.Selskap == M.Laerselskap && N.Tid % 1440 >= AapnerMin && N.Tid > M.Naa - 480 && N.Retning > 0;
+	std::string Tittel, Tk;
+	Rekt Pek;
+	const Vindu& Vm = Vinduer[0];
+	const bool MeglerFremst = Vm.Aapen && !Vm.Nede && Rekke.back() == 0;
+	switch (M.Leksjon)
+	{
+	case 0:
+		Tittel = "Buy low, sell high";
+		Tk = "This is the price of " + M.Instr[Valgt].Navn + ". Each bar is ten minutes: green went up, red went down. You make money when you sell shares for more than you paid.";
+		if (MeglerFremst) Pek = {Vm.R.X + 310, Vm.R.Y + 176, Vm.R.B - 624, Vm.R.H - 196};
+		break;
+	case 1:
+		Tittel = "Wait for the market to open";
+		Tk = "You can only trade while the market is open, from 09:00 to 16:30. Press \"Skip to open\" to jump there.";
+		Pek = {SkjermB - 256, SkjermH - LinjeHoyde + 8, 126, 36};
+		break;
+	case 2:
+		Tittel = Ute ? "A story about " + Navn : "News moves prices";
+		Tk = Ute ? "Open Market Post and read the story about " + Navn + "." : "Good news lifts a price over the next hour or so, and bad news pulls it down. The first story is on its way.";
+		if (Ute) Pek = {14, 124, 100, 94};
+		break;
+	case 3:
+		Tittel = "Buy " + Navn;
+		Tk = Valgt == M.Laerselskap && MeglerFremst ? "Choose how many shares you want. \"Half\" uses half your money. Then press Buy. The clock waits for you."
+			: "The story is good for " + Navn + ", so the price will probably rise. Press \"View chart\" below the story to go there. The clock waits for you.";
+		if (Valgt == M.Laerselskap && MeglerFremst) Pek = {Vm.R.X + Vm.R.B - 302, Vm.R.Y + 230, 290, 166};
+		break;
+	case 4:
+		Tittel = "Now watch your profit";
+		Tk = "You own shares. Your profit is on the right. Speed up the clock below if you like, and press \"Select all I own\" and Sell when you are happy.";
+		if (MeglerFremst) Pek = {Vm.R.X + Vm.R.B - 302, Vm.R.Y + 446, 290, 176};
+		break;
+	default:
+		Tittel = Laergevinst >= 0 ? "You made " + Dollar(Laergevinst) : "You lost " + Dollar(-Laergevinst) + " this time";
+		Tk = "That is the whole game: read, buy, wait, sell. When bad news comes, sell or stay away. Your broker mails you after every day and explains why prices moved.";
+		break;
+	}
+	if (Pek.B)
+	{
+		const double Puls = 0.55 + 0.45 * std::sin(Klokke * 4);
+		for (int I = 0; I < 3; ++I) L.RundKant({Pek.X - 3 - I, Pek.Y - 3 - I, Pek.B + 6 + 2 * I, Pek.H + 6 + 2 * I}, 11 + I, T.Gul, Puls);
+	}
+	const Rekt R = Opplaeringskort();
+	Flytende(R);
+	L.Rund({R.X + 20, R.Y + 24, 4, 24}, 2, T.Gul);
+	L.Tekst(ESkrift::Stor, R.X + 36, R.Y + 22, Tittel, T.Lys);
+	L.TekstAvsnitt(ESkrift::Normal, {R.X + 36, R.Y + 56, R.B - 68, 0}, Tk, T.Blekk, 5);
+	for (int I = 0; I < 6; ++I) L.Prikk(R.X + 41 + I * 16, R.Y + R.H - 31, 4, I <= M.Leksjon ? T.Gul : T.Avslaatt);
+	const Rekt Hoy{R.X + R.B - 134, R.Y + R.H - 50, 114, 36};
+	const int Steg = M.Leksjon;
+	if ((Steg == 0 || Steg == 5) && Knapp(Hoy, Steg ? "Got it" : "Next", false, true, Farge(0x5A6FDC), T.Lys, ESkrift::Fet)) M.Leksjon = Steg ? -1 : 1;
+	if (Steg < 5 && Knapp({Hoy.X - 124, Hoy.Y, 114, 36}, "Skip tutorial")) M.Leksjon = -1;
 }
 
 void Maskin::Peker()
@@ -567,7 +677,7 @@ void Maskin::TegnMegler(const Rekt& R)
 	};
 	Felt("Net worth", Dollar(Formue), T.Lys);
 	Felt("Cash", Dollar(M.Kontanter), M.Kontanter < 0 ? T.Minus : T.Blekk);
-	Felt("Since start", Prosent(Formue / StartKontanter - 1), Formue >= StartKontanter ? T.Pluss : T.Minus);
+	Felt("Since start", Prosent(Formue / M.StartBelop - 1), Formue >= M.StartBelop ? T.Pluss : T.Minus);
 	const bool Aap = M.Aapent();
 	const char* Tilstand = Aap ? "Open until 16:30" : "Market closed";
 	const int Tb = L.Bredde(ESkrift::Normal, Tilstand);
@@ -621,7 +731,9 @@ void Maskin::TegnMegler(const Rekt& R)
 	const int Nb = L.Bredde(ESkrift::Stor, In.Navn);
 	const double E = M.Endring(Valgt);
 	L.Tekst(ESkrift::Stor, Mi.X + 18 + Nb + 16, Mi.Y + 12, Tall(In.Kurs, 2), E >= 0 ? T.Pluss : T.Minus);
-	L.TekstKutt(ESkrift::Liten, Mi.X + 18, Mi.Y + 40, Mi.B - 36, In.Bransje + ". " + In.Om, T.Svak);
+	if (const Nyhet* Hv = M.Vansk == EVansk::Hard ? nullptr : M.Aarsak(Valgt))
+		L.TekstKutt(ESkrift::Liten, Mi.X + 18, Mi.Y + 40, Mi.B - 36, (E >= 0 ? "Up " : "Down ") + Tall(std::fabs(E) * 100, 1) + "% today after: " + Hv->Tittel, E >= 0 ? T.Pluss : T.Minus);
+	else L.TekstKutt(ESkrift::Liten, Mi.X + 18, Mi.Y + 40, Mi.B - 36, In.Bransje + ". " + In.Om, T.Svak);
 	const bool Smal = Mi.B < 640;
 	int Kx = Mi.X + Mi.B - (Smal ? 218 : 306);
 	const Rekt Sg{Kx, Mi.Y + 9, 204, 30};
@@ -779,7 +891,8 @@ void Maskin::TegnGraf(const Rekt& Ytre)
 		const Rekt Mr{static_cast<int>(Xav(Ny.Handelsminutt)) - 9, G.Y + G.H - 24, 18, 18};
 		const bool O = Over(Mr);
 		if (O) { PekNyhet = static_cast<int>(N); L.Loddrett(Mr.X + 9, G.Y, Mr.Y, T.Gul, 3); }
-		L.Rund(Mr, 9, O || !Ny.Lest ? T.Gul : T.Strek);
+		const uint32_t Nf = M.Vansk == EVansk::Hard || !Ny.Retning ? T.Gul : Ny.Retning > 0 ? T.Pluss : T.Minus;
+		L.Rund(Mr, 9, O || !Ny.Lest ? Nf : Bland(T.Strek, Nf, 0.25));
 		L.TekstM(ESkrift::LitenFet, Mr, "N", O || !Ny.Lest ? T.Mork : T.Svak);
 	}
 	if (P.Antall) L.Vannrett(G.X, G.X + G.B, static_cast<int>(Yav(P.Snitt)), T.Blaa, 4);
@@ -926,10 +1039,11 @@ void Maskin::MenyValgt(int Id)
 void Maskin::Handle(bool Kjop, int64_t N)
 {
 	const Instrument& In = M.Instr[Valgt];
+	const double Gv = (In.Kurs - M.Pos[Valgt].Snitt) * N;
 	const std::string F = Kjop ? M.Kjop(Valgt, N) : M.Selg(Valgt, N);
 	StatusFeil = !F.empty();
 	Status = StatusFeil ? F : In.Fond ? std::string("Your fund ") + (Kjop ? "purchase" : "sale") + " goes through at 16:30."
-		: (Kjop ? "Bought " : "Sold ") + Tall(static_cast<double>(N)) + " at $" + Tall(In.Kurs, 2) + ".";
+		: (Kjop ? "Bought " : "Sold ") + Tall(static_cast<double>(N)) + " at $" + Tall(In.Kurs, 2) + "." + (Kjop ? "" : (Gv >= 0 ? " Profit " : " Loss ") + Dollar(std::fabs(Gv)) + ".");
 	StatusTid = 6;
 	NyttTall = true;
 	Lyder.push_back(StatusFeil ? ELyd::Feil : Kjop ? ELyd::Kjop : ELyd::Salg);
@@ -969,7 +1083,7 @@ void Maskin::TegnHandel(const Rekt& R)
 		Y += 26;
 	};
 	Rad("Cost", Dollar(Sum), T.Blekk, ESkrift::Fet);
-	Rad("Fee", In.Fond ? "None" : Dollar(Marked::Kurtasje(Sum)), T.Blekk);
+	Rad("Fee", In.Fond ? "None" : Dollar(M.Kurtasje(Sum)), T.Blekk);
 	Y += 6;
 	if (Knapp({X, Y, (B - 8) / 2, 48}, "Buy", false, Antall > 0 && Antall <= Mk, T.Knapp1, T.Lys, ESkrift::Stor)) Handle(true, Antall);
 	if (Knapp({X + (B - 8) / 2 + 8, Y, (B - 8) / 2, 48}, "Sell", false, Antall > 0 && P.Antall >= Antall, T.Knapp2, T.Lys, ESkrift::Stor)) Handle(false, Antall);
@@ -1015,7 +1129,9 @@ void Maskin::TegnNyheter(const Rekt& R)
 		if (Rad.Y > Inni.Y + Inni.H || Rad.Y + Rh < Inni.Y) continue;
 		Nyhet& Ny = M.Nyheter[static_cast<size_t>(N - 1 - I)];
 		if (NyValgt == N - 1 - I) L.Rund(Rad, 8, T.ValgFlate); else if (Over(Rad)) L.Rund(Rad, 8, T.Lys, 0.05);
-		if (!Ny.Lest) L.Prikk(Rad.X + 12, Rad.Y + 43, 3.5, T.Valg);
+		const bool Hint = M.Vansk != EVansk::Hard && Ny.Retning;
+		if (Hint) L.Trekant(Rad.X + 12, Ny.Retning > 0 ? Rad.Y + 39 : Rad.Y + 45, 7, Ny.Retning > 0, Ny.Retning > 0 ? T.Pluss : T.Minus);
+		else if (!Ny.Lest) L.Prikk(Rad.X + 12, Rad.Y + 43, 3.5, T.Valg);
 		L.TekstKutt(ESkrift::Liten, Rad.X + 24, Rad.Y + 11, Rad.B - 34, Marked::Dato(Ny.Tid) + " " + Marked::Klokkeslett(Ny.Tid) + (Ny.Selskap >= 0 ? "   " + M.Instr[Ny.Selskap].Navn : "   Whole market"), T.Svak);
 		L.TekstKutt(Ny.Lest ? ESkrift::Normal : ESkrift::Fet, Rad.X + 24, Rad.Y + 32, Rad.B - 34, Ny.Tittel, Ny.Lest ? T.Blekk : T.Lys);
 		if (Klikket(Rad)) { NyValgt = N - 1 - I; Lyder.push_back(ELyd::Klikk); }
@@ -1041,6 +1157,15 @@ void Maskin::TegnNyheter(const Rekt& R)
 	L.Tekst(ESkrift::Liten, Ax, Y, Ny.Kilde + ", " + Marked::Dato(Ny.Tid) + " at " + Marked::Klokkeslett(Ny.Tid), T.Svak);
 	Y += 34;
 	Y += L.TekstAvsnitt(ESkrift::AvisTekst, {Ax, Y, Bb, 0}, Ny.Tekst, T.Blekk, 6) + 24;
+	if (M.Vansk != EVansk::Hard)
+	{
+		const std::string Hvem = Ny.Selskap >= 0 ? M.Instr[Ny.Selskap].Navn : "the whole market";
+		const uint32_t F = Ny.Retning > 0 ? T.Pluss : Ny.Retning < 0 ? T.Minus : T.Svak;
+		L.Rund({Ax, Y, 4, 46}, 2, F);
+		L.Tekst(ESkrift::Fet, Ax + 18, Y, Ny.Retning > 0 ? "Good for " + Hvem : Ny.Retning < 0 ? "Bad for " + Hvem : "Won't affect the price", F);
+		L.TekstKutt(ESkrift::Normal, Ax + 18, Y + 24, Bb - 18, Ny.Retning > 0 ? "The price usually rises over the next hour or so." : Ny.Retning < 0 ? "The price usually falls over the next hour or so." : "Nice to know, but nothing to trade on.", T.Svak);
+		Y += 66;
+	}
 	if (Ny.Selskap >= 0)
 	{
 		const Instrument& In = M.Instr[Ny.Selskap];

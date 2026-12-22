@@ -11,7 +11,6 @@ constexpr int AapnerMin = 9 * 60;
 constexpr int StengerMin = 16 * 60 + 30;
 constexpr int MinPerDag = StengerMin - AapnerMin; // 450 handelsminutter
 constexpr int ForhistorieDager = 60;              // ferdig historikk når spillet starter
-constexpr double StartKontanter = 20000.0;
 
 struct Tilfeldig
 {
@@ -47,7 +46,7 @@ struct Nyhet
 	int64_t Tid = 0;          // kalenderminutt da spilleren får den
 	int Handelsminutt = 0;    // plass på grafen
 	int Selskap = -1;         // -1 gjelder hele markedet
-	int Retning = 0;          // bare for etterkontroll, vises aldri
+	int Retning = 0;          // 1 god, -1 dårlig, 0 uten virkning. Vises ikke på Hard
 	std::string Tittel, Tekst, Kilde;
 	bool Lest = false;
 };
@@ -66,6 +65,7 @@ struct Handel
 	int Instr = 0;
 	int64_t Antall = 0;       // negativt er salg
 	double Kurs = 0;
+	double Gevinst = 0;       // bare for salg
 };
 
 struct Fondsordre { int Instr = 0; double Belop = 0; int64_t Antall = 0; bool Kjop = true; };
@@ -83,12 +83,26 @@ enum class EOppgradering { Fiber, Minne, Varsler, Antall };
 struct Oppgradering { const char* Navn; const char* Kort; const char* Tekst; double Pris; };
 const Oppgradering& OppgraderingInfo(EOppgradering O);
 
+// Alt som skiller vanskelighetsgradene, står i tabellen Nivaaer i Marked.cpp.
+enum class EVansk { Easy, Normal, Hard, Antall };
+struct Nivaa
+{
+	const char* Navn; const char* Tekst;
+	double Kontanter, Husleie, Gebyr;
+	int Forsinkelse, MedFiber;         // minutter før nyheten når spilleren
+	double Jag;                        // hvor fort kursen tar igjen en nyhet, per minutt
+	double Uro;                        // ganges med svingningene
+	int RoligeDager;                   // enda roligere, med gode nyheter og ærlige tips
+	int Programmer;                    // hvor mange som kan være åpne uten mer minne
+};
+const Nivaa& NivaaInfo(EVansk V);
+
 struct Beskjed { std::string Tittel, Tekst; int Instr = -1; };
 
 class Marked
 {
 public:
-	void NyttSpill(uint64_t Fro);
+	void NyttSpill(uint64_t Fro, EVansk V = EVansk::Hard);
 	void Minutt();                               // flytter klokken ett minutt
 
 	// Klokke
@@ -104,13 +118,14 @@ public:
 	std::string Kjop(int I, int64_t Antall);
 	std::string Selg(int I, int64_t Antall);
 	int64_t MaksKjop(int I) const;
-	static double Kurtasje(double Belop);
+	double Kurtasje(double Belop) const;
 	bool KjopOppgradering(EOppgradering O);
 	bool Har(EOppgradering O) const { return Oppgr[static_cast<int>(O)]; }
 
 	double Formue() const;
 	double DagStart(int I) const;                // sluttkurs forrige handelsdag
 	double Endring(int I) const;                 // dagens endring i andel
+	const Nyhet* Aarsak(int I) const;            // dagens siste nyhet som forklarer retningen på kursen, eller null
 	int UlesteNyheter() const;
 	int UlestEpost() const;
 
@@ -123,6 +138,10 @@ public:
 	std::vector<Hendelse> Ko;
 	std::vector<Beskjed> Beskjeder;              // hentes og tømmes av grensesnittet
 	double Kontanter = 0;
+	EVansk Vansk = EVansk::Hard;
+	double StartBelop = 20000;
+	int Leksjon = -1;                            // hvor langt spilleren er i opplæringen, -1 når den er ferdig
+	int Laerselskap = -1;                        // selskapet opplæringen handler om
 	bool Oppgr[static_cast<int>(EOppgradering::Antall)] = {};
 	Tilfeldig Rng;
 
@@ -141,6 +160,10 @@ private:
 	void SendEpost(const std::string& Fra, const std::string& Emne, const std::string& Tekst, int Selskap = -1);
 	void SjekkGrenser();
 	void Leverer(Nyhet N);
+	void SendDagsrapport();
+	bool Rolig() const { return Naa < RoligTil; }
+	int64_t RoligTil = 0;
+	double DagFormue = 0;                        // formuen ved forrige stengetid
 	bool Forhistorie = false;
 	template <class A> void Arkiver(A& Ar);
 };

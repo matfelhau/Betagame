@@ -100,16 +100,30 @@ const FAvsender Avsendere[] = {
 
 const Oppgradering Oppgraderinger[] = {
 	{"Fiber 1000", "Get the news earlier",
-	 "Your old connection gets the news 12 minutes after everyone else. Fiber takes 2 minutes, so you can act before the price has moved.", 4500},
+	 "Your old connection gets the news after everyone else. Fiber is almost instant, so you can act before the price has moved.", 4500},
 	{"32 GB memory", "Keep every program open",
-	 "Your computer can only run two programs at a time. With more memory you can have the chart, the news and your mail open together.", 3000},
+	 "Your computer can only run a few programs at a time. With more memory you can have the chart, the news, your mail and the store open together.", 3000},
 	{"PriceWatch Pro", "Alerts in the chart",
 	 "Click in the chart to set an alert. PriceWatch stops the clock and tells you when the price gets there.", 2500}};
 
+const Nivaa Nivaaer[] = {
+	{"Easy", "Calm prices, more money and news that says who it helps.", 30000, 400, 5, 4, 1, 0.012, 0.55, 5, 3},
+	{"Normal", "Bigger swings and higher rent. The news still gives hints.", 25000, 600, 15, 8, 2, 0.025, 0.8, 3, 3},
+	{"Hard", "Wild prices, late news and no hints at all.", 20000, 800, 29, 12, 2, 0.045, 1.0, 0, 2}};
+
+std::string Penger(double V)
+{
+	char B[40];
+	std::snprintf(B, sizeof B, "%.0f", std::fabs(V));
+	std::string S = B;
+	for (int I = static_cast<int>(S.size()) - 3; I > 0; I -= 3) S.insert(static_cast<size_t>(I), ",");
+	return "$" + S;
+}
 double Klem(double V, double A, double B) { return V < A ? A : V > B ? B : V; }
 
 struct FSkriver
 {
+	uint32_t Versjon = 2;
 	std::vector<uint8_t> D;
 	static constexpr bool Leser = false;
 	void Raa(void* P, size_t N) { auto* B = static_cast<uint8_t*>(P); D.insert(D.end(), B, B + N); }
@@ -117,6 +131,7 @@ struct FSkriver
 struct FLeser
 {
 	const std::vector<uint8_t>& D;
+	uint32_t Versjon = 2;
 	size_t P = 0;
 	bool Feil = false;
 	static constexpr bool Leser = true;
@@ -175,6 +190,8 @@ int Tilfeldig::Heltall(int Antall) { return static_cast<int>(Tall() * Antall); }
 
 const Oppgradering& OppgraderingInfo(EOppgradering O) { return Oppgraderinger[static_cast<int>(O)]; }
 
+const Nivaa& NivaaInfo(EVansk V) { return Nivaaer[static_cast<int>(V)]; }
+
 // ---------------------------------------------------------------- klokke
 
 bool Marked::Handelsdag() const { return (Naa / DagMin) % 7 < 5; }
@@ -216,11 +233,13 @@ int64_t Marked::KalenderFraHandel(int H)
 
 // ---------------------------------------------------------------- oppstart
 
-void Marked::NyttSpill(uint64_t Fro)
+void Marked::NyttSpill(uint64_t Fro, EVansk V)
 {
 	*this = Marked();
+	Vansk = V;
+	const Nivaa& Nv = NivaaInfo(V);
 	Rng.S = Fro * 7919 + 17;
-	Kontanter = StartKontanter;
+	Kontanter = StartBelop = DagFormue = Nv.Kontanter;
 	for (const FSelskapsmal& M : Maler)
 	{
 		Instrument I;
@@ -245,11 +264,22 @@ void Marked::NyttSpill(uint64_t Fro)
 	// Det som alt er planlagt, blir med inn i spillet slik at første dag ikke er tom.
 	for (Nyhet& N : Nyheter) N.Lest = true;
 
+	RoligTil = Naa - Naa % DagMin + Nv.RoligeDager * DagMin;
+	if (Nv.RoligeDager > 0)
+	{
+		// Første dag begynner med en tydelig god nyhet, og ingenting annet skjer med det selskapet den dagen.
+		Laerselskap = Rng.Heltall(AntallSelskaper);
+		Ko.erase(std::remove_if(Ko.begin(), Ko.end(), [&](const Hendelse& G) { return G.Selskap == Laerselskap || G.N.Selskap == Laerselskap; }), Ko.end());
+		Hendelse H;
+		H.Selskap = Laerselskap; H.Effekt = 0.075; H.Tid = Naa - Naa % DagMin + AapnerMin + 5;
+		Ko.push_back(H);
+		Leksjon = 0;
+	}
 	LagTips();
 	SendEpost("Martha Lane", "Welcome to the computer",
-		"Hi!\n\nUncle's computer is yours now. He left $20,000 in the account and a note that said: \"Trust no one.\"\n\n"
+		std::string("Hi!\n\nUncle's computer is yours now. He left ") + Penger(StartBelop) + " in the account and a note that said: \"Trust no one.\"\n\n"
 		"Open Broker to trade. Drag the chart to go back in time, use the wheel to zoom, and click in the chart to trade right there.\n\n"
-		"The rent of $800 is taken every Friday.\n\nMartha");
+		"The rent of " + Penger(Nv.Husleie) + " is taken every Friday.\n\nMartha");
 }
 
 // ---------------------------------------------------------------- tiden går
@@ -282,15 +312,16 @@ void Marked::Minutt()
 void Marked::KursMinutt()
 {
 	double Fondskurs = 0;
+	const double Jag = NivaaInfo(Vansk).Jag, Uro = NivaaInfo(Vansk).Uro * (Rolig() ? 0.7 : 1);
 	for (Instrument& I : Instr)
 	{
 		if (I.Fond) continue;
 		const double PerMin = 1.0 / MinPerDag;
-		const double S = I.Vol * std::sqrt(PerMin);
+		const double S = I.Vol * Uro * std::sqrt(PerMin);
 		I.Verdi *= std::exp(I.Vekst * PerMin + S * 0.75 * Rng.Normal());
-		// Kursen jager verdien med en halveringstid på rundt et kvarter.
+		// Kursen jager verdien. Halveringstiden er rundt et kvarter på Hard og en time på Easy.
 		const double Gap = std::log(I.Verdi / I.Kurs) + I.Hype;
-		I.Kurs *= std::exp(0.045 * Gap + S * 0.45 * Rng.Normal());
+		I.Kurs *= std::exp(Jag * Gap + S * 0.45 * Rng.Normal());
 		I.Kurs = std::max(I.Kurs, 0.5);
 		I.Verdi = std::max(I.Verdi, 0.5);
 		I.Historikk.push_back(static_cast<float>(I.Kurs));
@@ -328,8 +359,8 @@ void Marked::Stenging()
 		{
 			P.Antall -= O.Antall;
 			Kontanter += O.Antall * K;
+			Handler.push_back({SisteHandelsminutt(), O.Instr, -O.Antall, K, (K - P.Snitt) * O.Antall});
 			if (P.Antall == 0) P = Posisjon();
-			Handler.push_back({SisteHandelsminutt(), O.Instr, -O.Antall, K});
 		}
 	}
 	if (!Fondsordrer.empty()) Beskjeder.push_back({"Broadview Fund", "Your fund order was filled at today's closing price."});
@@ -340,10 +371,43 @@ void Marked::Stenging()
 
 	if (!Forhistorie && (Naa / DagMin) % 7 == 4)
 	{
-		Kontanter -= 800;
+		Kontanter -= NivaaInfo(Vansk).Husleie;
 		if (Kontanter < 0)
 			SendEpost("Your landlord", "You are short of money", "The rent has been taken and your account is overdrawn. Sell something before next Friday.\n\nYour landlord");
 	}
+	if (!Forhistorie) SendDagsrapport();
+}
+
+// Forklarer hvorfor kursene gikk som de gjorde, for alt spilleren eier eller handlet i dag.
+void Marked::SendDagsrapport()
+{
+	const double Formuen = Formue(), Endret = Formuen - DagFormue;
+	DagFormue = Formuen;
+	const int Forste = SisteHandelsminutt() / MinPerDag * MinPerDag;
+	std::string T;
+	for (size_t K = 0; K < Instr.size(); ++K)
+	{
+		const int I = static_cast<int>(K);
+		double Gevinst = 0;
+		bool Solgte = false, Handlet = false;
+		for (const Handel& H : Handler)
+			if (H.Instr == I && H.Handelsminutt >= Forste) { Handlet = true; if (H.Antall < 0) { Solgte = true; Gevinst += H.Gevinst; } }
+		if (!Handlet && !Pos[K].Antall) continue;
+		const double E = Endring(I);
+		char B[64];
+		std::snprintf(B, sizeof B, " %s %.1f%% today", E >= 0 ? "rose" : "fell", std::fabs(E) * 100);
+		T += Instr[K].Navn + B;
+		if (Instr[K].Fond) T += ". The fund follows all six companies.";
+		else if (const Nyhet* N = Aarsak(I)) T += " after the story \"" + N->Tittel + "\".";
+		else T += ". There was no big news behind it. Prices always wander a little.";
+		if (Solgte) T += std::string(" You sold with a ") + (Gevinst >= 0 ? "profit" : "loss") + " of " + Penger(Gevinst) + ".";
+		if (E < -0.02 && !Instr[K].Fond && Pos[K].Antall) T += " To limit a loss like this, click below the price in the chart and set a stop.";
+		T += "\n\n";
+	}
+	if (T.empty()) return;
+	const bool Fredag = (Naa / DagMin) % 7 == 4;
+	SendEpost("Your broker", std::string("Today you ") + (Endret >= 0 ? "made " : "lost ") + Penger(Endret),
+		T + (Fredag ? "The rent of " + Penger(NivaaInfo(Vansk).Husleie) + " was taken today.\n\n" : "") + "You are now worth " + Penger(Formuen) + ".\n\nYour broker");
 }
 
 void Marked::PlanleggDag()
@@ -352,9 +416,14 @@ void Marked::PlanleggDag()
 		Hendelse H; H.Tid = T; H.Type = Type; H.Selskap = Selskap; H.Effekt = Effekt; Ko.push_back(H);
 	};
 	const int64_t Midnatt = Naa - Naa % DagMin;
+	if (Rolig()) // minst én god nyhet mens børsen er åpen
+	{
+		const int I = Rng.Heltall(AntallSelskaper);
+		Legg(0, I, 0.06, Midnatt + AapnerMin + 30 + Rng.Heltall(200));
+	}
 	for (int I = 0; I < AntallSelskaper; ++I)
 	{
-		if (!Rng.Sjanse(0.30)) continue;
+		if (!Rng.Sjanse(Rolig() ? 0.15 : 0.30)) continue;
 		// Selskaper med god trend får oftere gode nyheter.
 		const double Fortegn = Rng.Sjanse(Klem(0.52 + Instr[I].Vekst * 60, 0.3, 0.7)) ? 1 : -1;
 		const double E = Fortegn * (0.04 + Instr[I].Vol * (1.0 + 2.2 * Rng.Tall()));
@@ -412,7 +481,7 @@ void Marked::LagSelskapsnyhet(int I, double Effekt, bool)
 		H.N.Tittel = T[0];
 		H.N.Tekst = T[1];
 	}
-	H.Tid = Naa + (Forhistorie ? 0 : Har(EOppgradering::Fiber) ? 2 : 12);
+	H.Tid = Naa + (Forhistorie ? 0 : Har(EOppgradering::Fiber) ? NivaaInfo(Vansk).MedFiber : NivaaInfo(Vansk).Forsinkelse);
 	Ko.push_back(H);
 }
 
@@ -426,17 +495,18 @@ void Marked::LagMarkedsnyhet(double Effekt, bool)
 	H.N.Kilde = "The Market Post";
 	H.N.Retning = Effekt > 0 ? 1 : -1;
 	H.N.Handelsminutt = std::max(0, SisteHandelsminutt());
-	H.Tid = Naa + (Forhistorie ? 0 : Har(EOppgradering::Fiber) ? 2 : 12);
+	H.Tid = Naa + (Forhistorie ? 0 : Har(EOppgradering::Fiber) ? NivaaInfo(Vansk).MedFiber : NivaaInfo(Vansk).Forsinkelse);
 	Ko.push_back(H);
 }
 
 void Marked::LagTips()
 {
-	const FAvsender& A = Avsendere[Rng.Heltall(4)];
-	const int I = Rng.Heltall(AntallSelskaper);
+	const FAvsender& A = Avsendere[Rolig() ? 0 : Rng.Heltall(4)]; // bare Ralph i de rolige dagene, og da har han rett
+	int I = Rng.Heltall(AntallSelskaper);
+	if (I == Laerselskap && Leksjon >= 0) I = (I + 1) % AntallSelskaper;
 	const std::string& Navn = Instr[I].Navn;
 	const bool Opp = A.Svindler || Rng.Sjanse(0.55);
-	const bool Sant = Rng.Sjanse(A.Treff);
+	const bool Sant = Rng.Sjanse(Rolig() ? 1 : A.Treff);
 	const int64_t Naar = Naa - Naa % DagMin + DagMin * (1 + Rng.Heltall(2)) + AapnerMin + Rng.Heltall(MinPerDag);
 
 	Hendelse H;
@@ -479,14 +549,14 @@ void Marked::SendEpost(const std::string& Fra, const std::string& Emne, const st
 
 // ---------------------------------------------------------------- handel
 
-double Marked::Kurtasje(double Belop) { return std::max(29.0, Belop * 0.001); }
+double Marked::Kurtasje(double Belop) const { return std::max(NivaaInfo(Vansk).Gebyr, Belop * 0.001); }
 
 int64_t Marked::MaksKjop(int I) const
 {
 	const double K = Instr[I].Kurs;
 	if (Kontanter <= 0) return 0;
 	if (Instr[I].Fond) return static_cast<int64_t>(Kontanter / K);
-	int64_t A = static_cast<int64_t>(std::max(0.0, Kontanter - 29) / K);
+	int64_t A = static_cast<int64_t>(std::max(0.0, Kontanter - NivaaInfo(Vansk).Gebyr) / K);
 	while (A > 0 && A * K + Kurtasje(A * K) > Kontanter) --A;
 	return A;
 }
@@ -527,7 +597,7 @@ std::string Marked::Selg(int I, int64_t Antall)
 	const double K = Instr[I].Kurs;
 	Kontanter += Antall * K - Kurtasje(Antall * K);
 	P.Antall -= Antall;
-	Handler.push_back({SisteHandelsminutt(), I, -Antall, K});
+	Handler.push_back({SisteHandelsminutt(), I, -Antall, K, (K - P.Snitt) * Antall});
 	if (P.Antall == 0) { P.Snitt = P.Stopp = P.Maal = 0; }
 	return "";
 }
@@ -577,6 +647,22 @@ double Marked::DagStart(int I) const
 	return Dag > 0 ? H[Dag * MinPerDag - 1] : H[0];
 }
 double Marked::Endring(int I) const { return Instr[I].Kurs / DagStart(I) - 1; }
+const Nyhet* Marked::Aarsak(int I) const
+{
+	const double E = Endring(I);
+	const int Dagen = SisteHandelsminutt() / MinPerDag * MinPerDag;
+	const int64_t Fra = Dagen ? KalenderFraHandel(Dagen - 1) : 0;
+	if (std::fabs(E) < 0.01) return nullptr;
+	const Nyhet* Felles = nullptr;
+	for (size_t K = Nyheter.size(); K-- > 0 && Nyheter[K].Tid >= Fra;)
+	{
+		const Nyhet& N = Nyheter[K];
+		if (N.Retning * E <= 0) continue;
+		if (N.Selskap == I) return &N;
+		if (N.Selskap < 0 && !Felles) Felles = &N;
+	}
+	return Felles;
+}
 int Marked::UlesteNyheter() const { return static_cast<int>(std::count_if(Nyheter.begin(), Nyheter.end(), [](const Nyhet& N) { return !N.Lest; })); }
 int Marked::UlestEpost() const { return static_cast<int>(std::count_if(Post.begin(), Post.end(), [](const Epost& E) { return !E.Lest; })); }
 
@@ -585,6 +671,7 @@ int Marked::UlestEpost() const { return static_cast<int>(std::count_if(Post.begi
 template <class A> void Marked::Arkiver(A& Ar)
 {
 	Tall(Ar, Naa); Tall(Ar, Kontanter); Tall(Ar, Rng.S); Tall(Ar, Oppgr);
+	if (Ar.Versjon >= 2) { Tall(Ar, Vansk); Tall(Ar, StartBelop); Tall(Ar, Leksjon); Tall(Ar, Laerselskap); Tall(Ar, RoligTil); Tall(Ar, DagFormue); }
 	Liste(Ar, Instr, [&](Instrument& I) {
 		Tekst(Ar, I.Ticker); Tekst(Ar, I.Navn); Tekst(Ar, I.Bransje); Tekst(Ar, I.Om);
 		Tall(Ar, I.Fond); Tall(Ar, I.Kurs); Tall(Ar, I.Verdi); Tall(Ar, I.Vol); Tall(Ar, I.Vekst);
@@ -594,7 +681,7 @@ template <class A> void Marked::Arkiver(A& Ar)
 	Liste(Ar, Pos, [&](Posisjon& P) { Tall(Ar, P.Antall); Tall(Ar, P.Snitt); Tall(Ar, P.Stopp); Tall(Ar, P.Maal); Tall(Ar, P.Varsel); Tall(Ar, P.VarselOver); });
 	Liste(Ar, Nyheter, [&](Nyhet& N) { ArkNyhet(Ar, N); });
 	Liste(Ar, Post, [&](Epost& E) { Tall(Ar, E.Tid); Tekst(Ar, E.Fra); Tekst(Ar, E.Emne); Tekst(Ar, E.Tekst); Tall(Ar, E.Selskap); Tall(Ar, E.Lest); });
-	Liste(Ar, Handler, [&](Handel& H) { Tall(Ar, H.Handelsminutt); Tall(Ar, H.Instr); Tall(Ar, H.Antall); Tall(Ar, H.Kurs); });
+	Liste(Ar, Handler, [&](Handel& H) { Tall(Ar, H.Handelsminutt); Tall(Ar, H.Instr); Tall(Ar, H.Antall); Tall(Ar, H.Kurs); if (Ar.Versjon >= 2) Tall(Ar, H.Gevinst); });
 	Liste(Ar, Fondsordrer, [&](Fondsordre& O) { Tall(Ar, O.Instr); Tall(Ar, O.Belop); Tall(Ar, O.Antall); Tall(Ar, O.Kjop); });
 	Liste(Ar, Ko, [&](Hendelse& H) { Tall(Ar, H.Tid); Tall(Ar, H.Type); Tall(Ar, H.Selskap); Tall(Ar, H.Effekt); ArkNyhet(Ar, H.N); });
 }
@@ -602,7 +689,7 @@ template <class A> void Marked::Arkiver(A& Ar)
 std::vector<uint8_t> Marked::Lagre() const
 {
 	FSkriver S;
-	uint32_t Merke = 0x31544B4D; // «MKT1», økes når formatet endres
+	uint32_t Merke = 0x32544B4D; // «MKT2», økes når formatet endres
 	Tall(S, Merke);
 	Marked Kopi = *this;
 	Kopi.Arkiver(S);
@@ -614,10 +701,12 @@ bool Marked::Last(const std::vector<uint8_t>& Data)
 	FLeser L{Data};
 	uint32_t Merke = 0;
 	Tall(L, Merke);
-	if (Merke != 0x31544B4D) return false;
+	if (Merke != 0x32544B4D && Merke != 0x31544B4D) return false;
+	L.Versjon = Merke == 0x32544B4D ? 2 : 1; // spill fra den første utgaven fortsetter på Hard, som de ble startet på
 	Marked Ny;
 	Ny.Arkiver(L);
-	if (L.Feil || Ny.Instr.size() != AntallSelskaper + 1 || Ny.Pos.size() != Ny.Instr.size()) return false;
+	if (L.Versjon == 1) Ny.DagFormue = Ny.Pos.size() == Ny.Instr.size() ? Ny.Formue() : 0;
+	if (L.Feil || Ny.Vansk < EVansk::Easy || Ny.Vansk >= EVansk::Antall || Ny.Laerselskap < -1 || Ny.Laerselskap >= AntallSelskaper || Ny.Instr.size() != AntallSelskaper + 1 || Ny.Pos.size() != Ny.Instr.size()) return false;
 	for (const Instrument& I : Ny.Instr)
 		if (I.Historikk.empty() || I.Historikk.size() != Ny.Instr[0].Historikk.size()) return false;
 	*this = Ny;

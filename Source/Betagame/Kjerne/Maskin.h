@@ -27,7 +27,8 @@ public:
 	Lerret L;
 	Tema T;
 
-	void Start(uint64_t Fro, bool HoppOverOppstart = false);
+	void Start(uint64_t Fro, bool HoppOverOppstart = false, EVansk V = EVansk::Hard);
+	void StartMedValg(uint64_t Fro, bool HoppOverOppstart = false); // spør om vanskelighetsgrad først
 	bool Fortsett(const std::vector<uint8_t>& Lagret);
 	void Oppdater(double Dt); // sekunder
 
@@ -52,7 +53,7 @@ private:
 	struct Vindu { std::string Tittel; EBilde Ikon = EBilde::MeglerS; Rekt R, Foer; int MinB = 300, MinH = 200; bool Aapen = false, Nede = false, Full = false; };
 	struct Menyvalg { std::string Tekst; int Id = 0; bool Paa = true; };
 	struct Meny { bool Aapen = false; int X = 0, Y = 0, B = 0; double Kurs = 0; std::vector<Menyvalg> Valg; };
-	struct Dialog { std::string Tittel, Tekst; int Type = 0, Instr = -1; }; // type 1: bekreft nytt spill
+	struct Dialog { std::string Tittel, Tekst; int Type = 0, Instr = -1; }; // type 1: nytt spill, 2: første spill (kan ikke avbrytes)
 	struct Sprett { std::string Tittel, Tekst; EProgram Program = EProgram::Epost; double Tid = 0; int Indeks = 0; };
 
 	// Mus og lag
@@ -82,6 +83,9 @@ private:
 	void TegnMeny();
 	void MenyValgt(int Id);
 	void TegnDialog();
+	void TegnNivaavalg();
+	void TegnOpplaering();
+	Rekt Opplaeringskort() const;
 	void TegnSprett();
 	void Peker();
 	void Handle(bool Kjop, int64_t Antall);
@@ -125,6 +129,7 @@ private:
 
 	int NyValgt = -1, NyRull = 0, PostValgt = -1, PostRull = 0, ButikkRull = 0;
 	size_t SettNyheter = 0, SettPost = 0;
+	double Laergevinst = 0;
 };
 
 std::string Tall(double V, int Desimaler = 0);      // 1,234.50

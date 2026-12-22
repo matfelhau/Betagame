@@ -100,7 +100,7 @@ void ASpiller::LagTest()
 		// Megleren
 		Trykk(EKeys::Five); Trykk(EKeys::Zero);
 		Klikk(1344, 384);
-		Gjor([this, Mk] { Sjekk(TEXT("Buy kjoper 50"), Mk().M.Pos[0].Antall == 50 && Mk().M.Kontanter < StartKontanter); Testtall = Mk().M.Kontanter; });
+		Gjor([this, Mk] { Sjekk(TEXT("Buy kjoper 50"), Mk().M.Pos[0].Antall == 50 && Mk().M.Kontanter < Mk().M.StartBelop); Testtall = Mk().M.Kontanter; });
 		Trykk(EKeys::Three); Trykk(EKeys::Zero);
 		Klikk(1477, 384);
 		Gjor([this, Mk] { Sjekk(TEXT("Sell selger 30 og gir penger"), Mk().M.Pos[0].Antall == 20 && Mk().M.Kontanter > Testtall); Testtall = Mk().M.Instr[0].Kurs; });

@@ -61,6 +61,31 @@ int main(int, char** A)
 	SJEKK(S.Fortsett(Lagret));
 	SJEKK(S.M.Har(EOppgradering::Minne));
 	Gaa(5.2);
+	// Første spill: velg Easy og gå gjennom hele opplæringen
+	S.StartMedValg(11, true); Gaa(0.3); SkrivPpm(S.L, Ut + "/a-valg.ppm");
+	Klikk(800, 330);
+	SJEKK(S.M.Vansk == EVansk::Easy && S.M.Leksjon == 0);
+	const int64_t Foer = S.M.Naa; Gaa(3); SJEKK(S.M.Naa == Foer); // klokken venter mens man leser
+	SkrivPpm(S.L, Ut + "/b-laer0.ppm");
+	Klikk(935, 816); SJEKK(S.M.Leksjon == 1); SkrivPpm(S.L, Ut + "/b-laer1.ppm");
+	Klikk(1406, 874); Gaa(3); SJEKK(S.M.Leksjon == 2);
+	Gaa(12); SkrivPpm(S.L, Ut + "/b-laer2.ppm");
+	Klikk(64, 171); Gaa(0.2);
+	for (int I = 0; I < 5 && S.M.Leksjon == 2; ++I) Klikk(390, 140 + 66 * I);
+	SJEKK(S.M.Leksjon == 3); SkrivPpm(S.L, Ut + "/b-laer3.ppm");
+	const int Ls = S.M.Laerselskap;
+	Klikk(1541, 41 + 0); S.Aapne(EProgram::Megler); Gaa(0.2);
+	Klikk(250, 180 + 96 * Ls); SkrivPpm(S.L, Ut + "/b-laer3b.ppm");
+	Klikk(1443, 272); Klikk(1344, 384); Gaa(0.2);
+	SJEKK(S.M.Leksjon == 4 && S.M.Pos[static_cast<size_t>(Ls)].Antall > 0);
+	Klikk(1312, 874); Gaa(4); SkrivPpm(S.L, Ut + "/b-laer4.ppm");
+	Klikk(1410, 617); Klikk(1477, 384); Gaa(0.2);
+	SJEKK(S.M.Leksjon == 5); SkrivPpm(S.L, Ut + "/b-laer5.ppm");
+	std::printf("opplaeringen ga %.0f\n", S.M.Formue() - S.M.StartBelop);
+	Klikk(935, 816); SJEKK(S.M.Leksjon == -1);
+	while (S.M.Aapent()) S.M.Minutt();
+	S.M.Minutt(); SJEKK(S.M.Post.back().Fra == "Your broker");
+	S.Aapne(EProgram::Epost); Gaa(0.2); Klikk(420, 170); SkrivPpm(S.L, Ut + "/c-rapport.ppm");
 	// Tilfeldig klikking skal aldri krasje
 	Tilfeldig R; R.S = 3;
 	for (int I = 0; I < 6000; ++I)
