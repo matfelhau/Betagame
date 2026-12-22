@@ -12,7 +12,6 @@
 #include "Misc/Paths.h"
 #include "ProceduralMeshComponent.h"
 #include "Sound/SoundBase.h"
-#include "UObject/ConstructorHelpers.h"
 
 #include "Kjerne/Maskin.h"
 
@@ -45,15 +44,13 @@ ASkjerm::ASkjerm()
 
 	Skjermlys = CreateDefaultSubobject<URectLightComponent>(TEXT("Skjermlys"));
 	Skjermlys->SetupAttachment(Glass);
-	Skjermlys->SetRelativeLocationAndRotation(FVector(0, 3.0, 0), FRotator(0, 90, 0));
+	// Foran rammen, som stikker 3,8 cm ut. Lenger inne treffer lyset glasset og brenner ut kanten.
+	Skjermlys->SetRelativeLocationAndRotation(FVector(0, 4.5, 0), FRotator(0, 90, 0));
 	Skjermlys->SetSourceWidth(static_cast<float>(GlassB));
 	Skjermlys->SetSourceHeight(static_cast<float>(GlassH));
 	Skjermlys->SetAttenuationRadius(250);
 	Skjermlys->SetIntensityUnits(ELightUnits::Lumens);
 	Skjermlys->SetIntensity(18);
-
-	static ConstructorHelpers::FObjectFinder<UMaterialInterface> Funnet(TEXT("/Game/Materialer/M_Skjerm.M_Skjerm"));
-	Grunnmateriale = Funnet.Object;
 }
 
 ASkjerm::~ASkjerm() = default;
@@ -101,6 +98,8 @@ void ASkjerm::BeginPlay()
 	Bilde->AddressY = TA_Clamp;
 	Bilde->NeverStream = true;
 	Bilde->UpdateResource();
+	// Hentes her og ikke i konstruktøren, slik at Verktoy/bygg_rom.py kan lage materialet på nytt.
+	Grunnmateriale = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Materialer/M_Skjerm.M_Skjerm"));
 	if (Grunnmateriale)
 	{
 		Materiale = UMaterialInstanceDynamic::Create(Grunnmateriale, this);
@@ -171,7 +170,7 @@ void ASkjerm::Tick(float DeltaSeconds)
 	const FLinearColor Snitt = FLinearColor(FColor(static_cast<uint8>(R / N), static_cast<uint8>(G / N), static_cast<uint8>(B / N)));
 	const float Styrke = FMath::Max3(Snitt.R, Snitt.G, Snitt.B);
 	Skjermlys->SetLightColor(Styrke > 0.001f ? Snitt / Styrke : FLinearColor::White);
-	Skjermlys->SetIntensity(60.0f * Styrke * Lysstyrke);
+	Skjermlys->SetIntensity(22.0f * Styrke * Lysstyrke);
 	if (Materiale) Materiale->SetScalarParameterValue(TEXT("Lysstyrke"), Lysstyrke);
 }
 

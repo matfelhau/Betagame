@@ -2,7 +2,7 @@
 
 UnrealEditor-Cmd.exe Betagame.uproject -run=pythonscript -script="<full sti>/Verktoy/bygg_rom.py" -AllowCommandletRendering
 eller inne i editoren: Tools > Execute Python Script
-Legg til -BareKart for å bygge bare kartet og lyset på nytt, uten å hente modeller, lyder og materiale.
+Legg til -BareKart for å bygge skjermmaterialet, kartet og lyset på nytt uten å hente modeller og lyder.
 """
 from pathlib import Path
 import unreal
@@ -36,7 +36,7 @@ float2 P = UV * Str;
 float2 W = max(fwidth(P), 0.0001);
 float2 S = floor(P - 0.5) + saturate((frac(P - 0.5) - 0.5) / W + 0.5) + 0.5;
 float2 U = S / Str;
-float2 K = (UV - 0.5) * 0.0011;
+float2 K = (UV - 0.5) * 0.0005;
 float3 C;
 C.r = Texture2DSample(Bilde, BildeSampler, U + K).r;
 C.g = Texture2DSample(Bilde, BildeSampler, U).g;
@@ -48,7 +48,10 @@ for (int I = 0; I < 12; ++I)
     float A = I * 2.39996;
     G += Texture2DSample(Bilde, BildeSampler, UV + float2(cos(A), sin(A)) * (1.2 + I * 0.55) / Str).rgb;
 }
-C = C * 0.90 + G / 12 * 0.16;
+C = C + G / 12 * 0.02;
+// Motvirker filmkurven i Unreal, slik at teksten og fargene ser ut som de ble tegnet
+C = clamp(C * 0.76, 0, 0.9);
+C = (0.59 * C - 0.03 + sqrt(max(-1.0127 * C * C + 1.3702 * C + 0.0009, 0))) / (2 * (2.51 - 2.43 * C));
 // Skannelinjer, svak rulling og mørkere hjørner
 C *= 1 - 0.07 * (0.5 + 0.5 * cos(P.y * 6.28318 / 3));
 C *= 1 + 0.018 * sin(UV.y * 5 - Tid * 1.7);
@@ -67,6 +70,7 @@ def lag_skjermmateriale():
         eal.delete_asset(STI)
     m = verktoy.create_asset("M_Skjerm", "/Game/Materialer", unreal.Material, unreal.MaterialFactoryNew())
     m.set_editor_property("two_sided", True)
+    m.set_editor_property("has_pixel_animation", True)  # glasset viser et levende bilde
 
     def node(klasse, x, y, **k):
         n = mel.create_material_expression(m, klasse, x, y)
@@ -92,12 +96,12 @@ def lag_skjermmateriale():
     svart = node(unreal.MaterialExpressionConstant3Vector, -400, 300, constant=unreal.LinearColor(0.004, 0.005, 0.005, 1))
     mel.connect_material_property(svart, "", unreal.MaterialProperty.MP_BASE_COLOR)
     mel.connect_material_property(node(unreal.MaterialExpressionConstant, -400, 450, r=0.13), "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(node(unreal.MaterialExpressionConstant, -400, 550, r=0.2), "", unreal.MaterialProperty.MP_SPECULAR)
     mel.recompile_material(m)
     eal.save_asset(STI)
 
 
-if not BARE_KART:
-    lag_skjermmateriale()
+lag_skjermmateriale()
 
 # ---------------------------------------------------------------- kartet
 nivaa = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -146,17 +150,17 @@ def lys(klasse, navn, fra, til, farge, **k):
 
 
 BORD = -0.235
-lys(unreal.SpotLight, "Lampe ned", (-.47, .01, BORD + .262), (-.47, .0101, BORD), (1, .62, .30), intensity=100.0, outer_cone_angle=66.0, inner_cone_angle=30.0, source_radius=3.0, attenuation_radius=300.0)
-lys(unreal.SpotLight, "Lampe opp", (-.47, .01, BORD + .42), (-.47, .38, BORD + 1), (1, .62, .30), intensity=16.0, outer_cone_angle=66.0, inner_cone_angle=20.0, source_radius=3.0, attenuation_radius=300.0)
-lys(unreal.RectLight, "Kveldslys fra vinduet", (.80, .92, .63), (-.1, -.3, BORD), (.42, .50, 1), intensity=160.0, source_width=70.0, source_height=80.0, attenuation_radius=500.0)
-lys(unreal.RectLight, "Rommet bak", (-.6, -1.4, 1.3), (0, 0, 0), (1, .70, .46), intensity=130.0, source_width=100.0, source_height=100.0, attenuation_radius=500.0)
+lys(unreal.SpotLight, "Lampe ned", (-.47, .01, BORD + .262), (-.47, .0101, BORD), (1, .62, .30), intensity=24.0, outer_cone_angle=66.0, inner_cone_angle=30.0, source_radius=3.0, attenuation_radius=300.0)
+lys(unreal.SpotLight, "Lampe opp", (-.47, .01, BORD + .42), (-.47, .38, BORD + 1), (1, .62, .30), intensity=7.0, outer_cone_angle=66.0, inner_cone_angle=20.0, source_radius=3.0, attenuation_radius=300.0)
+lys(unreal.RectLight, "Kveldslys fra vinduet", (.80, .92, .63), (-.1, -.3, BORD), (.42, .50, 1), intensity=85.0, source_width=70.0, source_height=80.0, attenuation_radius=500.0)
+lys(unreal.RectLight, "Rommet bak", (-.6, -1.4, 1.3), (0, 0, 0), (1, .70, .46), intensity=40.0, source_width=100.0, source_height=100.0, attenuation_radius=500.0)
 
 pp = akt.spawn_actor_from_class(unreal.PostProcessVolume, unreal.Vector(0, 0, 0))
 pp.set_actor_label("Bilde")
 pp.set_editor_property("unbound", True)
 i = pp.get_editor_property("settings")
 for navn, verdi in dict(auto_exposure_method=unreal.AutoExposureMethod.AEM_MANUAL, auto_exposure_apply_physical_camera_exposure=False, auto_exposure_bias=0.0,
-                        bloom_intensity=0.45, bloom_threshold=-1.0, vignette_intensity=0.35, film_grain_intensity=0.12,
+                        bloom_intensity=0.04, bloom_threshold=-1.0, vignette_intensity=0.35, film_grain_intensity=0.12,
                         lumen_scene_detail=2.0, lumen_final_gather_quality=2.0).items():
     i.set_editor_property("override_" + navn, True)
     i.set_editor_property(navn, verdi)

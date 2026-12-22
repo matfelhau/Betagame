@@ -48,7 +48,7 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "Skjerm")
 	TObjectPtr<URectLightComponent> Skjermlys;
 
-	UPROPERTY()
+	UPROPERTY(Transient)
 	TObjectPtr<UMaterialInterface> Grunnmateriale;
 
 	UPROPERTY(Transient)
